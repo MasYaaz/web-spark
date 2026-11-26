@@ -1,1 +1,129 @@
 @import 'tailwindcss';
+
+@import 'tailwindcss';
+
+@theme {
+	/* ==========================================================================
+	   1. COLOR TOKENS
+	   ========================================================================== */
+	/* Black */
+	--color-black-950: #0a0a0a;
+	--color-black-900: #121212;
+	--color-black-800: #1b1b1b;
+	--color-black-700: #2a2a2a;
+	--color-black-600: #3a3a3a;
+
+	/* Red */
+	--color-red-900: #4a0a10;
+	--color-red-700: #b3121f;
+	--color-red-600: #e11d2e;
+	--color-red-500: #ff3b47;
+	--color-red-50: #fff1f2;
+
+	/* White & Gray */
+	--color-white: #ffffff;
+	--color-gray-50: #f6f6f6;
+	--color-gray-200: #e4e4e4;
+	--color-gray-400: #a3a3a3;
+	--color-gray-600: #6b6b6b;
+
+	/* ==========================================================================
+	   2. TYPOGRAPHY TOKENS (FONT FAMILIES)
+	   ========================================================================== */
+	--font-display: 'Space Grotesk', sans-serif;
+	--font-heading: 'Space Grotesk', sans-serif;
+	--font-sans: 'DM Sans', sans-serif;
+}
+
+/* ==========================================================================
+   3. BASE STYLES & TYPOGRAPHY UTILITY CLASSES
+   ========================================================================== */
+@layer base {
+	body {
+		font-family: var(--font-sans);
+		background-color: var(--color-white);
+		color: var(--color-black-950);
+		-webkit-font-smoothing: antialiased;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-heading);
+	}
+}
+
+@layer utilities {
+	/* Display/XL • Space Grotesk Bold 80 */
+	.text-display-xl {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 5rem; /* 80px */
+		line-height: 1.05;
+		letter-spacing: -0.02em;
+	}
+
+	/* Heading/H1 • Space Grotesk Bold 56 */
+	.text-heading-1 {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 3.5rem; /* 56px */
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+	}
+
+	/* Heading/H2 • Space Grotesk Bold 40 */
+	.text-heading-2 {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 2.5rem; /* 40px */
+		line-height: 1.15;
+		letter-spacing: -0.015em;
+	}
+
+	/* Heading/H3 • Space Grotesk Bold 28 */
+	.text-heading-3 {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 1.75rem; /* 28px */
+		line-height: 1.25;
+		letter-spacing: -0.01em;
+	}
+
+	/* Heading/H4 • Space Grotesk Bold 20 */
+	.text-heading-4 {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 1.25rem; /* 20px */
+		line-height: 1.3;
+	}
+
+	/* Body/L • DM Sans Regular 18 */
+	.text-body-l {
+		font-family: var(--font-sans);
+		font-weight: 400;
+		font-size: 1.125rem; /* 18px */
+		line-height: 1.6;
+	}
+
+	/* Body/M • DM Sans Regular 16 */
+	.text-body-m {
+		font-family: var(--font-sans);
+		font-weight: 400;
+		font-size: 1rem; /* 16px */
+		line-height: 1.6;
+	}
+
+	/* Label/Caps • Space Grotesk Medium 12 • caps */
+	.text-label-caps {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: 0.75rem; /* 12px */
+		line-height: 1.4;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+}

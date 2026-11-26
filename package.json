@@ -15,7 +15,11 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check . && eslint .",
-		"format": "prettier --write ."
+		"format": "prettier --write .",
+		"db:migrate": "bun run scripts/migrate.ts",
+		"db:seed": "bun run scripts/seed.ts",
+		"db:reset": "bun run scripts/reset.ts",
+		"db:fresh": "bun run db:reset && bun run db:migrate && bun run db:seed"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
@@ -37,5 +41,11 @@
 		"typescript": "^6.0.3",
 		"typescript-eslint": "^8.72.2",
 		"vite": "^8.3.8"
+	},
+	"dependencies": {
+		"@lucide/svelte": "^1.81.0",
+		"@neondatabase/serverless": "^1.2.1",
+		"bcryptjs": "^3.0.3",
+		"postgres": "^4.1.1"
 	}
 }
