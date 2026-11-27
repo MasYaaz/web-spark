@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Icon from '#lib/assets/favicon.svg';
 
 	interface AgendaItem {
 		id?: string;
@@ -89,11 +90,11 @@
 <!-- ==========================================================================
      1. HERO SECTION (DARK)
      ========================================================================== -->
-<section class="relative overflow-hidden bg-black-950 pt-12 pb-20 text-white lg:pt-20 lg:pb-28">
+<section class="relative overflow-hidden bg-black-950 pt-10 pb-20 text-white lg:pt-20 lg:pb-28">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-			<!-- Left Copy & Stats -->
-			<div class="lg:col-span-6">
+		<div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+			<!-- Left Copy & Stats (Di bawah pada mobile, di kiri pada desktop) -->
+			<div class="order-last lg:order-first lg:col-span-6">
 				<span
 					class="text-label-caps mb-5 inline-block rounded-full bg-red-600/20 px-3.5 py-1.5 text-red-500 lg:hidden"
 				>
@@ -104,7 +105,7 @@
 					Bangun. Belajar. Berkarya Bersama.
 				</h1>
 
-				<p class="text-body-l mt-6 max-w-xl text-gray-100">
+				<p class="text-body-l mt-6 max-w-xl text-gray-200">
 					SPARK adalah rumah bagi mahasiswa dan pengembang muda untuk berkolaborasi, berbagi ilmu,
 					dan melahirkan karya digital nyata di bidang teknologi &amp; Sistem Informasi.
 				</p>
@@ -129,67 +130,36 @@
 				<div class="mt-12 grid grid-cols-3 gap-6 border-t border-black-800 pt-8 sm:max-w-md">
 					<div>
 						<p class="font-display text-2xl font-bold text-white sm:text-3xl">120+</p>
-						<p class="mt-1 text-xs text-gray-100">Anggota aktif</p>
+						<p class="mt-1 text-xs text-gray-200">Anggota aktif</p>
 					</div>
 					<div>
 						<p class="font-display text-2xl font-bold text-white sm:text-3xl">48</p>
-						<p class="mt-1 text-xs text-gray-100">Proyek diselesaikan</p>
+						<p class="mt-1 text-xs text-gray-200">Proyek diselesaikan</p>
 					</div>
 					<div>
 						<p class="font-display text-2xl font-bold text-white sm:text-3xl">25</p>
-						<p class="mt-1 text-xs text-gray-100">Kegiatan per tahun</p>
+						<p class="mt-1 text-xs text-gray-200">Kegiatan per tahun</p>
 					</div>
 				</div>
 			</div>
 
-			<!-- Right 3D Geometric Visual Composition -->
-			<div class="relative flex items-center justify-center lg:col-span-6">
-				<div class="relative h-80 w-full max-w-md sm:h-96" aria-hidden="true">
+			<!-- Hero Icon Visual (Di atas pada mobile, di kanan pada desktop) -->
+			<div class="order-first flex items-center justify-center lg:order-last lg:col-span-6">
+				<div
+					class="relative flex h-72 w-full max-w-lg items-center justify-center sm:h-96 lg:h-[28rem]"
+				>
 					<!-- Ambient Red Glow -->
 					<div
-						class="absolute top-1/2 left-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-red-600/20 blur-3xl"
+						class="absolute h-72 w-72 rounded-full bg-red-600/25 blur-3xl sm:h-80 sm:w-80"
+						aria-hidden="true"
 					></div>
 
-					<!-- 4-Point Red Spark Star (Top Left) -->
-					<svg
-						class="absolute top-4 left-8 h-14 w-14 text-red-600 drop-shadow-[0_10px_20px_rgba(225,29,46,0.4)]"
-						viewBox="0 0 24 24"
-						fill="currentColor"
-					>
-						<path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
-					</svg>
-
-					<!-- Metallic White Ring (Top Right) -->
-					<div
-						class="absolute top-2 right-6 h-20 w-20 rounded-full border-[14px] border-gray-200 bg-transparent shadow-[0_15px_30px_rgba(0,0,0,0.6)]"
-					></div>
-
-					<!-- Dark Isometric Platform -->
-					<div
-						class="absolute bottom-6 left-1/2 h-44 w-44 -translate-x-1/2 rotate-45 rounded-2xl border border-black-700 bg-gradient-to-br from-black-800 to-black-950 shadow-2xl"
-					></div>
-
-					<!-- Main 3D Red Isometric Cube -->
-					<svg
-						class="absolute top-1/2 left-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_25px_35px_rgba(0,0,0,0.8)]"
-						viewBox="0 0 200 200"
-					>
-						<polygon points="100,20 175,62 100,104 25,62" fill="#FF3B47" />
-						<polygon points="25,62 100,104 100,185 25,143" fill="#E11D2E" />
-						<polygon points="175,62 100,104 100,185 175,143" fill="#9F121E" />
-					</svg>
-
-					<!-- Glossy Red Sphere (Bottom Left) -->
-					<div
-						class="absolute bottom-14 left-6 h-16 w-16 rounded-full bg-gradient-to-br from-red-500 via-red-600 to-red-900 shadow-[0_15px_25px_rgba(0,0,0,0.7)]"
-					></div>
-
-					<!-- Mini White Cube (Bottom Right) -->
-					<svg class="absolute right-8 bottom-8 h-12 w-12 drop-shadow-xl" viewBox="0 0 100 100">
-						<polygon points="50,10 90,32 50,54 10,32" fill="#FFFFFF" />
-						<polygon points="10,32 50,54 50,92 10,70" fill="#E4E4E4" />
-						<polygon points="90,32 50,54 50,92 90,70" fill="#A3A3A3" />
-					</svg>
+					<!-- Favicon Visual -->
+					<img
+						src={Icon}
+						alt="Logo SPARK"
+						class="relative z-10 h-60 w-60 object-contain drop-shadow-[0_25px_40px_rgba(225,29,46,0.4)] sm:h-72 sm:w-72 lg:h-96 lg:w-96"
+					/>
 				</div>
 			</div>
 		</div>

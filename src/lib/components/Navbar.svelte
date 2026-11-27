@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
+	import Icon from '#lib/assets/favicon.svg';
 
 	let isMobileMenuOpen = $state(false);
 
@@ -17,12 +18,10 @@
 </script>
 
 <header class="sticky top-0 z-50 w-full border-b border-black-800 bg-black-950/90 backdrop-blur-md">
-	<div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+	<div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 		<!-- Logo SPARK -->
 		<a href={resolve('/beranda')} class="flex items-center gap-2.5 text-white">
-			<svg class="h-5 w-5 text-red-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-				<path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
-			</svg>
+			<img src={Icon} alt="Logo SPARK" class="h-5 w-5" />
 			<span class="font-display text-lg font-bold tracking-wider uppercase">SPARK</span>
 		</a>
 

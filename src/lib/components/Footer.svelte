@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Icon from '#lib/assets/favicon.svg';
 </script>
 
 <footer class="border-t border-black-800 bg-black-950 text-white">
@@ -8,9 +9,7 @@
 			<!-- Brand Column -->
 			<div class="lg:col-span-5">
 				<a href={resolve('/beranda')} class="flex items-center gap-2.5 text-white">
-					<svg class="h-5 w-5 text-red-600" viewBox="0 0 24 24" fill="currentColor">
-						<path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
-					</svg>
+					<img src={Icon} alt="Logo SPARK" class="h-5 w-5" />
 					<span class="font-display text-lg font-bold tracking-wider uppercase">SPARK</span>
 				</a>
 				<p class="text-body-m mt-4 max-w-sm text-gray-100">
@@ -84,14 +83,6 @@
 							class="transition-colors hover:font-semibold hover:text-white"
 						>
 							Sejarah SPARK
-						</a>
-					</li>
-					<li>
-						<a
-							href={resolve('/login')}
-							class="transition-colors hover:font-semibold hover:text-white"
-						>
-							Portal Pengurus
 						</a>
 					</li>
 				</ul>
