@@ -127,3 +127,36 @@
 		text-transform: uppercase;
 	}
 }
+
+@keyframes slide-from-right {
+	from {
+		transform: translateX(100%);
+	}
+	to {
+		transform: translateX(0);
+	}
+}
+
+@keyframes slide-to-left {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-100%);
+	}
+}
+
+/* Matikan animasi pada root agar Navbar & Footer tetap diam */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+}
+
+/* Geser penuh antar halaman tanpa celah kosong */
+::view-transition-old(main-content) {
+	animation: 300ms cubic-bezier(0.22, 1, 0.36, 1) both slide-to-left;
+}
+
+::view-transition-new(main-content) {
+	animation: 300ms cubic-bezier(0.22, 1, 0.36, 1) both slide-from-right;
+}

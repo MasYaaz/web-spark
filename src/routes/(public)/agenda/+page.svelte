@@ -204,7 +204,9 @@
 					class="mb-6 hidden items-center gap-2 text-xs text-gray-400 sm:flex"
 					aria-label="Breadcrumb"
 				>
-					<a href={resolve('/beranda')} class="transition-colors hover:text-white">Beranda</a>
+					<a href={resolve('/(public)/beranda')} class="transition-colors hover:text-white">
+						Beranda
+					</a>
 					<span>/</span>
 					<span class="text-gray-200">Agenda &amp; Berita</span>
 				</nav>
@@ -381,7 +383,7 @@
 
 							<div class="mt-5 pt-2">
 								<a
-									href="{resolve('/agenda')}/{item.slug}"
+									href="{resolve('/(public)/agenda')}/{item.slug}"
 									class="inline-flex items-center gap-1 text-sm font-medium text-red-600 transition-colors hover:text-red-700"
 								>
 									Lihat detail <span aria-hidden="true">&rarr;</span>
@@ -480,7 +482,7 @@
 
 					<div class="mt-6 pt-2">
 						<a
-							href="{resolve('/agenda')}/{news.slug}"
+							href="{resolve('/(public)/agenda')}/{news.slug}"
 							class="inline-flex items-center gap-1 text-sm font-medium text-red-600 transition-colors hover:text-red-700"
 						>
 							Baca selengkapnya <span aria-hidden="true">&rarr;</span>

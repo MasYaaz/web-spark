@@ -28,13 +28,13 @@
 	>
 		<!-- Top Brand Header -->
 		<div class="relative z-10 flex items-center justify-between">
-			<a href={resolve('/beranda')} class="flex items-center gap-2.5 text-white">
+			<a href={resolve('/(public)/beranda')} class="flex items-center gap-2.5 text-white">
 				<img src={Icon} alt="SPARK" class="h-5 w-5 object-contain" />
 				<span class="font-display text-lg font-bold tracking-wider uppercase">SPARK</span>
 			</a>
 
 			<a
-				href={resolve('/beranda')}
+				href={resolve('/(public)/beranda')}
 				class="text-xs font-medium text-gray-400 transition-colors hover:text-white"
 			>
 				&larr; Kembali ke Beranda

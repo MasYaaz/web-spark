@@ -112,7 +112,7 @@
 			class="mb-6 hidden items-center gap-2 text-xs text-gray-400 sm:flex"
 			aria-label="Breadcrumb"
 		>
-			<a href={resolve('/beranda')} class="transition-colors hover:text-white">Beranda</a>
+			<a href={resolve('/(public)/beranda')} class="transition-colors hover:text-white">Beranda</a>
 			<span>/</span>
 			<span class="text-gray-200">Etalase Project</span>
 		</nav>

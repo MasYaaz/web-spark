@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { slide } from 'svelte/transition';
+	import { cubicOut } from 'svelte/easing';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import Icon from '#lib/assets/favicon.svg';
@@ -20,9 +22,13 @@
 <header class="sticky top-0 z-50 w-full border-b border-black-800 bg-black-950/90 backdrop-blur-md">
 	<div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 		<!-- Logo SPARK -->
-		<a href={resolve('/beranda')} class="flex items-center gap-2.5 text-white">
-			<img src={Icon} alt="Logo SPARK" class="h-5 w-5" />
-			<span class="font-display text-lg font-bold tracking-wider uppercase">SPARK</span>
+		<a
+			href={resolve('/beranda')}
+			onclick={() => (isMobileMenuOpen = false)}
+			class="flex items-center gap-2.5 text-white"
+		>
+			<img src={Icon} alt="Logo SPARK" class="h-8" />
+			<span class="font-display text-2xl font-bold tracking-wider uppercase">SPARK</span>
 		</a>
 
 		<!-- Desktop Navigation -->
@@ -30,9 +36,12 @@
 			{#each navLinks as link (link.href)}
 				<a
 					href={resolve(link.href)}
-					class="text-sm font-medium transition-colors {isActive(link.href, page.url.pathname)
-						? 'text-red-500'
-						: 'text-gray-400 hover:text-white'}"
+					class="text-sm font-semibold transition-colors hover:font-bold {isActive(
+						link.href,
+						page.url.pathname
+					)
+						? 'text-red-500 hover:text-red-600'
+						: 'text-gray-200 hover:text-white'}"
 				>
 					{link.name}
 				</a>
@@ -49,35 +58,41 @@
 			</a>
 		</div>
 
-		<!-- Mobile Menu Button -->
+		<!-- Animated Mobile Menu Button -->
 		<button
 			type="button"
 			onclick={() => (isMobileMenuOpen = !isMobileMenuOpen)}
-			class="inline-flex items-center justify-center rounded-lg p-2 text-gray-400 hover:bg-black-800 hover:text-white md:hidden"
+			class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-gray-400 transition-colors hover:bg-black-800 hover:text-white md:hidden"
 			aria-expanded={isMobileMenuOpen}
-			aria-label="Buka menu navigasi"
+			aria-label={isMobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
 		>
-			{#if isMobileMenuOpen}
-				<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-					<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-				</svg>
-			{:else}
-				<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-					<path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" />
-				</svg>
-			{/if}
+			<div class="relative h-5 w-5">
+				<span
+					class="absolute left-0 block h-0.5 w-5 rounded-full bg-current transition-all duration-300 ease-out {isMobileMenuOpen
+						? 'top-2.5 rotate-45'
+						: 'top-1.5 rotate-0'}"
+				></span>
+				<span
+					class="absolute left-0 block h-0.5 w-5 rounded-full bg-current transition-all duration-300 ease-out {isMobileMenuOpen
+						? 'top-2.5 -rotate-45'
+						: 'top-3.5 rotate-0'}"
+				></span>
+			</div>
 		</button>
 	</div>
 
-	<!-- Mobile Dropdown Menu -->
+	<!-- Animated Mobile Dropdown Menu -->
 	{#if isMobileMenuOpen}
-		<div class="border-t border-black-800 bg-black-950 px-4 pt-4 pb-6 md:hidden">
-			<nav class="flex flex-col gap-3">
+		<div
+			transition:slide={{ duration: 260, easing: cubicOut }}
+			class="overflow-hidden border-t border-black-800 bg-black-950 px-4 pt-4 pb-6 md:hidden"
+		>
+			<nav class="flex flex-col gap-2">
 				{#each navLinks as link (link.href)}
 					<a
 						href={resolve(link.href)}
 						onclick={() => (isMobileMenuOpen = false)}
-						class="rounded-lg px-3 py-2 text-base font-medium transition-colors {isActive(
+						class="rounded-lg px-3 py-2.5 text-base font-medium transition-colors {isActive(
 							link.href,
 							page.url.pathname
 						)
@@ -92,7 +107,7 @@
 				<a
 					href="{resolve('/profil')}#gabung"
 					onclick={() => (isMobileMenuOpen = false)}
-					class="block w-full rounded-full bg-red-600 px-5 py-3 text-center text-sm font-medium text-white hover:bg-red-700"
+					class="block w-full rounded-full bg-red-600 px-5 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-red-700"
 				>
 					Gabung Sekarang
 				</a>

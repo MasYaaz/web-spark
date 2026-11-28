@@ -113,40 +113,24 @@
 				<!-- CTA Buttons -->
 				<div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
 					<a
-						href="{resolve('/profil')}#gabung"
+						href="{resolve('/(public)/profil')}#gabung"
 						class="rounded-full bg-red-600 px-7 py-3.5 text-center text-sm font-medium text-white transition-colors hover:bg-red-700"
 					>
 						Gabung Komunitas
 					</a>
 					<a
-						href={resolve('/project')}
+						href={resolve('/(public)/project')}
 						class="rounded-full border border-black-600 px-7 py-3.5 text-center text-sm font-medium text-white transition-colors hover:border-white hover:bg-black-900"
 					>
 						Lihat Etalase Project
 					</a>
-				</div>
-
-				<!-- Metrics -->
-				<div class="mt-12 grid grid-cols-3 gap-6 border-t border-black-800 pt-8 sm:max-w-md">
-					<div>
-						<p class="font-display text-2xl font-bold text-white sm:text-3xl">120+</p>
-						<p class="mt-1 text-xs text-gray-200">Anggota aktif</p>
-					</div>
-					<div>
-						<p class="font-display text-2xl font-bold text-white sm:text-3xl">48</p>
-						<p class="mt-1 text-xs text-gray-200">Proyek diselesaikan</p>
-					</div>
-					<div>
-						<p class="font-display text-2xl font-bold text-white sm:text-3xl">25</p>
-						<p class="mt-1 text-xs text-gray-200">Kegiatan per tahun</p>
-					</div>
 				</div>
 			</div>
 
 			<!-- Hero Icon Visual (Di atas pada mobile, di kanan pada desktop) -->
 			<div class="order-first flex items-center justify-center lg:order-last lg:col-span-6">
 				<div
-					class="relative flex h-72 w-full max-w-lg items-center justify-center sm:h-96 lg:h-[28rem]"
+					class="relative flex h-72 w-full max-w-lg items-center justify-center sm:h-96 lg:h-112"
 				>
 					<!-- Ambient Red Glow -->
 					<div
@@ -182,7 +166,7 @@
 				</p>
 				<div class="mt-7">
 					<a
-						href={resolve('/profil')}
+						href={resolve('/(public)/profil')}
 						class="inline-flex items-center rounded-full bg-black-950 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-black-800"
 					>
 						Kenali SPARK
@@ -261,7 +245,7 @@
 				<h2 class="text-heading-2 mt-2 text-black-950">Kegiatan yang bisa kamu ikuti.</h2>
 			</div>
 			<a
-				href={resolve('/agenda')}
+				href={resolve('/(public)/agenda')}
 				class="hidden items-center gap-1.5 rounded-full border border-black-950 px-5 py-2.5 text-sm font-medium text-black-950 transition-colors hover:bg-black-950 hover:text-white sm:inline-flex"
 			>
 				Semua Agenda <span aria-hidden="true">&rarr;</span>
@@ -277,7 +261,7 @@
 				>
 					<!-- Card Banner Header -->
 					<div
-						class="relative flex h-44 items-center justify-center overflow-hidden bg-gradient-to-br from-black-950 via-black-900 to-red-900 p-6"
+						class="relative flex h-44 items-center justify-center overflow-hidden bg-linear-to-br from-black-950 via-black-900 to-red-900 p-6"
 					>
 						<!-- Date Badge -->
 						<div
@@ -336,7 +320,7 @@
 
 						<div class="mt-5 pt-2">
 							<a
-								href="{resolve('/agenda')}/{item.slug}"
+								href="{resolve('/(public)/agenda')}/{item.slug}"
 								class="inline-flex items-center gap-1 text-sm font-medium text-red-600 transition-colors hover:text-red-700"
 							>
 								Lihat detail <span aria-hidden="true">&rarr;</span>
@@ -350,7 +334,7 @@
 		<!-- Mobile "Semua Agenda" Button -->
 		<div class="mt-8 sm:hidden">
 			<a
-				href={resolve('/agenda')}
+				href={resolve('/(public)/agenda')}
 				class="inline-flex items-center gap-1.5 rounded-full border border-black-950 px-6 py-3 text-sm font-medium text-black-950"
 			>
 				Semua Agenda <span aria-hidden="true">&rarr;</span>
@@ -371,7 +355,7 @@
 				<h2 class="text-heading-2 mt-2 text-white">Karya terbaik anggota SPARK.</h2>
 			</div>
 			<a
-				href={resolve('/project')}
+				href={resolve('/(public)/project')}
 				class="hidden items-center gap-1.5 rounded-full border border-black-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-white hover:bg-black-900 sm:inline-flex"
 			>
 				Jelajahi Project <span aria-hidden="true">&rarr;</span>
@@ -382,20 +366,20 @@
 		<div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
 			{#each featuredProjects as project (project.slug)}
 				<a
-					href="{resolve('/project')}/{project.slug}"
+					href="{resolve('/(public)/project')}/{project.slug}"
 					class="group flex flex-col overflow-hidden rounded-2xl border border-black-800 bg-black-900 transition-all hover:-translate-y-1 hover:border-black-600"
 				>
 					<!-- Project Visual Thumbnail -->
 					<div
-						class="flex h-48 items-center justify-center bg-gradient-to-br from-black-800 via-black-900 to-red-900 p-6"
+						class="flex h-48 items-center justify-center bg-linear-to-br from-black-800 via-black-900 to-red-900 p-6"
 					>
 						{#if project.visual === 'sphere'}
 							<div
-								class="h-20 w-20 rounded-full bg-gradient-to-br from-red-500 via-red-600 to-red-900 shadow-2xl transition-transform duration-300 group-hover:scale-110"
+								class="h-20 w-20 rounded-full bg-linear-to-br from-red-500 via-red-600 to-red-900 shadow-2xl transition-transform duration-300 group-hover:scale-110"
 							></div>
 						{:else if project.visual === 'ring'}
 							<div
-								class="h-20 w-20 rounded-full border-[14px] border-gray-200 shadow-2xl transition-transform duration-300 group-hover:scale-110"
+								class="h-20 w-20 rounded-full border-14 border-gray-200 shadow-2xl transition-transform duration-300 group-hover:scale-110"
 							></div>
 						{:else}
 							<svg
@@ -435,7 +419,7 @@
 		<!-- Mobile "Jelajahi Project" Button -->
 		<div class="mt-8 sm:hidden">
 			<a
-				href={resolve('/project')}
+				href={resolve('/(public)/project')}
 				class="inline-flex items-center gap-1.5 rounded-full border border-black-600 px-6 py-3 text-sm font-medium text-white"
 			>
 				Jelajahi Project <span aria-hidden="true">&rarr;</span>
@@ -450,7 +434,7 @@
 <section class="bg-black-950 pb-20 lg:bg-white lg:py-20">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<div
-			class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-red-700 via-red-600 to-red-500 px-6 py-12 text-center text-white shadow-xl sm:px-12 lg:flex lg:items-center lg:justify-between lg:px-16 lg:py-16 lg:text-left"
+			class="relative overflow-hidden rounded-3xl bg-linear-to-r from-red-700 via-red-600 to-red-500 px-6 py-12 text-center text-white shadow-xl sm:px-12 lg:flex lg:items-center lg:justify-between lg:px-16 lg:py-16 lg:text-left"
 		>
 			<div class="relative z-10 max-w-xl">
 				<h2 class="text-heading-2 text-white">Siap bergabung dengan SPARK?</h2>
@@ -460,13 +444,13 @@
 
 				<div class="mt-8 flex flex-col justify-center gap-3.5 sm:flex-row lg:justify-start">
 					<a
-						href="{resolve('/profil')}#gabung"
+						href="{resolve('/(public)/profil')}#gabung"
 						class="rounded-full bg-black-950 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-black-800"
 					>
 						Daftar Jadi Anggota
 					</a>
 					<a
-						href={resolve('/profil')}
+						href={resolve('/(public)/profil')}
 						class="hidden rounded-full border border-white/40 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/10 sm:inline-block"
 					>
 						Pelajari Dulu
@@ -476,7 +460,7 @@
 
 			<!-- Right Decorative 3D Shapes (Desktop) -->
 			<div class="relative mt-10 hidden items-center gap-6 lg:mt-0 lg:flex" aria-hidden="true">
-				<div class="h-28 w-28 rounded-full border-[18px] border-gray-200 shadow-2xl"></div>
+				<div class="h-28 w-28 rounded-full border-18 border-gray-200 shadow-2xl"></div>
 				<svg class="h-20 w-20 text-red-900/80" viewBox="0 0 24 24" fill="currentColor">
 					<path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
 				</svg>

@@ -104,7 +104,9 @@
 					class="mb-6 hidden items-center gap-2 text-xs text-gray-400 sm:flex"
 					aria-label="Breadcrumb"
 				>
-					<a href={resolve('/beranda')} class="transition-colors hover:text-white">Beranda</a>
+					<a href={resolve('/(public)/beranda')} class="transition-colors hover:text-white">
+						Beranda
+					</a>
 					<span>/</span>
 					<span class="text-gray-200">Profil</span>
 				</nav>
@@ -287,7 +289,7 @@
 					Gabung Server Discord
 				</a>
 				<a
-					href={resolve('/agenda')}
+					href={resolve('/(public)/agenda')}
 					class="inline-flex items-center justify-center rounded-full border border-black-950 px-7 py-3.5 text-sm font-medium text-black-950 transition-colors hover:bg-black-950 hover:text-white"
 				>
 					Lihat Agenda Terdekat
