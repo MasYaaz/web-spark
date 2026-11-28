@@ -16,22 +16,22 @@
 
 	const fallbackAgendas: AgendaItem[] = [
 		{
-			slug: 'workshop-ui-ux-figma',
+			slug: 'pertemuan-perdana-spark-perkenalan-iot',
+			category_name: 'DISKUSI & PENGENALAN',
+			title: 'Pertemuan Perdana SPARK: Perkenalan IoT dan Diskusi Antar Mahasiswa',
+			published_at: '2025-05-09T09:00:00+07:00'
+		},
+		{
+			slug: 'si-talk-2025-kenalin-nih-spark',
+			category_name: 'SI TALK',
+			title: 'SI TALK 2025: Kenalin nih, SPARK! Komunitas IoT Sistem Informasi',
+			published_at: '2025-06-14T13:00:00+07:00'
+		},
+		{
+			slug: 'workshop-iot-machine-learning-studi-kasus',
 			category_name: 'WORKSHOP',
-			title: 'Workshop UI/UX dengan Figma',
-			published_at: '2026-11-21T09:00:00Z'
-		},
-		{
-			slug: 'seminar-karier-teknologi',
-			category_name: 'SEMINAR',
-			title: 'Seminar Karier di Dunia Teknologi',
-			published_at: '2026-12-05T13:00:00Z'
-		},
-		{
-			slug: 'spark-hackathon-24-jam',
-			category_name: 'HACKATHON',
-			title: 'SPARK Hackathon 24 Jam',
-			published_at: '2026-12-19T08:00:00Z'
+			title: 'Workshop Integrasi IoT & Machine Learning untuk Sistem Cerdas',
+			published_at: '2026-12-05T09:00:00+07:00'
 		}
 	];
 
@@ -41,22 +41,22 @@
 		{
 			slug: 'aplikasi-absensi-pintar',
 			title: 'Aplikasi Absensi Pintar',
-			author: 'Oleh Rizky Pratama',
-			tags: ['React', 'Python', 'IoT'],
+			author: 'Oleh Tim Riset IoT & ML SPARK',
+			tags: ['IoT', 'Machine Learning', 'Python'],
 			visual: 'sphere'
 		},
 		{
 			slug: 'platform-event-kampus',
 			title: 'Platform Event Kampus',
-			author: 'Oleh Anisa Rahmawati',
+			author: 'Oleh Mahasiswa SI UINSA',
 			tags: ['SvelteKit', 'PostgreSQL', 'Tailwind'],
 			visual: 'ring'
 		},
 		{
-			slug: 'dashboard-analitik-komunitas',
-			title: 'Dashboard Analitik Komunitas',
-			author: 'Oleh Fajar Wicaksono',
-			tags: ['Next.js', 'AI', 'Analytics'],
+			slug: 'sistem-prediksi-monitoring-sensor',
+			title: 'Sistem Prediksi & Monitoring Sensor Cerdas',
+			author: 'Oleh Divisi Riset SPARK',
+			tags: ['ESP32', 'Machine Learning', 'Analytics'],
 			visual: 'cube'
 		}
 	];
@@ -80,34 +80,33 @@
 </script>
 
 <svelte:head>
-	<title>SPARK — Bangun. Belajar. Berkarya Bersama.</title>
+	<title>SPARK — Specialized Knowledge &amp; Research | Sistem Informasi UINSA</title>
 	<meta
 		name="description"
-		content="SPARK adalah rumah bagi mahasiswa dan pengembang muda peminatan Sistem Informasi untuk berkolaborasi, berbagi ilmu, dan melahirkan karya digital nyata."
+		content="SPARK (Specialized Knowledge & Research) adalah komunitas mahasiswa Program Studi Sistem Informasi UIN Sunan Ampel Surabaya yang berfokus pada riset, pengembangan, dan proyek kolaboratif Internet of Things (IoT) serta Machine Learning."
 	/>
 </svelte:head>
 
 <!-- ==========================================================================
-     1. HERO SECTION (DARK)
+1. HERO SECTION (DARK)
      ========================================================================== -->
 <section class="relative overflow-hidden bg-black-950 pt-10 pb-20 text-white lg:pt-20 lg:pb-28">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
 			<!-- Left Copy & Stats (Di bawah pada mobile, di kiri pada desktop) -->
 			<div class="order-last lg:order-first lg:col-span-6">
-				<span
-					class="text-label-caps mb-5 inline-block rounded-full bg-red-600/20 px-3.5 py-1.5 text-red-500 lg:hidden"
-				>
-					Komunitas Sistem Informasi
-				</span>
-
 				<h1 class="text-heading-1 sm:text-display-xl text-white">
-					Bangun. Belajar. Berkarya Bersama.
+					Bangun. Riset. Berkarya Bersama.
 				</h1>
 
 				<p class="text-body-l mt-6 max-w-xl text-gray-200">
-					SPARK adalah rumah bagi mahasiswa dan pengembang muda untuk berkolaborasi, berbagi ilmu,
-					dan melahirkan karya digital nyata di bidang teknologi &amp; Sistem Informasi.
+					<strong class="font-semibold text-white">
+						SPARK (Specialized Knowledge &amp; Research)
+					</strong>
+					adalah komunitas mahasiswa Sistem Informasi UIN Sunan Ampel Surabaya yang mendalami
+					<strong class="font-semibold text-white">Internet of Things (IoT)</strong> dan
+					<strong class="font-semibold text-white">Machine Learning</strong> melalui riset serta proyek
+					kolaboratif nyata.
 				</p>
 
 				<!-- CTA Buttons -->
@@ -141,7 +140,7 @@
 					<!-- Favicon Visual -->
 					<img
 						src={Icon}
-						alt="Logo SPARK"
+						alt="Logo SPARK Sistem Informasi UINSA"
 						class="relative z-10 h-60 w-60 object-contain drop-shadow-[0_25px_40px_rgba(225,29,46,0.4)] sm:h-72 sm:w-72 lg:h-96 lg:w-96"
 					/>
 				</div>
@@ -151,18 +150,21 @@
 </section>
 
 <!-- ==========================================================================
-     2. TENTANG KAMI / PILAR KOMUNITAS (WHITE)
+2. TENTANG KAMI / PILAR KOMUNITAS (WHITE)
      ========================================================================== -->
 <section class="bg-white py-20 lg:py-28">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
 			<!-- Left Heading -->
 			<div class="lg:col-span-5">
-				<span class="text-label-caps text-red-600">Tentang Kami</span>
-				<h2 class="text-heading-2 mt-3 text-black-950">Tempat ide tumbuh jadi produk nyata.</h2>
+				<span class="text-label-caps text-red-600">Tentang SPARK</span>
+				<h2 class="text-heading-2 mt-3 text-black-950">
+					Wadah eksplorasi IoT, Machine Learning, dan riset Sistem Informasi.
+				</h2>
 				<p class="text-body-m mt-4 text-gray-600">
-					Kami mempertemukan anggota dari berbagai latar, belajar lewat proyek nyata di bidang AI,
-					IoT, dan Cybersecurity—bukan sekadar teori.
+					Berawal dari diskusi IoT antar mahasiswa Sistem Informasi UINSA di Surabaya dan kini
+					merambah ke bidang <strong class="font-semibold text-black-950">Machine Learning</strong>,
+					SPARK menjembatani teori perkuliahan dengan rekayasa sistem cerdas yang aplikatif.
 				</p>
 				<div class="mt-7">
 					<a
@@ -187,9 +189,10 @@
 							<polygon points="90,32 50,54 50,92 90,70" fill="#B3121F" />
 						</svg>
 					</div>
-					<h3 class="text-heading-4 text-black-950">Belajar Bersama</h3>
+					<h3 class="text-heading-4 text-black-950">Workshop IoT &amp; ML</h3>
 					<p class="mt-2 text-sm leading-relaxed text-gray-600">
-						Workshop, mentoring, dan sesi berbagi ilmu rutin lintas peminatan Sistem Informasi.
+						Praktik langsung perangkat mikrokontroler, sensor IoT, serta pemodelan data berbasis
+						Machine Learning.
 					</p>
 				</div>
 
@@ -204,9 +207,10 @@
 							<polygon points="90,32 50,54 50,92 90,70" fill="#0A0A0A" />
 						</svg>
 					</div>
-					<h3 class="text-heading-4 text-black-950">Kolaborasi Proyek</h3>
+					<h3 class="text-heading-4 text-black-950">Studi Kasus &amp; Riset</h3>
 					<p class="mt-2 text-sm leading-relaxed text-gray-600">
-						Tim lintas divisi membangun produk digital dan riset aplikatif dari nol hingga rilis.
+						Bedah studi kasus nyata melalui pendekatan Specialized Knowledge &amp; Research untuk
+						solusi tepat guna.
 					</p>
 				</div>
 
@@ -223,9 +227,10 @@
 							<polygon points="90,32 50,54 50,92 90,70" fill="#A3A3A3" />
 						</svg>
 					</div>
-					<h3 class="text-heading-4 text-black-950">Jejaring Industri</h3>
+					<h3 class="text-heading-4 text-black-950">Proyek Kolaboratif</h3>
 					<p class="mt-2 text-sm leading-relaxed text-gray-600">
-						Terhubung langsung dengan dosen pembimbing, alumni, dan praktisi profesional.
+						Membangun jejaring dan kerja tim antar mahasiswa Sistem Informasi UINSA dari purwarupa
+						hingga implementasi.
 					</p>
 				</div>
 			</div>
@@ -234,7 +239,7 @@
 </section>
 
 <!-- ==========================================================================
-     3. AGENDA & KEGIATAN (LIGHT GRAY)
+3. AGENDA & KEGIATAN (LIGHT GRAY)
      ========================================================================== -->
 <section class="bg-gray-50 py-20 lg:py-28">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -242,7 +247,7 @@
 		<div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
 			<div>
 				<span class="text-label-caps text-red-600">Agenda &amp; Kegiatan</span>
-				<h2 class="text-heading-2 mt-2 text-black-950">Kegiatan yang bisa kamu ikuti.</h2>
+				<h2 class="text-heading-2 mt-2 text-black-950">Kegiatan dan diskusi komunitas SPARK.</h2>
 			</div>
 			<a
 				href={resolve('/(public)/agenda')}
@@ -344,7 +349,7 @@
 </section>
 
 <!-- ==========================================================================
-     4. ETALASE PROJECT (DARK)
+4. ETALASE PROJECT (DARK)
      ========================================================================== -->
 <section class="bg-black-950 py-20 text-white lg:py-28">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -352,7 +357,7 @@
 		<div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
 			<div>
 				<span class="text-label-caps text-red-500">Etalase Project</span>
-				<h2 class="text-heading-2 mt-2 text-white">Karya terbaik anggota SPARK.</h2>
+				<h2 class="text-heading-2 mt-2 text-white">Karya &amp; purwarupa anggota SPARK.</h2>
 			</div>
 			<a
 				href={resolve('/(public)/project')}
@@ -429,7 +434,7 @@
 </section>
 
 <!-- ==========================================================================
-     5. CALL TO ACTION (CTA) BANNER
+5. CALL TO ACTION (CTA) BANNER
      ========================================================================== -->
 <section class="bg-black-950 pb-20 lg:bg-white lg:py-20">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -437,9 +442,10 @@
 			class="relative overflow-hidden rounded-3xl bg-linear-to-r from-red-700 via-red-600 to-red-500 px-6 py-12 text-center text-white shadow-xl sm:px-12 lg:flex lg:items-center lg:justify-between lg:px-16 lg:py-16 lg:text-left"
 		>
 			<div class="relative z-10 max-w-xl">
-				<h2 class="text-heading-2 text-white">Siap bergabung dengan SPARK?</h2>
+				<h2 class="text-heading-2 text-white">Siap bertumbuh bersama SPARK?</h2>
 				<p class="text-body-m mt-3 text-red-50">
-					Daftar sekarang, kenali komunitasnya, dan mulai berkarya bersama 120+ anggota lain.
+					Bergabunglah bersama rekan mahasiswa Sistem Informasi UINSA untuk mengeksplorasi IoT,
+					Machine Learning, riset, dan proyek teknologi kolaboratif.
 				</p>
 
 				<div class="mt-8 flex flex-col justify-center gap-3.5 sm:flex-row lg:justify-start">
@@ -453,7 +459,7 @@
 						href={resolve('/(public)/profil')}
 						class="hidden rounded-full border border-white/40 px-7 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/10 sm:inline-block"
 					>
-						Pelajari Dulu
+						Pelajari Profil SPARK
 					</a>
 				</div>
 			</div>

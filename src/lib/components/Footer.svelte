@@ -8,23 +8,27 @@
 		<div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
 			<!-- Brand Column -->
 			<div class="lg:col-span-5">
-				<a href={resolve('/beranda')} class="flex items-center gap-2.5 text-white">
-					<img src={Icon} alt="Logo SPARK" class="h-5 w-5" />
-					<span class="font-display text-lg font-bold tracking-wider uppercase">SPARK</span>
+				<a href={resolve('/(public)/beranda')} class="flex items-center gap-2.5 text-white">
+					<img src={Icon} alt="Logo SPARK" class="h-6 w-6" />
+					<span class="font-display text-xl font-bold tracking-wider uppercase">SPARK</span>
 				</a>
-				<p class="text-body-m mt-4 max-w-sm text-gray-100">
-					Komunitas pengembang muda dan peminatan Sistem Informasi untuk berkolaborasi, riset, dan
-					membangun produk digital nyata bersama.
+				<p class="mt-2 text-xs font-semibold tracking-wider text-red-500 uppercase">
+					Specialized Knowledge &amp; Research
+				</p>
+				<p class="text-body-m mt-3 max-w-sm text-gray-200">
+					Komunitas mahasiswa Program Studi Sistem Informasi UIN Sunan Ampel Surabaya yang berfokus
+					pada riset, pengembangan, dan kolaborasi di bidang Internet of Things (IoT) serta Machine
+					Learning.
 				</p>
 			</div>
 
 			<!-- Eksplorasi -->
 			<div class="lg:col-span-2">
 				<h3 class="text-label-caps text-gray-100">Eksplorasi</h3>
-				<ul class="mt-4 space-y-2.5 text-sm text-gray-100">
+				<ul class="mt-4 space-y-2.5 text-sm text-gray-200">
 					<li>
 						<a
-							href={resolve('/beranda')}
+							href={resolve('/(public)/beranda')}
 							class="transition-colors hover:font-semibold hover:text-white"
 						>
 							Beranda
@@ -32,7 +36,7 @@
 					</li>
 					<li>
 						<a
-							href={resolve('/profil')}
+							href={resolve('/(public)/profil')}
 							class="transition-colors hover:font-semibold hover:text-white"
 						>
 							Profil &amp; Struktur
@@ -40,7 +44,7 @@
 					</li>
 					<li>
 						<a
-							href={resolve('/agenda')}
+							href={resolve('/(public)/agenda')}
 							class="transition-colors hover:font-semibold hover:text-white"
 						>
 							Agenda &amp; Kegiatan
@@ -48,7 +52,7 @@
 					</li>
 					<li>
 						<a
-							href={resolve('/project')}
+							href={resolve('/(public)/project')}
 							class="transition-colors hover:font-semibold hover:text-white"
 						>
 							Etalase Project
@@ -60,10 +64,10 @@
 			<!-- Komunitas -->
 			<div class="lg:col-span-2">
 				<h3 class="text-label-caps text-gray-100">Komunitas</h3>
-				<ul class="mt-4 space-y-2.5 text-sm text-gray-100">
+				<ul class="mt-4 space-y-2.5 text-sm text-gray-200">
 					<li>
 						<a
-							href="{resolve('/profil')}#gabung"
+							href="{resolve('/(public)/profil')}#gabung"
 							class="transition-colors hover:font-semibold hover:text-white"
 						>
 							Gabung Anggota
@@ -71,7 +75,7 @@
 					</li>
 					<li>
 						<a
-							href="{resolve('/profil')}#visi-misi"
+							href="{resolve('/(public)/profil')}#visi-misi"
 							class="transition-colors hover:font-semibold hover:text-white"
 						>
 							Visi &amp; Misi
@@ -79,23 +83,26 @@
 					</li>
 					<li>
 						<a
-							href="{resolve('/profil')}#sejarah"
+							href="{resolve('/(public)/profil')}#sejarah"
 							class="transition-colors hover:font-semibold hover:text-white"
 						>
-							Sejarah SPARK
+							Perjalanan SPARK
 						</a>
 					</li>
 				</ul>
 			</div>
 
 			<!-- Hubungi Kami -->
-			<div class="lg:col-span-2">
+			<div class="lg:col-span-3">
 				<h3 class="text-label-caps text-gray-100">Hubungi Kami</h3>
+				<p class="mt-3 text-xs leading-relaxed text-gray-400">
+					Prodi Sistem Informasi, Fakultas Sains dan Teknologi — UIN Sunan Ampel Surabaya
+				</p>
 				<div class="mt-4 flex items-center gap-3">
 					<!-- Email -->
 					<a
 						href="mailto:spark@komunitas.id"
-						aria-label="Email SPARK"
+						aria-label="Email SPARK SI UINSA"
 						title="spark@komunitas.id"
 						class="flex h-10 w-10 items-center justify-center rounded-full border border-black-700 bg-black-900 text-gray-200 transition-colors hover:border-red-600 hover:bg-red-600 hover:text-white"
 					>
@@ -120,7 +127,7 @@
 						target="_blank"
 						rel="noopener noreferrer"
 						aria-label="Instagram SPARK SI UINSA"
-						title="@spark.community"
+						title="@spark.siofficial"
 						class="flex h-10 w-10 items-center justify-center rounded-full border border-black-700 bg-black-900 text-gray-200 transition-colors hover:border-red-600 hover:bg-red-600 hover:text-white"
 					>
 						<svg
@@ -157,8 +164,11 @@
 			</div>
 		</div>
 
-		<div class="mt-12 border-t border-black-800 pt-8 text-xs text-gray-600">
-			<p>&copy; {new Date().getFullYear()} SPARK Community. Seluruh hak cipta dilindungi.</p>
+		<div class="mt-12 border-t border-black-800 pt-8 text-xs text-gray-400">
+			<p>
+				&copy; {new Date().getFullYear()} SPARK (Specialized Knowledge &amp; Research) — Sistem Informasi
+				UINSA. Seluruh hak cipta dilindungi.
+			</p>
 		</div>
 	</div>
 </footer>

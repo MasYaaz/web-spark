@@ -1,98 +1,52 @@
 <script lang="ts">
+	import AnggotaCanvas from '#lib/components/AnggotaCanvas.svelte';
 	import { resolve } from '$app/paths';
 
 	const misiList = [
-		'Menyelenggarakan pelatihan dan workshop teknologi secara rutin.',
-		'Mendorong kolaborasi proyek nyata lintas divisi dan angkatan.',
-		'Menyediakan etalase untuk memamerkan karya anggota ke publik.',
-		'Membangun jejaring dengan alumni, industri, dan komunitas lain.'
+		'Menyelenggarakan pelatihan dan workshop praktis di bidang Internet of Things (IoT) serta Machine Learning.',
+		'Mendorong riset terapan dan bedah studi kasus nyata untuk menghasilkan solusi teknologi tepat guna.',
+		'Memfasilitasi proyek kolaboratif antar mahasiswa Program Studi Sistem Informasi UINSA dari purwarupa hingga implementasi.',
+		'Membangun jejaring aktif bersama dosen pembimbing, HIMAPROSIF UINSA, alumni, dan praktisi industri.'
 	];
 
 	const milestones = [
 		{
-			year: '2022',
-			title: 'SPARK Berdiri',
-			description: 'Dibentuk oleh sekelompok mahasiswa yang gemar membangun produk digital.'
+			year: 'Mei 2025',
+			title: 'Pertemuan Perdana SPARK',
+			description:
+				'Komunitas SPARK (Specialized Knowledge & Research) resmi menggelar pertemuan perdana di Surabaya untuk memperkenalkan perangkat IoT dan menyatukan visi mahasiswa Sistem Informasi UINSA.'
 		},
 		{
-			year: '2023',
-			title: 'Divisi Terbentuk',
-			description: 'Web, Mobile, UI/UX, dan Data menjadi pilar utama belajar anggota.'
+			year: '2025',
+			title: 'SI TALK 2025 & Penguatan Riset',
+			description:
+				'Memperkenalkan SPARK sebagai komunitas IoT Sistem Informasi lewat gelar wicara SI TALK 2025 bersama HIMAPROSIF UINSA serta memulai agenda studi kasus.'
 		},
 		{
-			year: '2024',
-			title: 'Hackathon Pertama',
-			description: 'Menyelenggarakan hackathon 24 jam pertama dengan 40 peserta aktif.'
+			year: 'Akhir 2025',
+			title: 'Ekspansi ke Machine Learning',
+			description:
+				'Memperluas cakupan riset dan eksplorasi teknis dengan merambah bidang Machine Learning untuk mendukung pengembangan sistem cerdas.'
 		},
 		{
 			year: '2026',
-			title: '120+ Anggota',
-			description: 'Etalase proyek publik diluncurkan bersama jejaring alumni dan industri.'
-		}
-	];
-
-	const pengurusList = [
-		{
-			name: 'Aditya Nugraha',
-			role: 'Ketua Umum',
-			badge: 'KETUA',
-			photoUrl: ''
-		},
-		{
-			name: 'Salsabila Putri',
-			role: 'Wakil Ketua',
-			badge: 'WAKIL',
-			photoUrl: ''
-		},
-		{
-			name: 'Fajar Ramadhan',
-			role: 'Sekretaris',
-			badge: 'SEKRETARIS',
-			photoUrl: ''
-		},
-		{
-			name: 'Nabila Azzahra',
-			role: 'Bendahara',
-			badge: 'BENDAHARA',
-			photoUrl: ''
-		},
-		{
-			name: 'Rizky Pratama',
-			role: 'Kepala Divisi',
-			badge: 'WEB DEV',
-			photoUrl: ''
-		},
-		{
-			name: 'Dinda Maharani',
-			role: 'Kepala Divisi',
-			badge: 'UI/UX',
-			photoUrl: ''
-		},
-		{
-			name: 'Bagas Wicaksono',
-			role: 'Kepala Divisi',
-			badge: 'MOBILE',
-			photoUrl: ''
-		},
-		{
-			name: 'Citra Lestari',
-			role: 'Kepala Divisi',
-			badge: 'DATA',
-			photoUrl: ''
+			title: 'Platform & Etalase Proyek',
+			description:
+				'Meluncurkan portal komunitas SPARK untuk mendokumentasikan agenda, riset, dan karya kolaboratif mahasiswa Sistem Informasi UINSA.'
 		}
 	];
 </script>
 
 <svelte:head>
-	<title>Profil &amp; Struktur Pengurus — SPARK</title>
+	<title>Profil &amp; Pengurus SPARK — Sistem Informasi UINSA</title>
 	<meta
 		name="description"
-		content="Mengenal SPARK lebih dekat: visi, misi, perjalanan komunitas dari tahun ke tahun, dan struktur pengurus SPARK."
+		content="Mengenal SPARK (Specialized Knowledge & Research) Program Studi Sistem Informasi UIN Sunan Ampel Surabaya: visi, misi, perjalanan komunitas IoT dan Machine Learning, serta struktur pengurus dan anggota SPARK."
 	/>
 </svelte:head>
 
 <!-- ==========================================================================
-     1. HERO SECTION (DARK)
+1. HERO SECTION (DARK)
      ========================================================================== -->
 <section class="relative overflow-hidden bg-black-950 pt-10 pb-20 text-white lg:pt-16 lg:pb-24">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -111,14 +65,20 @@
 					<span class="text-gray-200">Profil</span>
 				</nav>
 
-				<span class="text-label-caps text-red-500">Profil Komunitas</span>
+				<span class="text-label-caps text-red-500">
+					Specialized Knowledge &amp; Research • SI UINSA
+				</span>
 
 				<h1 class="text-heading-1 sm:text-display-xl mt-3 text-white">
 					Mengenal SPARK lebih dekat.
 				</h1>
 
-				<p class="text-body-l mt-5 max-w-xl text-gray-200">
-					Visi, misi, perjalanan, dan orang-orang di balik komunitas SPARK.
+				<p class="text-body-l mt-5 max-w-2xl text-gray-200">
+					Komunitas mahasiswa Program Studi Sistem Informasi, UIN Sunan Ampel Surabaya yang berfokus
+					pada pengembangan <strong class="font-semibold text-white">
+						Internet of Things (IoT)
+					</strong>, <strong class="font-semibold text-white">Machine Learning</strong>, dan riset
+					teknologi kolaboratif.
 				</p>
 			</div>
 
@@ -136,7 +96,7 @@
 </section>
 
 <!-- ==========================================================================
-     2. VISI & MISI (WHITE)
+2. VISI & MISI (WHITE)
      ========================================================================== -->
 <section id="visi-misi" class="scroll-mt-20 bg-white py-16 lg:py-24">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -148,7 +108,8 @@
 				<div>
 					<span class="text-label-caps text-red-500">Visi</span>
 					<h2 class="text-heading-3 mt-4 leading-snug text-white">
-						Menjadi komunitas teknologi yang melahirkan inovator muda berdampak dan berdaya saing.
+						Menjadi wadah kolaboratif mahasiswa Sistem Informasi UINSA yang produktif, risetif, dan
+						solutif di bidang Internet of Things dan Machine Learning.
 					</h2>
 				</div>
 
@@ -189,13 +150,13 @@
 </section>
 
 <!-- ==========================================================================
-     3. SEJARAH / MILESTONE (DARK)
+3. SEJARAH / MILESTONE (DARK)
      ========================================================================== -->
 <section id="sejarah" class="scroll-mt-20 bg-black-950 py-20 text-white lg:py-28">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<div>
-			<span class="text-label-caps text-red-500">Sejarah</span>
-			<h2 class="text-heading-2 mt-2 text-white">Perjalanan SPARK dari tahun ke tahun.</h2>
+			<span class="text-label-caps text-red-500">Perjalanan SPARK</span>
+			<h2 class="text-heading-2 mt-2 text-white">Langkah awal dan perkembangan komunitas.</h2>
 		</div>
 
 		<!-- Timeline Grid (Vertical left-border on mobile, Horizontal top-border on desktop) -->
@@ -216,53 +177,26 @@
 </section>
 
 <!-- ==========================================================================
-     4. STRUKTUR PENGURUS (WHITE)
+4. KANVAS INTERAKTIF TREE PENGURUS & ANGGOTA SPARK
      ========================================================================== -->
-<section id="pengurus" class="scroll-mt-20 bg-white py-20 lg:py-28">
+<section id="anggota" class="scroll-mt-20 bg-white py-20 lg:py-28">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+		<!-- Header Bersih -->
 		<div>
-			<span class="text-label-caps text-red-600">Struktur Pengurus</span>
+			<span class="text-label-caps text-red-600">Pengurus &amp; Anggota Komunitas</span>
 			<h2 class="text-heading-2 mt-2 text-black-950">Orang-orang di balik SPARK.</h2>
+			<p class="mt-2 text-sm text-gray-600">
+				Seret latar kanvas untuk menggeser tampilan, atau tarik kartu anggota untuk mengatur ulang
+				susunan.
+			</p>
 		</div>
 
-		<!-- Pengurus Cards Grid (2 columns on mobile, 4 columns on desktop) -->
-		<div class="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-			{#each pengurusList as person (person.name)}
-				<div
-					class="flex flex-col items-center rounded-2xl border border-gray-200/90 bg-white px-4 py-7 text-center transition-all hover:-translate-y-1 hover:shadow-md sm:px-6 sm:py-8"
-				>
-					<!-- Avatar / Red Sphere Placeholder -->
-					{#if person.photoUrl}
-						<img
-							src={person.photoUrl}
-							alt={person.name}
-							class="h-20 w-20 rounded-full object-cover shadow-md sm:h-24 sm:w-24"
-						/>
-					{:else}
-						<div
-							class="h-20 w-20 rounded-full bg-linear-to-br from-red-500 via-red-600 to-red-900 shadow-inner sm:h-24 sm:w-24"
-							aria-hidden="true"
-						></div>
-					{/if}
-
-					<h3 class="mt-5 font-display text-base font-bold text-black-950 sm:text-lg">
-						{person.name}
-					</h3>
-					<p class="mt-1 text-xs text-gray-600 sm:text-sm">{person.role}</p>
-
-					<span
-						class="text-label-caps mt-4 inline-block rounded-full bg-red-50 px-3 py-1 text-[10px] font-bold text-red-600 sm:text-xs"
-					>
-						{person.badge}
-					</span>
-				</div>
-			{/each}
-		</div>
+		<AnggotaCanvas />
 	</div>
 </section>
 
 <!-- ==========================================================================
-     5. INFO GABUNG KOMUNITAS (#gabung)
+5. INFO GABUNG KOMUNITAS (#gabung)
      ========================================================================== -->
 <section id="gabung" class="scroll-mt-20 bg-gray-50 py-16 lg:py-24">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -273,9 +207,8 @@
 				<span class="text-label-caps text-red-600">Bergabung Bersama Kami</span>
 				<h2 class="text-heading-2 mt-2 text-black-950">Tertarik menjadi bagian dari SPARK?</h2>
 				<p class="text-body-m mt-3 text-gray-600">
-					Diskusi harian, informasi rekrutmen anggota baru, dan kolaborasi proyek dilakukan melalui
-					server Discord resmi SPARK. Gabung sekarang untuk terhubung dengan pengurus dan anggota
-					lainnya.
+					Terbuka bagi mahasiswa Program Studi Sistem Informasi UIN Sunan Ampel Surabaya yang ingin
+					belajar, berdiskusi, dan berkolaborasi dalam proyek IoT maupun Machine Learning.
 				</p>
 			</div>
 
