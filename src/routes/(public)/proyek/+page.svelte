@@ -1,88 +1,22 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { proyekCategories, proyekList, type ProyekVisual } from '#lib/data/proyek.ts';
 
-	interface ProjectItem {
-		slug: string;
-		title: string;
-		author: string;
-		category: 'Web' | 'Mobile' | 'UI/UX' | 'Data & AI';
-		tags: string[];
-		visual: 'sphere' | 'ring' | 'cube' | 'cube-dark' | 'sphere-white' | 'cube-white';
-		description: string;
-		repoUrl?: string;
-		demoUrl?: string;
-	}
-
-	const projects: ProjectItem[] = [
-		{
-			slug: 'aplikasi-absensi-pintar',
-			title: 'Aplikasi Absensi Pintar',
-			author: 'Oleh Rizky Pratama',
-			category: 'Mobile',
-			tags: ['Flutter', 'Firebase'],
-			visual: 'sphere',
-			description:
-				'Aplikasi presensi kehadiran berbasis geofencing dan pengenalan wajah untuk kegiatan kampus.'
-		},
-		{
-			slug: 'platform-event-kampus',
-			title: 'Platform Event Kampus',
-			author: 'Oleh Dinda Maharani',
-			category: 'Web',
-			tags: ['React', 'Laravel'],
-			visual: 'ring',
-			description:
-				'Sistem manajemen tiket, registrasi peserta, dan sertifikat digital untuk acara mahasiswa.'
-		},
-		{
-			slug: 'dashboard-analitik-komunitas',
-			title: 'Dashboard Analitik Komunitas',
-			author: 'Oleh Bagas Wicaksono',
-			category: 'Data & AI',
-			tags: ['Vue', 'Chart.js'],
-			visual: 'cube',
-			description:
-				'Visualisasi data keaktifan anggota, kontribusi proyek, dan metrik pertumbuhan komunitas.'
-		},
-		{
-			slug: 'desain-sistem-spark-ui',
-			title: 'SPARK Design System v2',
-			author: 'Oleh Salsabila Putri',
-			category: 'UI/UX',
-			tags: ['Figma', 'Design Tokens'],
-			visual: 'cube-dark',
-			description:
-				'Kumpulan komponen antarmuka, panduan tipografi, dan palet warna standar komunitas SPARK.'
-		},
-		{
-			slug: 'sistem-monitoring-iot-lab',
-			title: 'Sistem Monitoring IoT Lab',
-			author: 'Oleh Fajar Ramadhan',
-			category: 'Web',
-			tags: ['SvelteKit', 'MQTT', 'PostgreSQL'],
-			visual: 'sphere-white',
-			description:
-				'Pemantauan suhu, kelembapan, dan penggunaan perangkat laboratorium secara real-time.'
-		},
-		{
-			slug: 'asisten-belajar-ai-si',
-			title: 'Asisten Riset Sistem Informasi',
-			author: 'Oleh Citra Lestari',
-			category: 'Data & AI',
-			tags: ['Python', 'RAG', 'FastAPI'],
-			visual: 'cube-white',
-			description:
-				'Chatbot berbasis dokumen akademik untuk membantu mahasiswa mencari referensi jurnal dan modul.'
-		}
+	const categories = ['Semua', ...proyekCategories];
+	const fallbackVisuals: ProyekVisual[] = [
+		'sphere',
+		'ring',
+		'cube',
+		'cube-dark',
+		'sphere-white',
+		'cube-white'
 	];
-
-	const categories = ['Semua', 'Web', 'Mobile', 'UI/UX', 'Data & AI'];
 
 	let selectedCategory = $state('Semua');
 	let searchQuery = $state('');
 
 	const filteredProjects = $derived.by(() => {
-		return projects.filter((project) => {
+		return proyekList.filter((project) => {
 			const matchesCategory = selectedCategory === 'Semua' || project.category === selectedCategory;
 
 			const q = searchQuery.trim().toLowerCase();
@@ -90,6 +24,7 @@
 				q === '' ||
 				project.title.toLowerCase().includes(q) ||
 				project.author.toLowerCase().includes(q) ||
+				project.summary.toLowerCase().includes(q) ||
 				project.tags.some((tag) => tag.toLowerCase().includes(q));
 
 			return matchesCategory && matchesSearch;
@@ -98,10 +33,10 @@
 </script>
 
 <svelte:head>
-	<title>Etalase Project — SPARK</title>
+	<title>Etalase Proyek | SPARK SI UINSA</title>
 	<meta
 		name="description"
-		content="Karya nyata anggota SPARK di bidang Web, Mobile, UI/UX, serta Data & AI."
+		content="Karya nyata anggota SPARK di bidang Internet of Things, Machine Learning, Web & Mobile, serta UI/UX."
 	/>
 </svelte:head>
 
@@ -114,7 +49,7 @@
 		>
 			<a href={resolve('/(public)/beranda')} class="transition-colors hover:text-white">Beranda</a>
 			<span>/</span>
-			<span class="text-gray-200">Etalase Project</span>
+			<span class="text-gray-200">Etalase Proyek</span>
 		</nav>
 
 		<!-- Header -->
@@ -122,13 +57,14 @@
 			<span class="text-label-caps text-red-500">Etalase Proyek</span>
 			<h1 class="text-heading-1 sm:text-display-xl mt-3 text-white">Karya nyata anggota SPARK.</h1>
 			<p class="text-body-l mt-4 hidden text-gray-200 sm:block">
-				Eksplorasi aplikasi, riset, dan desain produk digital hasil kolaborasi lintas divisi.
+				Eksplorasi purwarupa perangkat IoT, model Machine Learning, dan produk digital hasil
+				kolaborasi anggota.
 			</p>
 		</div>
 
 		<!-- Search & Category Filter Controls -->
 		<div class="mt-8 flex flex-col gap-4 lg:mt-10 lg:flex-row lg:items-center lg:justify-between">
-			<!-- Search Input (Top on Mobile, Right on Desktop) -->
+			<!-- Search Input -->
 			<div class="relative w-full lg:order-last lg:w-80">
 				<svg
 					class="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-gray-400"
@@ -146,12 +82,12 @@
 				<input
 					type="search"
 					bind:value={searchQuery}
-					placeholder="Cari nama proyek..."
+					placeholder="Cari nama proyek atau teknologi..."
 					class="w-full rounded-full border border-black-800 bg-black-900 py-3 pr-4 pl-11 text-sm text-white placeholder-gray-400 transition-colors focus:border-red-600 focus:outline-none"
 				/>
 			</div>
 
-			<!-- Filter Pills (Horizontal scroll on Mobile, Left on Desktop) -->
+			<!-- Filter Pills -->
 			<div
 				class="-mx-4 flex items-center gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0 lg:order-first"
 			>
@@ -173,23 +109,38 @@
 		<!-- Project Cards Grid -->
 		{#if filteredProjects.length > 0}
 			<div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-10 lg:grid-cols-3">
-				{#each filteredProjects as project (project.slug)}
-					<article
-						class="group flex flex-col overflow-hidden rounded-3xl border border-black-800 bg-black-900 transition-all hover:-translate-y-1 hover:border-black-600"
+				{#each filteredProjects as project, idx (project.slug)}
+					{@const visual = project.visual ?? fallbackVisuals[idx % fallbackVisuals.length]}
+					<a
+						href="{resolve('/(public)/proyek')}/{project.slug}"
+						class="group flex flex-col overflow-hidden rounded-3xl border border-black-800 bg-black-900 transition-all hover:-translate-y-1 hover:border-red-600/60"
 					>
 						<!-- Card Visual Header -->
 						<div
-							class="relative flex h-52 items-center justify-center bg-linear-to-b from-black-800 via-red-900/50 to-red-700/80 p-6"
+							class="relative flex h-52 items-center justify-center overflow-hidden bg-linear-to-b from-black-800 via-red-900/50 to-red-700/80 p-6"
 						>
-							{#if project.visual === 'sphere'}
+							<!-- Status Badge -->
+							<span
+								class="absolute top-4 right-4 z-10 rounded-full border border-white/15 bg-black-950/75 px-3 py-1 text-[11px] font-medium text-gray-200 backdrop-blur-xs"
+							>
+								{project.status}
+							</span>
+
+							{#if project.coverUrl}
+								<img
+									src={project.coverUrl}
+									alt={project.title}
+									class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+								/>
+							{:else if visual === 'sphere'}
 								<div
 									class="h-24 w-24 rounded-full bg-linear-to-br from-red-500 via-red-600 to-red-900 shadow-[0_20px_35px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110"
 								></div>
-							{:else if project.visual === 'ring'}
+							{:else if visual === 'ring'}
 								<div
 									class="h-24 w-24 rounded-full border-16 border-gray-200 shadow-[0_20px_35px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110"
 								></div>
-							{:else if project.visual === 'cube'}
+							{:else if visual === 'cube'}
 								<svg
 									class="h-24 w-24 drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110"
 									viewBox="0 0 100 100"
@@ -198,7 +149,7 @@
 									<polygon points="10,32 50,54 50,92 10,70" fill="#E11D2E" />
 									<polygon points="90,32 50,54 50,92 90,70" fill="#9F121E" />
 								</svg>
-							{:else if project.visual === 'cube-dark'}
+							{:else if visual === 'cube-dark'}
 								<svg
 									class="h-24 w-24 drop-shadow-[0_20px_35px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-110"
 									viewBox="0 0 100 100"
@@ -207,7 +158,7 @@
 									<polygon points="10,32 50,54 50,92 10,70" fill="#1B1B1B" />
 									<polygon points="90,32 50,54 50,92 90,70" fill="#0A0A0A" />
 								</svg>
-							{:else if project.visual === 'sphere-white'}
+							{:else if visual === 'sphere-white'}
 								<div
 									class="h-24 w-24 rounded-full bg-linear-to-br from-white via-gray-200 to-gray-400 shadow-[0_20px_35px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110"
 								></div>
@@ -226,12 +177,17 @@
 						<!-- Card Body -->
 						<div class="flex flex-1 flex-col justify-between p-6">
 							<div>
-								<h2 class="text-heading-4 text-white transition-colors group-hover:text-red-500">
+								<span class="text-label-caps text-[10px] text-red-500">
+									{project.category} &bull; {project.year}
+								</span>
+								<h2
+									class="text-heading-4 mt-2 text-white transition-colors group-hover:text-red-500"
+								>
 									{project.title}
 								</h2>
-								<p class="mt-1.5 text-xs text-gray-200">{project.author}</p>
+								<p class="mt-1.5 text-xs text-gray-300">{project.author}</p>
 								<p class="mt-3 line-clamp-2 text-sm text-gray-400">
-									{project.description}
+									{project.summary}
 								</p>
 							</div>
 
@@ -245,7 +201,7 @@
 								{/each}
 							</div>
 						</div>
-					</article>
+					</a>
 				{/each}
 			</div>
 		{:else}

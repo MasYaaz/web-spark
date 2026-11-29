@@ -1,0 +1,13 @@
+---
+category: Liputan
+title: Rekap Workshop Git 60 Peserta Hadir
+publishedAt: 2026-11-15T10:00:00+07:00
+author: Divisi Media & Informasi
+readTime: 2 menit baca
+cover: rekap-workshop-git.webp
+excerpt: Sebanyak 60 mahasiswa Sistem Informasi UINSA mengikuti praktik langsung manajemen versi kode dan kolaborasi repositori bersama mentor SPARK.
+---
+
+Workshop pengelolaan repositori menggunakan Git dan GitHub yang diselenggarakan SPARK diikuti secara antusias oleh 60 peserta lintas angkatan.
+
+Seluruh peserta mempraktikkan langsung alur pembuatan commit, branching, hingga simulasi pull request sebagai bekal pengerjaan proyek kolaboratif.

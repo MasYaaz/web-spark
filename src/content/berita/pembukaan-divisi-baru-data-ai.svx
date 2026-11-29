@@ -1,0 +1,13 @@
+---
+category: Pengumuman
+title: Pembukaan Divisi Baru Data & AI
+publishedAt: 2026-11-28T10:00:00+07:00
+author: Pengurus Inti SPARK
+readTime: 3 menit baca
+cover: divisi-data-ai.webp
+excerpt: Memperluas fokus riset komunitas, SPARK resmi membuka konsentrasi eksplorasi Data & AI untuk mendukung proyek analitik dan pembelajaran mesin anggota.
+---
+
+Seiring meningkatnya minat riset mahasiswa Sistem Informasi UINSA pada pengolahan data cerdas, SPARK resmi memperkuat lini eksplorasinya di bidang Data & Artificial Intelligence.
+
+Konsentrasi ini akan berjalan berdampingan dengan bidang Internet of Things sehingga data yang dikumpulkan dari perangkat keras dapat diolah menjadi wawasan prediktif.

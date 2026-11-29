@@ -1,3 +1,5 @@
+import { getAsset } from '#lib/utils/assets.ts';
+
 export interface CommunityMember {
 	id: string;
 	parentId: string | null;
@@ -10,41 +12,15 @@ export interface CommunityMember {
 	z: number;
 }
 
-// Import otomatis semua gambar di folder komunitas sekaligus
-const communityImages = import.meta.glob<string>(
-	'#lib/assets/komunitas/*.{webp,png,jpg,jpeg,avif}',
-	{
-		eager: true,
-		import: 'default'
-	}
-);
-
-// Helper pencari URL gambar cukup dari nama file (dengan atau tanpa ekstensi)
-function getPhoto(fileName?: string): string {
-	if (!fileName) return '';
-	const target = fileName.toLowerCase();
-
-	for (const [path, url] of Object.entries(communityImages)) {
-		const baseWithExt = path.split('/').pop()?.toLowerCase() ?? '';
-		const baseWithoutExt = baseWithExt.replace(/\.[^.]+$/, '');
-
-		if (baseWithExt === target || baseWithoutExt === target) {
-			return url;
-		}
-	}
-
-	return '';
-}
-
 export const initialTreeMembers: CommunityMember[] = [
-	// ==================== LEVEL 1: KETUA KOMUNITAS ====================
+	// ==================== LEVEL 1: KETUA anggota ====================
 	{
 		id: 'ketua',
 		parentId: null,
 		name: 'Ramaja Gandi Kusuma',
 		focus: 'Pengurus Inti',
-		badge: 'KETUA KOMUNITAS',
-		photoUrl: getPhoto('ramaja.webp'),
+		badge: 'KETUA anggota',
+		photoUrl: getAsset('anggota', 'ramaja.webp'),
 		x: 50,
 		y: 10,
 		z: 30
@@ -57,7 +33,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Muhammad Ilham Nurcahyo',
 		focus: 'Pengurus Inti • Koord. IoT',
 		badge: 'WAKIL KETUA 1',
-		photoUrl: getPhoto('ilham.webp'),
+		photoUrl: getAsset('anggota', 'ilham.webp'),
 		x: 20,
 		y: 29,
 		z: 25
@@ -68,7 +44,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Siti Qomariah',
 		focus: 'Pengurus Inti',
 		badge: 'SEKRETARIS',
-		photoUrl: getPhoto('siti.webp'),
+		photoUrl: getAsset('anggota', 'siti.webp'),
 		x: 36,
 		y: 29,
 		z: 24
@@ -79,7 +55,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Faizah Aulia Firdaus',
 		focus: 'Pengurus Inti',
 		badge: 'BENDAHARA',
-		photoUrl: getPhoto('faizah.webp'),
+		photoUrl: getAsset('anggota', 'faizah.webp'),
 		x: 50,
 		y: 29,
 		z: 23
@@ -90,7 +66,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Yudistian Dzaky Yassar',
 		focus: 'Pengurus Inti • Koord. ML',
 		badge: 'WAKIL KETUA 2',
-		photoUrl: getPhoto('yudistian.webp'),
+		photoUrl: getAsset('anggota', 'yudistian.webp'),
 		x: 64,
 		y: 29,
 		z: 26
@@ -101,7 +77,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Luthfi Kurnia Hadi',
 		focus: 'Pengurus Inti',
 		badge: 'PENANGGUNG JAWAB',
-		photoUrl: getPhoto('luthfi.webp'),
+		photoUrl: getAsset('anggota', 'luthfi.webp'),
 		x: 92,
 		y: 29,
 		z: 22
@@ -114,7 +90,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Seva Anggry Pradana',
 		focus: 'Hubungan Eksternal',
 		badge: 'INTERNET OF THINGS (IOT)',
-		photoUrl: getPhoto('seva.webp'),
+		photoUrl: getAsset('anggota', 'seva.webp'),
 		x: 4,
 		y: 55,
 		z: 10
@@ -125,7 +101,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Rafly Chandra Winata',
 		focus: 'Riset & Teknologi',
 		badge: 'INTERNET OF THINGS (IOT)',
-		photoUrl: getPhoto('rafly.webp'),
+		photoUrl: getAsset('anggota', 'rafly.webp'),
 		x: 12,
 		y: 55,
 		z: 11
@@ -136,7 +112,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Ahmad Khoirur Rohman',
 		focus: 'Riset & Teknologi',
 		badge: 'INTERNET OF THINGS (IOT)',
-		photoUrl: getPhoto('irur.webp'),
+		photoUrl: getAsset('anggota', 'irur.webp'),
 		x: 20,
 		y: 55,
 		z: 12
@@ -147,7 +123,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Nadiya Putri Intan Nur Rahmadhani',
 		focus: 'Media & Informasi',
 		badge: 'INTERNET OF THINGS (IOT)',
-		photoUrl: getPhoto('nadiya.webp'),
+		photoUrl: getAsset('anggota', 'nadiya.webp'),
 		x: 28,
 		y: 55,
 		z: 13
@@ -158,7 +134,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Muhammad Irsyad Firmansyah',
 		focus: 'Hubungan Eksternal',
 		badge: 'INTERNET OF THINGS (IOT)',
-		photoUrl: getPhoto('irsyad.webp'),
+		photoUrl: getAsset('anggota', 'irsyad.webp'),
 		x: 36,
 		y: 55,
 		z: 14
@@ -169,7 +145,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Mokh. Faisol Nahdah Maulana',
 		focus: 'Hubungan Eksternal',
 		badge: 'INTERNET OF THINGS (IOT)',
-		photoUrl: getPhoto('faisol.webp'),
+		photoUrl: getAsset('anggota', 'faisol.webp'),
 		x: 4,
 		y: 82,
 		z: 5
@@ -180,7 +156,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Daffa Danendra Fairuzza',
 		focus: 'Hubungan Eksternal',
 		badge: 'INTERNET OF THINGS (IOT)',
-		photoUrl: getPhoto('daffa.webp'),
+		photoUrl: getAsset('anggota', 'daffa.webp'),
 		x: 12,
 		y: 82,
 		z: 6
@@ -191,7 +167,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Umar Abdul Rahman',
 		focus: 'Media & Informasi',
 		badge: 'INTERNET OF THINGS (IOT)',
-		photoUrl: getPhoto('umar.webp'),
+		photoUrl: getAsset('anggota', 'umar.webp'),
 		x: 20,
 		y: 82,
 		z: 7
@@ -202,7 +178,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Novan Musyafatoni',
 		focus: 'Riset & Teknologi',
 		badge: 'INTERNET OF THINGS (IOT)',
-		photoUrl: getPhoto('novan.webp'),
+		photoUrl: getAsset('anggota', 'novan.webp'),
 		x: 28,
 		y: 82,
 		z: 8
@@ -213,7 +189,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Balqis Zuhruf Muttaqin',
 		focus: 'Riset & Teknologi',
 		badge: 'INTERNET OF THINGS (IOT)',
-		photoUrl: getPhoto('balqis.webp'),
+		photoUrl: getAsset('anggota', 'balqis.webp'),
 		x: 36,
 		y: 82,
 		z: 9
@@ -226,7 +202,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Aflah Mahdi Yazdi',
 		focus: 'Riset & Teknologi',
 		badge: 'MACHINE LEARNING',
-		photoUrl: getPhoto('aflah.webp'),
+		photoUrl: getAsset('anggota', 'aflah.webp'),
 		x: 48,
 		y: 55,
 		z: 15
@@ -237,7 +213,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Rini Fatmawati',
 		focus: 'Media & Informasi',
 		badge: 'MACHINE LEARNING',
-		photoUrl: getPhoto('rini.webp'),
+		photoUrl: getAsset('anggota', 'rini.webp'),
 		x: 56,
 		y: 55,
 		z: 16
@@ -248,7 +224,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Erridho Ramadhani Setiawan',
 		focus: 'Hubungan Eksternal',
 		badge: 'MACHINE LEARNING',
-		photoUrl: getPhoto('erridho.webp'),
+		photoUrl: getAsset('anggota', 'erridho.webp'),
 		x: 64,
 		y: 55,
 		z: 17
@@ -259,7 +235,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Mohammad Fadlullah Nuri Zam Zami',
 		focus: 'Hubungan Eksternal',
 		badge: 'MACHINE LEARNING',
-		photoUrl: getPhoto('zami.webp'),
+		photoUrl: getAsset('anggota', 'zami.webp'),
 		x: 72,
 		y: 55,
 		z: 18
@@ -270,7 +246,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Achmad Raihan',
 		focus: 'Hubungan Eksternal',
 		badge: 'MACHINE LEARNING',
-		photoUrl: getPhoto('raihan.webp'),
+		photoUrl: getAsset('anggota', 'raihan.webp'),
 		x: 80,
 		y: 55,
 		z: 19
@@ -281,7 +257,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Ulfa Nur Lailatul Fajriyah',
 		focus: 'Media & Informasi',
 		badge: 'MACHINE LEARNING',
-		photoUrl: getPhoto('ulfa.webp'),
+		photoUrl: getAsset('anggota', 'ulfa.webp'),
 		x: 48,
 		y: 82,
 		z: 1
@@ -292,7 +268,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Alif Faiz Fadhilah',
 		focus: 'Riset & Teknologi',
 		badge: 'MACHINE LEARNING',
-		photoUrl: getPhoto('alif.webp'),
+		photoUrl: getAsset('anggota', 'alif.webp'),
 		x: 56,
 		y: 82,
 		z: 2
@@ -303,7 +279,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Ammar Arifin',
 		focus: 'Riset & Teknologi',
 		badge: 'MACHINE LEARNING',
-		photoUrl: getPhoto('ammar.webp'),
+		photoUrl: getAsset('anggota', 'ammar.webp'),
 		x: 64,
 		y: 82,
 		z: 3
@@ -314,7 +290,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Che Mezofiona Azzahra',
 		focus: 'Media & Informasi',
 		badge: 'MACHINE LEARNING',
-		photoUrl: getPhoto('che.webp'),
+		photoUrl: getAsset('anggota', 'che.webp'),
 		x: 72,
 		y: 82,
 		z: 4
@@ -325,7 +301,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Afifah Nur Farida',
 		focus: 'Hubungan Eksternal',
 		badge: 'MACHINE LEARNING',
-		photoUrl: getPhoto('afifah.webp'),
+		photoUrl: getAsset('anggota', 'afifah.webp'),
 		x: 80,
 		y: 82,
 		z: 5
@@ -338,7 +314,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Ramandika Arya Wibowo',
 		focus: 'Non-Technical',
 		badge: 'MEDIA & INFORMASI',
-		photoUrl: getPhoto('ramandika.webp'),
+		photoUrl: getAsset('anggota', 'ramandika.webp'),
 		x: 92,
 		y: 49,
 		z: 20
@@ -349,7 +325,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Izzan Itsna Rafif',
 		focus: 'Non-Technical',
 		badge: 'MEDIA & INFORMASI',
-		photoUrl: getPhoto('izzan.webp'),
+		photoUrl: getAsset('anggota', 'izzan.webp'),
 		x: 92,
 		y: 68,
 		z: 21
@@ -360,7 +336,7 @@ export const initialTreeMembers: CommunityMember[] = [
 		name: 'Hafid Aji Fauzan',
 		focus: 'Non-Technical',
 		badge: 'MEDIA & INFORMASI',
-		photoUrl: getPhoto('hafid.webp'),
+		photoUrl: getAsset('anggota', 'hafid.webp'),
 		x: 92,
 		y: 87,
 		z: 22

@@ -1,0 +1,34 @@
+---
+title: Sistem Monitoring IoT Lab
+author: Oleh Fajar Ramadhan & Tim IoT
+category: Internet of Things
+year: '2026'
+status: Purwarupa
+tags:
+  - ESP32
+  - MQTT
+  - SvelteKit
+  - PostgreSQL
+summary: Pemantauan suhu, kelembapan, dan penggunaan perangkat laboratorium secara real-time.
+cover: monitoring-iot-lab-cover.webp
+gallery:
+  - monitoring-iot-lab-1.webp
+visual: sphere-white
+members:
+  - Fajar Ramadhan
+  - Muhammad Ilham Nurcahyo
+  - Ahmad Khoirur Rohman
+repoUrl: https://github.com
+---
+
+## Latar Belakang
+
+Pengelolaan ruang laboratorium komputer dan perangkat riset membutuhkan pemantauan kondisi lingkungan yang stabil agar perangkat keras bekerja optimal.
+
+## Arsitektur Sistem
+
+Sistem ini menggunakan mikrokontroler **ESP32** yang terhubung dengan sensor **DHT22** dan sensor arus untuk membaca kondisi ruangan secara berkala.
+
+- **Protokol Komunikasi:** Menggunakan broker **MQTT** untuk pengiriman telemetri latensi rendah.
+- **Antarmuka Pemantauan:** Dibangun dengan **SvelteKit** untuk menampilkan grafik histori suhu dan status perangkat aktif.
+- **Penyimpanan Data:** Log sensor disimpan ke **PostgreSQL** guna analisis pola penggunaan laboratorium.

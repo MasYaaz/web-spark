@@ -38,7 +38,7 @@
 </script>
 
 <svelte:head>
-	<title>Profil &amp; Pengurus SPARK — Sistem Informasi UINSA</title>
+	<title>Profil Komunitas | SPARK SI UINSA</title>
 	<meta
 		name="description"
 		content="Mengenal SPARK (Specialized Knowledge & Research) Program Studi Sistem Informasi UIN Sunan Ampel Surabaya: visi, misi, perjalanan komunitas IoT dan Machine Learning, serta struktur pengurus dan anggota SPARK."

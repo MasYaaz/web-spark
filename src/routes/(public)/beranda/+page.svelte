@@ -80,7 +80,7 @@
 </script>
 
 <svelte:head>
-	<title>SPARK — Specialized Knowledge &amp; Research | Sistem Informasi UINSA</title>
+	<title>Beranda | SPARK SI UINSA</title>
 	<meta
 		name="description"
 		content="SPARK (Specialized Knowledge & Research) adalah komunitas mahasiswa Program Studi Sistem Informasi UIN Sunan Ampel Surabaya yang berfokus pada riset, pengembangan, dan proyek kolaboratif Internet of Things (IoT) serta Machine Learning."
@@ -118,7 +118,7 @@
 						Gabung Komunitas
 					</a>
 					<a
-						href={resolve('/(public)/project')}
+						href={resolve('/(public)/proyek')}
 						class="rounded-full border border-black-600 px-7 py-3.5 text-center text-sm font-medium text-white transition-colors hover:border-white hover:bg-black-900"
 					>
 						Lihat Etalase Project
@@ -360,7 +360,7 @@
 				<h2 class="text-heading-2 mt-2 text-white">Karya &amp; purwarupa anggota SPARK.</h2>
 			</div>
 			<a
-				href={resolve('/(public)/project')}
+				href={resolve('/(public)/proyek')}
 				class="hidden items-center gap-1.5 rounded-full border border-black-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-white hover:bg-black-900 sm:inline-flex"
 			>
 				Jelajahi Project <span aria-hidden="true">&rarr;</span>
@@ -371,7 +371,7 @@
 		<div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
 			{#each featuredProjects as project (project.slug)}
 				<a
-					href="{resolve('/(public)/project')}/{project.slug}"
+					href="{resolve('/(public)/proyek')}/{project.slug}"
 					class="group flex flex-col overflow-hidden rounded-2xl border border-black-800 bg-black-900 transition-all hover:-translate-y-1 hover:border-black-600"
 				>
 					<!-- Project Visual Thumbnail -->
@@ -424,7 +424,7 @@
 		<!-- Mobile "Jelajahi Project" Button -->
 		<div class="mt-8 sm:hidden">
 			<a
-				href={resolve('/(public)/project')}
+				href={resolve('/(public)/proyek')}
 				class="inline-flex items-center gap-1.5 rounded-full border border-black-600 px-6 py-3 text-sm font-medium text-white"
 			>
 				Jelajahi Project <span aria-hidden="true">&rarr;</span>

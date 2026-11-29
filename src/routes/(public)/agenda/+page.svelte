@@ -1,125 +1,27 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import { agendaCategories, agendaList } from '#lib/data/agenda.ts';
 
-	interface ArticleItem {
-		id?: string;
-		title: string;
-		slug: string;
-		excerpt?: string | null;
-		content?: string | null;
-		cover_image_url?: string | null;
-		published_at: string | Date | null;
-		category_name?: string | null;
-		category_slug?: string | null;
-		location?: string;
-	}
-
-	interface CategoryItem {
-		id?: string;
-		name: string;
-		slug: string;
-	}
-
-	let { data }: { data: { articles: ArticleItem[]; categories: CategoryItem[] } } = $props();
-
-	// Fallback data jika database masih kosong
-	const fallbackAgendas: ArticleItem[] = [
-		{
-			slug: 'workshop-ui-ux-dengan-figma',
-			category_name: 'WORKSHOP',
-			title: 'Workshop UI/UX dengan Figma',
-			published_at: '2026-11-21T09:00:00Z',
-			location: 'Lab Komputer'
-		},
-		{
-			slug: 'seminar-karier-di-dunia-teknologi',
-			category_name: 'SEMINAR',
-			title: 'Seminar Karier di Dunia Teknologi',
-			published_at: '2026-12-05T13:00:00Z',
-			location: 'Aula Utama'
-		},
-		{
-			slug: 'spark-hackathon-24-jam',
-			category_name: 'LOMBA',
-			title: 'SPARK Hackathon 24 Jam',
-			published_at: '2026-12-19T08:00:00Z',
-			location: 'Gedung Inovasi'
-		},
-		{
-			slug: 'git-github-untuk-pemula',
-			category_name: 'WORKSHOP',
-			title: 'Git & GitHub untuk Pemula',
-			published_at: '2027-01-09T09:00:00Z',
-			location: 'Lab Komputer'
-		},
-		{
-			slug: 'sharing-session-karier-backend',
-			category_name: 'SEMINAR',
-			title: 'Sharing Session Karier Backend',
-			published_at: '2027-01-23T14:00:00Z',
-			location: 'Online'
-		},
-		{
-			slug: 'open-recruitment-anggota-baru',
-			category_name: 'PENGUMUMAN',
-			title: 'Open Recruitment Anggota Baru',
-			published_at: '2027-02-06T08:00:00Z',
-			location: 'Pendaftaran Online'
-		}
-	];
-
-	const fallbackNews: ArticleItem[] = [
-		{
-			slug: 'spark-juara-2-di-hackathon-nasional-2026',
-			category_name: 'PRESTASI',
-			title: 'SPARK Juara 2 di Hackathon Nasional 2026',
-			published_at: '2026-10-12T10:00:00Z',
-			excerpt: '4 menit baca'
-		},
-		{
-			slug: 'pembukaan-divisi-baru-data-ai',
-			category_name: 'PENGUMUMAN',
-			title: 'Pembukaan Divisi Baru: Data & AI',
-			published_at: '2026-11-28T10:00:00Z',
-			excerpt: '3 menit baca'
-		},
-		{
-			slug: 'rekap-workshop-git-60-peserta-hadir',
-			category_name: 'LIPUTAN',
-			title: 'Rekap Workshop Git: 60 Peserta Hadir',
-			published_at: '2026-11-15T10:00:00Z',
-			excerpt: '2 menit baca'
-		}
-	];
-
-	// State Filter, Pencarian & Pagination
 	let selectedCategory = $state('Semua');
 	let searchQuery = $state('');
 	let currentPage = $state(1);
 	const itemsPerPage = 6;
 
-	const sourceAgendas = $derived(data?.articles?.length > 0 ? data.articles : fallbackAgendas);
+	const categoryTabs = ['Semua', ...agendaCategories];
 
-	const categoryTabs = $derived.by(() => {
-		if (data?.categories?.length > 0) {
-			return ['Semua', ...data.categories.map((c) => c.name)];
-		}
-		return ['Semua', 'Workshop', 'Seminar', 'Lomba', 'Pengumuman'];
-	});
-
-	// Filter berdasarkan kategori & kata kunci
 	const filteredAgendas = $derived.by(() => {
-		return sourceAgendas.filter((item) => {
+		return agendaList.filter((item) => {
 			const matchesCategory =
 				selectedCategory === 'Semua' ||
-				(item.category_name ?? '').toLowerCase() === selectedCategory.toLowerCase();
+				item.category.toLowerCase() === selectedCategory.toLowerCase();
 
 			const q = searchQuery.trim().toLowerCase();
 			const matchesSearch =
 				q === '' ||
 				item.title.toLowerCase().includes(q) ||
-				(item.excerpt ?? '').toLowerCase().includes(q) ||
-				(item.category_name ?? '').toLowerCase().includes(q);
+				item.summary.toLowerCase().includes(q) ||
+				item.category.toLowerCase().includes(q) ||
+				item.location.toLowerCase().includes(q);
 
 			return matchesCategory && matchesSearch;
 		});
@@ -132,13 +34,6 @@
 		return filteredAgendas.slice(start, start + itemsPerPage);
 	});
 
-	const communityNews = $derived.by(() => {
-		if (data?.articles?.length > 0) {
-			return data.articles.slice(0, 3);
-		}
-		return fallbackNews;
-	});
-
 	function selectCategory(cat: string) {
 		selectedCategory = cat;
 		currentPage = 1;
@@ -148,15 +43,15 @@
 		currentPage = 1;
 	}
 
-	function formatBadgeDate(dateInput: string | Date | null) {
-		const date = dateInput ? new Date(dateInput) : new Date();
+	function formatBadgeDate(dateInput: string) {
+		const date = new Date(dateInput);
 		const day = date.toLocaleDateString('id-ID', { day: '2-digit' });
 		const month = date.toLocaleDateString('id-ID', { month: 'short' }).toUpperCase();
 		return { day, month };
 	}
 
-	function formatFullDate(dateInput: string | Date | null) {
-		const date = dateInput ? new Date(dateInput) : new Date();
+	function formatFullDate(dateInput: string) {
+		const date = new Date(dateInput);
 		return date.toLocaleDateString('id-ID', {
 			weekday: 'long',
 			day: 'numeric',
@@ -164,42 +59,24 @@
 			year: 'numeric'
 		});
 	}
-
-	function formatShortDate(dateInput: string | Date | null) {
-		const date = dateInput ? new Date(dateInput) : new Date();
-		return date.toLocaleDateString('id-ID', {
-			day: 'numeric',
-			month: 'short',
-			year: 'numeric'
-		});
-	}
-
-	function estimateReadTime(text?: string | null) {
-		if (!text) return '3 menit baca';
-		if (text.includes('menit baca')) return text;
-		const words = text.trim().split(/\s+/).length;
-		const minutes = Math.max(1, Math.ceil(words / 200));
-		return `${minutes} menit baca`;
-	}
 </script>
 
 <svelte:head>
-	<title>Agenda &amp; Berita — SPARK</title>
+	<title>Agenda Kegiatan | SPARK SI UINSA</title>
 	<meta
 		name="description"
-		content="Cari workshop, seminar, lomba, dan pengumuman resmi terbaru dari komunitas SPARK."
+		content="Jadwal workshop, seminar, lomba, dan pengumuman kegiatan terbaru dari komunitas SPARK Sistem Informasi UINSA."
 	/>
 </svelte:head>
 
 <!-- ==========================================================================
-     1. HERO SECTION (DARK)
+1. HERO SECTION (DARK)
      ========================================================================== -->
 <section class="relative overflow-hidden bg-black-950 pt-10 pb-16 text-white lg:pt-16 lg:pb-24">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
 			<!-- Left Copy -->
 			<div class="lg:col-span-7">
-				<!-- Breadcrumb (Desktop) -->
 				<nav
 					class="mb-6 hidden items-center gap-2 text-xs text-gray-400 sm:flex"
 					aria-label="Breadcrumb"
@@ -208,17 +85,16 @@
 						Beranda
 					</a>
 					<span>/</span>
-					<span class="text-gray-200">Agenda &amp; Berita</span>
+					<span class="text-gray-200">Agenda</span>
 				</nav>
 
-				<span class="text-label-caps text-red-500">Agenda &amp; Berita</span>
+				<span class="text-label-caps text-red-500">Agenda Komunitas</span>
 
-				<h1 class="text-heading-1 sm:text-display-xl mt-3 text-white">
-					Kegiatan dan kabar terbaru.
-				</h1>
+				<h1 class="text-heading-1 sm:text-display-xl mt-3 text-white">Jadwal kegiatan SPARK.</h1>
 
 				<p class="text-body-l mt-5 hidden max-w-xl text-gray-200 sm:block">
-					Cari workshop, seminar, lomba, dan pengumuman resmi dari SPARK.
+					Temukan jadwal workshop, seminar, lomba, dan sesi eksplorasi teknis terdekat. Registrasi
+					peserta dilakukan langsung melalui server Discord SPARK.
 				</p>
 			</div>
 
@@ -236,13 +112,12 @@
 </section>
 
 <!-- ==========================================================================
-     2. FILTER, SEARCH & AGENDA CARDS GRID (LIGHT GRAY)
+2. FILTER, SEARCH & AGENDA CARDS GRID (LIGHT GRAY)
      ========================================================================== -->
 <section class="bg-gray-50 py-10 lg:py-16">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<!-- Filter & Search Controls (Mobile: Search top, Pills bottom | Desktop: Pills left, Search right) -->
+		<!-- Filter & Search Controls -->
 		<div class="flex flex-col-reverse gap-4 lg:flex-row lg:items-center lg:justify-between">
-			<!-- Category Filter Pills -->
 			<div
 				class="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0"
 			>
@@ -260,7 +135,6 @@
 				{/each}
 			</div>
 
-			<!-- Search Input -->
 			<div class="relative w-full lg:w-80">
 				<svg
 					class="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-gray-400"
@@ -279,7 +153,7 @@
 					type="search"
 					bind:value={searchQuery}
 					oninput={handleSearchInput}
-					placeholder="Cari kegiatan atau berita..."
+					placeholder="Cari jadwal atau lokasi kegiatan..."
 					class="w-full rounded-full border border-gray-200 bg-white py-2.5 pr-4 pl-10 text-sm text-black-950 placeholder-gray-400 transition-colors focus:border-red-600 focus:outline-none"
 				/>
 			</div>
@@ -289,7 +163,7 @@
 		{#if paginatedAgendas.length > 0}
 			<div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 				{#each paginatedAgendas as item, idx (item.slug)}
-					{@const badge = formatBadgeDate(item.published_at)}
+					{@const badge = formatBadgeDate(item.date)}
 					<article
 						class="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all hover:-translate-y-1 hover:shadow-lg"
 					>
@@ -309,79 +183,78 @@
 								</span>
 							</div>
 
-							{#if item.cover_image_url}
+							{#if item.coverUrl}
 								<img
-									src={item.cover_image_url}
+									src={item.coverUrl}
 									alt={item.title}
 									class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
 								/>
+							{:else if idx % 6 === 0}
+								<svg
+									class="h-16 w-16 drop-shadow-2xl transition-transform duration-300 group-hover:scale-110"
+									viewBox="0 0 100 100"
+								>
+									<polygon points="50,10 90,32 50,54 10,32" fill="#FF3B47" />
+									<polygon points="10,32 50,54 50,92 10,70" fill="#E11D2E" />
+									<polygon points="90,32 50,54 50,92 90,70" fill="#9F121E" />
+								</svg>
+							{:else if idx % 6 === 1}
+								<div
+									class="h-16 w-16 rounded-full bg-linear-to-br from-black-600 via-black-800 to-black-950 shadow-2xl transition-transform duration-300 group-hover:scale-110"
+								></div>
+							{:else if idx % 6 === 2}
+								<div
+									class="h-16 w-16 rounded-full border-11 border-red-600 shadow-2xl transition-transform duration-300 group-hover:scale-110"
+								></div>
+							{:else if idx % 6 === 3}
+								<svg
+									class="h-16 w-16 drop-shadow-2xl transition-transform duration-300 group-hover:scale-110"
+									viewBox="0 0 100 100"
+								>
+									<polygon points="50,10 90,32 50,54 10,32" fill="#3A3A3A" />
+									<polygon points="10,32 50,54 50,92 10,70" fill="#1B1B1B" />
+									<polygon points="90,32 50,54 50,92 90,70" fill="#0A0A0A" />
+								</svg>
+							{:else if idx % 6 === 4}
+								<div
+									class="h-16 w-16 rounded-full bg-linear-to-br from-white via-gray-200 to-gray-400 shadow-2xl transition-transform duration-300 group-hover:scale-110"
+								></div>
 							{:else}
-								<!-- 3D Geometric Accent Varied per Card -->
-								{#if idx % 6 === 0}
-									<svg
-										class="h-16 w-16 drop-shadow-2xl transition-transform duration-300 group-hover:scale-110"
-										viewBox="0 0 100 100"
-									>
-										<polygon points="50,10 90,32 50,54 10,32" fill="#FF3B47" />
-										<polygon points="10,32 50,54 50,92 10,70" fill="#E11D2E" />
-										<polygon points="90,32 50,54 50,92 90,70" fill="#9F121E" />
-									</svg>
-								{:else if idx % 6 === 1}
-									<div
-										class="h-16 w-16 rounded-full bg-linear-to-br from-black-600 via-black-800 to-black-950 shadow-2xl transition-transform duration-300 group-hover:scale-110"
-									></div>
-								{:else if idx % 6 === 2}
-									<div
-										class="h-16 w-16 rounded-full border-11 border-red-600 shadow-2xl transition-transform duration-300 group-hover:scale-110"
-									></div>
-								{:else if idx % 6 === 3}
-									<svg
-										class="h-16 w-16 drop-shadow-2xl transition-transform duration-300 group-hover:scale-110"
-										viewBox="0 0 100 100"
-									>
-										<polygon points="50,10 90,32 50,54 10,32" fill="#3A3A3A" />
-										<polygon points="10,32 50,54 50,92 10,70" fill="#1B1B1B" />
-										<polygon points="90,32 50,54 50,92 90,70" fill="#0A0A0A" />
-									</svg>
-								{:else if idx % 6 === 4}
-									<div
-										class="h-16 w-16 rounded-full bg-linear-to-br from-white via-gray-200 to-gray-400 shadow-2xl transition-transform duration-300 group-hover:scale-110"
-									></div>
-								{:else}
-									<svg
-										class="h-16 w-16 drop-shadow-2xl transition-transform duration-300 group-hover:scale-110"
-										viewBox="0 0 100 100"
-									>
-										<polygon points="50,10 90,32 50,54 10,32" fill="#FFFFFF" />
-										<polygon points="10,32 50,54 50,92 10,70" fill="#E4E4E4" />
-										<polygon points="90,32 50,54 50,92 90,70" fill="#A3A3A3" />
-									</svg>
-								{/if}
+								<svg
+									class="h-16 w-16 drop-shadow-2xl transition-transform duration-300 group-hover:scale-110"
+									viewBox="0 0 100 100"
+								>
+									<polygon points="50,10 90,32 50,54 10,32" fill="#FFFFFF" />
+									<polygon points="10,32 50,54 50,92 10,70" fill="#E4E4E4" />
+									<polygon points="90,32 50,54 50,92 90,70" fill="#A3A3A3" />
+								</svg>
 							{/if}
 						</div>
 
 						<!-- Card Body -->
 						<div class="flex flex-1 flex-col justify-between p-6">
 							<div>
-								<span
-									class="text-label-caps inline-block rounded-full bg-red-50 px-2.5 py-0.5 text-[10px] font-bold text-red-600"
-								>
-									{item.category_name || 'KEGIATAN'}
-								</span>
+								<div class="flex items-center justify-between gap-2">
+									<span
+										class="text-label-caps inline-block rounded-full bg-red-50 px-2.5 py-0.5 text-[10px] font-bold text-red-600"
+									>
+										{item.category}
+									</span>
+									<span class="text-[11px] font-medium text-gray-500">
+										{item.status}
+									</span>
+								</div>
 
 								<h2 class="text-heading-4 mt-3 line-clamp-2 text-black-950">
 									{item.title}
 								</h2>
 
 								<p class="mt-2 text-xs text-gray-600">
-									{formatFullDate(item.published_at)}
-									{#if item.location}
-										<span> &bull; {item.location}</span>
-									{/if}
+									{formatFullDate(item.date)} &bull; {item.location}
 								</p>
 							</div>
 
-							<div class="mt-5 pt-2">
+							<div class="mt-5 flex items-center justify-between pt-2">
 								<a
 									href="{resolve('/(public)/agenda')}/{item.slug}"
 									class="inline-flex items-center gap-1 text-sm font-medium text-red-600 transition-colors hover:text-red-700"
@@ -432,9 +305,8 @@
 				</nav>
 			{/if}
 		{:else}
-			<!-- Empty State saat pencarian/filter tidak ditemukan -->
 			<div class="mt-12 rounded-2xl border border-gray-200 bg-white py-16 text-center">
-				<p class="text-heading-4 text-black-950">Kegiatan tidak ditemukan</p>
+				<p class="text-heading-4 text-black-950">Agenda tidak ditemukan</p>
 				<p class="mt-2 text-sm text-gray-600">
 					Coba gunakan kata kunci lain atau pilih kategori "Semua".
 				</p>
@@ -450,46 +322,5 @@
 				</button>
 			</div>
 		{/if}
-	</div>
-</section>
-
-<!-- ==========================================================================
-     3. BERITA & PENGUMUMAN / KABAR TERBARU (WHITE - DESKTOP)
-     ========================================================================== -->
-<section class="hidden bg-white py-20 lg:block">
-	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div>
-			<span class="text-label-caps text-red-600">Berita &amp; Pengumuman</span>
-			<h2 class="text-heading-2 mt-2 text-black-950">Kabar terbaru dari komunitas.</h2>
-		</div>
-
-		<div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-			{#each communityNews as news (news.slug)}
-				<article
-					class="flex flex-col justify-between rounded-2xl border border-gray-200/80 bg-gray-50 p-7 transition-all hover:-translate-y-1 hover:bg-white hover:shadow-md"
-				>
-					<div>
-						<span class="text-label-caps text-red-600">
-							{news.category_name || 'BERITA'}
-						</span>
-						<h3 class="text-heading-4 mt-2.5 text-black-950">
-							{news.title}
-						</h3>
-						<p class="mt-3 text-xs text-gray-600">
-							{formatShortDate(news.published_at)} &bull; {estimateReadTime(news.excerpt)}
-						</p>
-					</div>
-
-					<div class="mt-6 pt-2">
-						<a
-							href="{resolve('/(public)/agenda')}/{news.slug}"
-							class="inline-flex items-center gap-1 text-sm font-medium text-red-600 transition-colors hover:text-red-700"
-						>
-							Baca selengkapnya <span aria-hidden="true">&rarr;</span>
-						</a>
-					</div>
-				</article>
-			{/each}
-		</div>
 	</div>
 </section>

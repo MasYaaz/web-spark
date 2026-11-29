@@ -1,218 +1,286 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
+	import { agendaList } from '#lib/data/agenda.ts';
+	import {
+		ArrowLeft,
+		Calendar,
+		Clock,
+		ExternalLink,
+		MapPin,
+		Share2,
+		UserCheck
+	} from '@lucide/svelte';
 
-	interface ArticleDetail {
-		id?: string;
-		title: string;
-		slug: string;
-		excerpt?: string | null;
-		content?: string | null;
-		cover_image_url?: string | null;
-		published_at: string | Date | null;
-		category_name?: string | null;
-		author_name?: string | null;
-	}
+	let copied = $state(false);
 
-	interface GalleryItem {
-		id: string;
-		image_url: string;
-		caption?: string | null;
-	}
+	const agenda = $derived(agendaList.find((item) => item.slug === page.params.slug));
 
-	let { data }: { data: { article: ArticleDetail | null; galleries: GalleryItem[] } } = $props();
+	const relatedAgendas = $derived(
+		agendaList.filter((item) => item.slug !== page.params.slug).slice(0, 3)
+	);
 
-	// Fallback jika slug belum ada di DB (untuk preview desain)
-	const displayArticle = $derived.by((): ArticleDetail => {
-		if (data?.article) return data.article;
-
-		const rawTitle = page.params.slug
-			? page.params.slug.replace(/-/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase())
-			: 'Workshop UI/UX dengan Figma';
-
-		return {
-			title: rawTitle,
-			slug: page.params.slug ?? 'workshop-ui-ux-dengan-figma',
-			category_name: 'WORKSHOP',
-			excerpt:
-				'Belajar membuat desain antarmuka dari nol sampai prototype interaktif bersama mentor.',
-			content:
-				'Kegiatan ini membahas dasar UI/UX, riset pengguna ringan, wireframe, komponen dan design system, hingga prototype interaktif di Figma. Cocok untuk pemula maupun anggota yang ingin memperdalam pembuatan produk digital.',
-			published_at: '2026-11-21T09:00:00Z',
-			author_name: 'Pengurus SPARK'
-		};
-	});
-
-	function formatFullDate(dateInput: string | Date | null) {
-		const date = dateInput ? new Date(dateInput) : new Date();
+	function formatFullDate(dateInput: string) {
+		const date = new Date(dateInput);
 		return date.toLocaleDateString('id-ID', {
 			weekday: 'long',
+			day: 'numeric',
+			month: 'long',
+			year: 'numeric'
+		});
+	}
+
+	function formatShortDate(dateInput: string) {
+		const date = new Date(dateInput);
+		return date.toLocaleDateString('id-ID', {
 			day: 'numeric',
 			month: 'short',
 			year: 'numeric'
 		});
 	}
+
+	async function copyLink() {
+		if (typeof window === 'undefined') return;
+		await navigator.clipboard.writeText(window.location.href);
+		copied = true;
+		setTimeout(() => {
+			copied = false;
+		}, 2000);
+	}
 </script>
 
 <svelte:head>
-	<title>{displayArticle.title} — SPARK</title>
+	<title>{agenda ? `${agenda.title} | Agenda SPARK` : 'Agenda Tidak Ditemukan | SPARK'}</title>
+	<meta
+		name="description"
+		content={agenda?.summary ?? 'Detail jadwal kegiatan komunitas SPARK Sistem Informasi UINSA.'}
+	/>
 </svelte:head>
 
-<!-- ==========================================================================
-     1. HERO HEADER (DARK)
-     ========================================================================== -->
-<section class="bg-black-950 pt-10 pb-16 text-white lg:pt-16 lg:pb-20">
-	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-			<div class="lg:col-span-8">
-				<!-- Breadcrumb -->
-				<nav
-					class="mb-6 flex flex-wrap items-center gap-2 text-xs text-gray-400"
-					aria-label="Breadcrumb"
-				>
-					<a href={resolve('/(public)/beranda')} class="transition-colors hover:text-white">
-						Beranda
-					</a>
-					<span>/</span>
-					<a href={resolve('/(public)/agenda')} class="transition-colors hover:text-white">
-						Agenda
-					</a>
-					<span>/</span>
-					<span class="text-gray-200">{displayArticle.title}</span>
-				</nav>
+{#if agenda}
+	<!-- ==========================================================================
+	1. HERO SECTION (DARK)
+	     ========================================================================== -->
+	<section class="relative overflow-hidden bg-black-950 pt-10 pb-16 text-white lg:pt-14 lg:pb-20">
+		<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+			<!-- Breadcrumb -->
+			<nav
+				class="mb-6 flex flex-wrap items-center gap-2 text-xs text-gray-400"
+				aria-label="Breadcrumb"
+			>
+				<a href={resolve('/(public)/beranda')} class="transition-colors hover:text-white">
+					Beranda
+				</a>
+				<span>/</span>
+				<a href={resolve('/(public)/agenda')} class="transition-colors hover:text-white">
+					Agenda
+				</a>
+				<span>/</span>
+				<span class="line-clamp-1 text-gray-200">{agenda.title}</span>
+			</nav>
 
-				<span class="text-label-caps text-red-500">
-					{displayArticle.category_name || 'KEGIATAN'}
+			<div class="flex flex-wrap items-center gap-2.5">
+				<span
+					class="text-label-caps inline-flex rounded-full bg-red-600 px-3 py-1 text-[10px] font-bold text-white"
+				>
+					{agenda.category}
 				</span>
-
-				<h1 class="text-heading-1 sm:text-display-xl mt-3 text-white">
-					{displayArticle.title}
-				</h1>
-
-				{#if displayArticle.excerpt}
-					<p class="text-body-l mt-5 max-w-2xl text-gray-200">
-						{displayArticle.excerpt}
-					</p>
-				{/if}
-			</div>
-
-			<!-- Right 3D Cube Accent -->
-			<div class="hidden justify-end lg:col-span-4 lg:flex" aria-hidden="true">
-				<svg class="h-36 w-36 drop-shadow-[0_25px_35px_rgba(225,29,46,0.4)]" viewBox="0 0 200 200">
-					<polygon points="100,20 175,62 100,104 25,62" fill="#FF3B47" />
-					<polygon points="25,62 100,104 100,185 25,143" fill="#E11D2E" />
-					<polygon points="175,62 100,104 100,185 175,143" fill="#9F121E" />
-				</svg>
-			</div>
-		</div>
-	</div>
-</section>
-
-<!-- ==========================================================================
-     2. KONTEN ARTIKEL & SIDEBAR INFORMASI (WHITE)
-     ========================================================================== -->
-<section class="bg-white py-12 lg:py-20">
-	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-		<div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-			<!-- Left Main Article Content -->
-			<div class="lg:col-span-8">
-				<!-- Cover Banner -->
-				<div
-					class="flex h-64 w-full items-center justify-center overflow-hidden rounded-3xl bg-linear-to-br from-black-950 via-black-900 to-red-900 sm:h-80"
+				<span
+					class="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-gray-200"
 				>
-					{#if displayArticle.cover_image_url}
-						<img
-							src={displayArticle.cover_image_url}
-							alt={displayArticle.title}
-							class="h-full w-full object-cover"
-						/>
-					{:else}
-						<svg class="h-32 w-32 drop-shadow-2xl" viewBox="0 0 200 200">
-							<polygon points="100,20 175,62 100,104 25,62" fill="#FF3B47" />
-							<polygon points="25,62 100,104 100,185 25,143" fill="#E11D2E" />
-							<polygon points="175,62 100,104 100,185 175,143" fill="#9F121E" />
-						</svg>
+					{agenda.status}
+				</span>
+			</div>
+
+			<h1 class="text-heading-1 sm:text-display-l mt-4 text-white">
+				{agenda.title}
+			</h1>
+
+			<p class="text-body-l mt-4 max-w-3xl text-gray-300">
+				{agenda.summary}
+			</p>
+		</div>
+	</section>
+
+	<!-- ==========================================================================
+	2. KONTEN UTAMA & PANEL REGISTRASI DISCORD
+	     ========================================================================== -->
+	<section class="bg-gray-50 py-12 lg:py-16">
+		<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+			<div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+				<!-- Kolom Kiri: Poster & Deskripsi -->
+				<div class="space-y-8 lg:col-span-7">
+					{#if agenda.coverUrl}
+						<div class="overflow-hidden rounded-3xl border border-gray-200 bg-black-950 shadow-xs">
+							<img src={agenda.coverUrl} alt={agenda.title} class="max-h-105 w-full object-cover" />
+						</div>
 					{/if}
-				</div>
 
-				<!-- Article Body -->
-				<div class="mt-10">
-					<h2 class="text-heading-3 text-black-950">Tentang Kegiatan</h2>
-					<div
-						class="text-body-m mt-4 space-y-4 leading-relaxed whitespace-pre-line text-black-700"
-					>
-						{displayArticle.content || displayArticle.excerpt}
-					</div>
-				</div>
+					<div class="rounded-3xl border border-gray-200 bg-white p-7 sm:p-9">
+						<h2 class="text-heading-3 text-black-950">Deskripsi Kegiatan</h2>
 
-				<!-- Galeri Dokumentasi (Jika ada di tabel article_galleries) -->
-				{#if data?.galleries?.length > 0}
-					<div class="mt-12 border-t border-gray-200 pt-10">
-						<h2 class="text-heading-3 text-black-950">Galeri Dokumentasi</h2>
-						<div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-							{#each data.galleries as photo (photo.id)}
-								<figure class="overflow-hidden rounded-2xl border border-gray-200 bg-gray-50">
-									<img
-										src={photo.image_url}
-										alt={photo.caption || displayArticle.title}
-										class="h-52 w-full object-cover"
-									/>
-									{#if photo.caption}
-										<figcaption class="px-4 py-3 text-xs text-gray-600">
-											{photo.caption}
-										</figcaption>
-									{/if}
-								</figure>
+						<div class="mt-5 space-y-4 text-base leading-relaxed text-gray-700">
+							{#each agenda.description as paragraph, i (i)}
+								<p>{paragraph}</p>
 							{/each}
 						</div>
-					</div>
-				{/if}
-			</div>
 
-			<!-- Right Sidebar Info Card -->
-			<aside class="lg:col-span-4">
-				<div class="sticky top-28 rounded-3xl border border-gray-200 bg-gray-50 p-7">
-					<h3 class="text-heading-4 text-black-950">Informasi Acara</h3>
-
-					<dl class="mt-5 divide-y divide-gray-200 text-sm">
-						<div class="flex items-center justify-between py-3.5">
-							<dt class="text-gray-600">Tanggal</dt>
-							<dd class="font-medium text-black-950">
-								{formatFullDate(displayArticle.published_at)}
-							</dd>
+						<div class="mt-8 border-t border-gray-100 pt-6">
+							<a
+								href={resolve('/(public)/agenda')}
+								class="inline-flex items-center gap-2 text-sm font-medium text-black-950 transition-colors hover:text-red-600"
+							>
+								<ArrowLeft class="h-4 w-4" />
+								Kembali ke daftar agenda
+							</a>
 						</div>
-						<div class="flex items-center justify-between py-3.5">
-							<dt class="text-gray-600">Kategori</dt>
-							<dd class="font-medium text-black-950">
-								{displayArticle.category_name || 'Kegiatan'}
-							</dd>
-						</div>
-						<div class="flex items-center justify-between py-3.5">
-							<dt class="text-gray-600">Dipublikasikan oleh</dt>
-							<dd class="font-medium text-black-950">
-								{displayArticle.author_name || 'Admin SPARK'}
-							</dd>
-						</div>
-					</dl>
-
-					<div class="mt-7 space-y-3">
-						<a
-							href="https://discord.com"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="block w-full rounded-full bg-red-600 px-6 py-3.5 text-center text-sm font-medium text-white transition-colors hover:bg-red-700"
-						>
-							Tanya &amp; Daftar di Discord
-						</a>
-						<a
-							href={resolve('/(public)/agenda')}
-							class="block w-full rounded-full border border-black-950 px-6 py-3 text-center text-sm font-medium text-black-950 transition-colors hover:bg-black-950 hover:text-white"
-						>
-							&larr; Kembali ke Agenda
-						</a>
 					</div>
 				</div>
-			</aside>
+
+				<!-- Kolom Kanan: Kartu Info Jadwal & CTA Discord -->
+				<aside class="space-y-5 lg:sticky lg:top-24 lg:col-span-5">
+					<div class="rounded-3xl border border-gray-200 bg-white p-7 shadow-xs">
+						<span class="text-label-caps text-red-600">Informasi Pelaksanaan</span>
+
+						<dl class="mt-5 space-y-4">
+							<div class="flex items-start gap-3.5">
+								<div
+									class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600"
+								>
+									<Calendar class="h-4 w-4" />
+								</div>
+								<div>
+									<dt class="text-xs font-medium text-gray-500">Tanggal</dt>
+									<dd class="mt-0.5 text-sm font-semibold text-black-950">
+										{formatFullDate(agenda.date)}
+									</dd>
+								</div>
+							</div>
+
+							<div class="flex items-start gap-3.5">
+								<div
+									class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600"
+								>
+									<Clock class="h-4 w-4" />
+								</div>
+								<div>
+									<dt class="text-xs font-medium text-gray-500">Waktu</dt>
+									<dd class="mt-0.5 text-sm font-semibold text-black-950">
+										{agenda.time}
+									</dd>
+								</div>
+							</div>
+
+							<div class="flex items-start gap-3.5">
+								<div
+									class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600"
+								>
+									<MapPin class="h-4 w-4" />
+								</div>
+								<div>
+									<dt class="text-xs font-medium text-gray-500">Lokasi / Platform</dt>
+									<dd class="mt-0.5 text-sm font-semibold text-black-950">
+										{agenda.location}
+									</dd>
+								</div>
+							</div>
+
+							{#if agenda.speaker}
+								<div class="flex items-start gap-3.5">
+									<div
+										class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600"
+									>
+										<UserCheck class="h-4 w-4" />
+									</div>
+									<div>
+										<dt class="text-xs font-medium text-gray-500">Pemateri / Penyelenggara</dt>
+										<dd class="mt-0.5 text-sm font-semibold text-black-950">
+											{agenda.speaker}
+										</dd>
+									</div>
+								</div>
+							{/if}
+						</dl>
+
+						<div class="mt-7 space-y-2.5 border-t border-gray-100 pt-6">
+							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+							<a
+								href={agenda.discordUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-red-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-red-700"
+							>
+								Daftar via Discord SPARK
+								<ExternalLink class="h-4 w-4" />
+							</a>
+
+							<button
+								type="button"
+								onclick={copyLink}
+								class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gray-200 bg-white px-6 py-3 text-sm font-medium text-black-950 transition-colors hover:border-black-950"
+							>
+								<Share2 class="h-4 w-4" />
+								{copied ? 'Tautan tersalin!' : 'Bagikan agenda ini'}
+							</button>
+						</div>
+					</div>
+				</aside>
+			</div>
+
+			<!-- Agenda Lainnya -->
+			{#if relatedAgendas.length > 0}
+				<div class="mt-16 border-t border-gray-200 pt-12">
+					<div class="flex items-center justify-between">
+						<div>
+							<span class="text-label-caps text-red-600">Agenda Lainnya</span>
+							<h2 class="text-heading-3 mt-1 text-black-950">Kegiatan terdekat lainnya.</h2>
+						</div>
+						<a
+							href={resolve('/(public)/agenda')}
+							class="text-sm font-medium text-red-600 hover:text-red-700"
+						>
+							Lihat semua &rarr;
+						</a>
+					</div>
+
+					<div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
+						{#each relatedAgendas as item (item.slug)}
+							<a
+								href="{resolve('/(public)/agenda')}/{item.slug}"
+								class="group rounded-2xl border border-gray-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-red-600/40 hover:shadow-md"
+							>
+								<span class="text-label-caps text-[10px] text-red-600">{item.category}</span>
+								<h3
+									class="text-heading-4 mt-2 line-clamp-2 text-black-950 transition-colors group-hover:text-red-600"
+								>
+									{item.title}
+								</h3>
+								<p class="mt-3 text-xs text-gray-500">
+									{formatShortDate(item.date)} &bull; {item.location}
+								</p>
+							</a>
+						{/each}
+					</div>
+				</div>
+			{/if}
 		</div>
-	</div>
-</section>
+	</section>
+{:else}
+	<!-- State Jika Slug Tidak Ditemukan -->
+	<section class="bg-gray-50 py-24">
+		<div class="mx-auto max-w-xl px-4 text-center">
+			<span class="text-label-caps text-red-600">404 • Agenda Tidak Ditemukan</span>
+			<h1 class="text-heading-2 mt-3 text-black-950">Jadwal kegiatan tidak tersedia.</h1>
+			<p class="mt-3 text-sm text-gray-600">
+				Tautan agenda mungkin sudah dipindahkan atau belum tersedia di daftar kegiatan SPARK.
+			</p>
+			<a
+				href={resolve('/(public)/agenda')}
+				class="mt-7 inline-flex items-center gap-2 rounded-full bg-black-950 px-6 py-3 text-sm font-medium text-white hover:bg-black-800"
+			>
+				<ArrowLeft class="h-4 w-4" />
+				Kembali ke Daftar Agenda
+			</a>
+		</div>
+	</section>
+{/if}

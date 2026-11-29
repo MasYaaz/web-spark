@@ -52,7 +52,15 @@
 					</li>
 					<li>
 						<a
-							href={resolve('/(public)/project')}
+							href={resolve('/(public)/berita')}
+							class="transition-colors hover:font-semibold hover:text-white"
+						>
+							Berita
+						</a>
+					</li>
+					<li>
+						<a
+							href={resolve('/(public)/proyek')}
 							class="transition-colors hover:font-semibold hover:text-white"
 						>
 							Etalase Project

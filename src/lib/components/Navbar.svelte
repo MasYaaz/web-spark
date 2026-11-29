@@ -8,14 +8,23 @@
 	let isMobileMenuOpen = $state(false);
 
 	const navLinks = [
-		{ name: 'Beranda', href: '/beranda' as const },
-		{ name: 'Profil', href: '/profil' as const },
-		{ name: 'Agenda', href: '/agenda' as const },
-		{ name: 'Project', href: '/project' as const }
+		{ name: 'Beranda', href: '/(public)/beranda' as const },
+		{ name: 'Profil', href: '/(public)/profil' as const },
+		{ name: 'Agenda', href: '/(public)/agenda' as const },
+		{ name: 'Berita', href: '/(public)/berita' as const },
+		{ name: 'Proyek', href: '/(public)/proyek' as const }
 	];
 
-	function isActive(href: string, currentPath: string) {
-		return currentPath === href || currentPath.startsWith(`${href}/`);
+	function isActive(routeId: (typeof navLinks)[number]['href']) {
+		const resolvedPath = resolve(routeId);
+		const currentPath = page.url.pathname;
+
+		return (
+			page.route.id === routeId ||
+			page.route.id?.startsWith(`${routeId}/`) ||
+			currentPath === resolvedPath ||
+			currentPath.startsWith(`${resolvedPath}/`)
+		);
 	}
 </script>
 
@@ -23,7 +32,7 @@
 	<div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 		<!-- Logo SPARK -->
 		<a
-			href={resolve('/beranda')}
+			href={resolve('/(public)/beranda')}
 			onclick={() => (isMobileMenuOpen = false)}
 			class="flex items-center gap-2.5 text-white"
 		>
@@ -34,12 +43,11 @@
 		<!-- Desktop Navigation -->
 		<nav class="hidden items-center gap-8 md:flex" aria-label="Navigasi Utama">
 			{#each navLinks as link (link.href)}
+				{@const active = isActive(link.href)}
 				<a
 					href={resolve(link.href)}
-					class="text-sm font-semibold transition-colors hover:font-bold {isActive(
-						link.href,
-						page.url.pathname
-					)
+					aria-current={active ? 'page' : undefined}
+					class="text-sm font-semibold transition-colors hover:font-bold {active
 						? 'text-red-500 hover:text-red-600'
 						: 'text-gray-200 hover:text-white'}"
 				>
@@ -51,7 +59,7 @@
 		<!-- Desktop Action Buttons -->
 		<div class="hidden items-center gap-3 md:flex">
 			<a
-				href="{resolve('/profil')}#gabung"
+				href="{resolve('/(public)/profil')}#gabung"
 				class="rounded-full bg-red-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-red-700"
 			>
 				Gabung Sekarang
@@ -89,13 +97,12 @@
 		>
 			<nav class="flex flex-col gap-2">
 				{#each navLinks as link (link.href)}
+					{@const active = isActive(link.href)}
 					<a
 						href={resolve(link.href)}
 						onclick={() => (isMobileMenuOpen = false)}
-						class="rounded-lg px-3 py-2.5 text-base font-medium transition-colors {isActive(
-							link.href,
-							page.url.pathname
-						)
+						aria-current={active ? 'page' : undefined}
+						class="rounded-lg px-3 py-2.5 text-base font-medium transition-colors {active
 							? 'bg-black-900 text-red-500'
 							: 'text-gray-400 hover:bg-black-900 hover:text-white'}"
 					>
@@ -105,7 +112,7 @@
 			</nav>
 			<div class="mt-5 border-t border-black-800 pt-5">
 				<a
-					href="{resolve('/profil')}#gabung"
+					href="{resolve('/(public)/profil')}#gabung"
 					onclick={() => (isMobileMenuOpen = false)}
 					class="block w-full rounded-full bg-red-600 px-5 py-3 text-center text-sm font-medium text-white transition-colors hover:bg-red-700"
 				>
