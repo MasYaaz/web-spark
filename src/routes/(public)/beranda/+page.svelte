@@ -1,75 +1,30 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import Icon from '#lib/assets/favicon.svg';
+	import { agendaList } from '#lib/data/agenda.ts';
+	import { proyekList } from '#lib/data/proyek.ts';
 
-	interface AgendaItem {
-		id?: string;
-		title: string;
-		slug: string;
-		excerpt?: string | null;
-		cover_image_url?: string | null;
-		published_at: string | Date | null;
-		category_name?: string | null;
-	}
+	const displayAgendas = $derived(
+		[...agendaList]
+			.sort((a, b) => {
+				if (a.status === 'Mendatang' && b.status !== 'Mendatang') return -1;
+				if (a.status !== 'Mendatang' && b.status === 'Mendatang') return 1;
+				return new Date(a.date).getTime() - new Date(b.date).getTime();
+			})
+			.slice(0, 3)
+	);
 
-	let { data }: { data: { agendas: AgendaItem[] } } = $props();
+	const featuredProjects = $derived(proyekList.slice(0, 3));
 
-	const fallbackAgendas: AgendaItem[] = [
-		{
-			slug: 'pertemuan-perdana-spark-perkenalan-iot',
-			category_name: 'DISKUSI & PENGENALAN',
-			title: 'Pertemuan Perdana SPARK: Perkenalan IoT dan Diskusi Antar Mahasiswa',
-			published_at: '2025-05-09T09:00:00+07:00'
-		},
-		{
-			slug: 'si-talk-2025-kenalin-nih-spark',
-			category_name: 'SI TALK',
-			title: 'SI TALK 2025: Kenalin nih, SPARK! Komunitas IoT Sistem Informasi',
-			published_at: '2025-06-14T13:00:00+07:00'
-		},
-		{
-			slug: 'workshop-iot-machine-learning-studi-kasus',
-			category_name: 'WORKSHOP',
-			title: 'Workshop Integrasi IoT & Machine Learning untuk Sistem Cerdas',
-			published_at: '2026-12-05T09:00:00+07:00'
-		}
-	];
-
-	const displayAgendas = $derived(data?.agendas?.length > 0 ? data.agendas : fallbackAgendas);
-
-	const featuredProjects = [
-		{
-			slug: 'aplikasi-absensi-pintar',
-			title: 'Aplikasi Absensi Pintar',
-			author: 'Oleh Tim Riset IoT & ML SPARK',
-			tags: ['IoT', 'Machine Learning', 'Python'],
-			visual: 'sphere'
-		},
-		{
-			slug: 'platform-event-kampus',
-			title: 'Platform Event Kampus',
-			author: 'Oleh Mahasiswa SI UINSA',
-			tags: ['SvelteKit', 'PostgreSQL', 'Tailwind'],
-			visual: 'ring'
-		},
-		{
-			slug: 'sistem-prediksi-monitoring-sensor',
-			title: 'Sistem Prediksi & Monitoring Sensor Cerdas',
-			author: 'Oleh Divisi Riset SPARK',
-			tags: ['ESP32', 'Machine Learning', 'Analytics'],
-			visual: 'cube'
-		}
-	];
-
-	function formatBadgeDate(dateInput: string | Date | null) {
-		const date = dateInput ? new Date(dateInput) : new Date();
+	function formatBadgeDate(dateInput: string) {
+		const date = new Date(dateInput);
 		const day = date.toLocaleDateString('id-ID', { day: '2-digit' });
 		const month = date.toLocaleDateString('id-ID', { month: 'short' }).toUpperCase();
 		return { day, month };
 	}
 
-	function formatFullDate(dateInput: string | Date | null) {
-		const date = dateInput ? new Date(dateInput) : new Date();
+	function formatFullDate(dateInput: string) {
+		const date = new Date(dateInput);
 		return date.toLocaleDateString('id-ID', {
 			weekday: 'long',
 			day: 'numeric',
@@ -258,83 +213,91 @@
 		</div>
 
 		<!-- Cards Grid -->
-		<div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-			{#each displayAgendas as item, idx (item.slug)}
-				{@const badge = formatBadgeDate(item.published_at)}
-				<article
-					class="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all hover:-translate-y-1 hover:shadow-lg"
-				>
-					<!-- Card Banner Header -->
-					<div
-						class="relative flex h-44 items-center justify-center overflow-hidden bg-linear-to-br from-black-950 via-black-900 to-red-900 p-6"
+		{#if displayAgendas.length > 0}
+			<div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+				{#each displayAgendas as item, idx (item.slug)}
+					{@const badge = formatBadgeDate(item.date)}
+					<article
+						class="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all hover:-translate-y-1 hover:shadow-lg"
 					>
-						<!-- Date Badge -->
+						<!-- Card Banner Header -->
 						<div
-							class="absolute top-4 left-4 flex h-12 w-11 flex-col items-center justify-center rounded-xl bg-white text-center shadow-md"
+							class="relative flex h-44 items-center justify-center overflow-hidden bg-linear-to-br from-black-950 via-black-900 to-red-900 p-6"
 						>
-							<span class="font-display text-sm leading-none font-bold text-black-950">
-								{badge.day}
-							</span>
-							<span class="mt-0.5 text-[10px] font-bold tracking-wider text-gray-600">
-								{badge.month}
-							</span>
-						</div>
-
-						{#if item.cover_image_url}
-							<img
-								src={item.cover_image_url}
-								alt={item.title}
-								class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-							/>
-						{:else}
-							<!-- Geometric Accent Icon -->
-							<svg
-								class="h-16 w-16 drop-shadow-2xl transition-transform duration-300 group-hover:scale-110"
-								viewBox="0 0 100 100"
+							<!-- Date Badge -->
+							<div
+								class="absolute top-4 left-4 z-10 flex h-12 w-11 flex-col items-center justify-center rounded-xl bg-white text-center shadow-md"
 							>
-								{#if idx === 0}
-									<polygon points="50,10 90,32 50,54 10,32" fill="#FF3B47" />
-									<polygon points="10,32 50,54 50,92 10,70" fill="#E11D2E" />
-									<polygon points="90,32 50,54 50,92 90,70" fill="#9F121E" />
-								{:else if idx === 1}
-									<polygon points="50,10 90,32 50,54 10,32" fill="#3A3A3A" />
-									<polygon points="10,32 50,54 50,92 10,70" fill="#1B1B1B" />
-									<polygon points="90,32 50,54 50,92 90,70" fill="#0A0A0A" />
-								{:else}
-									<polygon points="50,10 90,32 50,54 10,32" fill="#FFFFFF" />
-									<polygon points="10,32 50,54 50,92 10,70" fill="#E4E4E4" />
-									<polygon points="90,32 50,54 50,92 90,70" fill="#A3A3A3" />
-								{/if}
-							</svg>
-						{/if}
-					</div>
+								<span class="font-display text-sm leading-none font-bold text-black-950">
+									{badge.day}
+								</span>
+								<span class="mt-0.5 text-[10px] font-bold tracking-wider text-gray-600">
+									{badge.month}
+								</span>
+							</div>
 
-					<!-- Card Content -->
-					<div class="flex flex-1 flex-col justify-between p-6">
-						<div>
-							<span class="text-label-caps text-red-600">
-								{item.category_name || 'KEGIATAN'}
-							</span>
-							<h3 class="text-heading-4 mt-2 line-clamp-2 text-black-950">
-								{item.title}
-							</h3>
-							<p class="mt-2 text-xs text-gray-600">
-								{formatFullDate(item.published_at)}
-							</p>
+							{#if item.coverUrl}
+								<img
+									src={item.coverUrl}
+									alt={item.title}
+									class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+								/>
+							{:else}
+								<!-- Geometric Accent Icon -->
+								<svg
+									class="h-16 w-16 drop-shadow-2xl transition-transform duration-300 group-hover:scale-110"
+									viewBox="0 0 100 100"
+								>
+									{#if idx === 0}
+										<polygon points="50,10 90,32 50,54 10,32" fill="#FF3B47" />
+										<polygon points="10,32 50,54 50,92 10,70" fill="#E11D2E" />
+										<polygon points="90,32 50,54 50,92 90,70" fill="#9F121E" />
+									{:else if idx === 1}
+										<polygon points="50,10 90,32 50,54 10,32" fill="#3A3A3A" />
+										<polygon points="10,32 50,54 50,92 10,70" fill="#1B1B1B" />
+										<polygon points="90,32 50,54 50,92 90,70" fill="#0A0A0A" />
+									{:else}
+										<polygon points="50,10 90,32 50,54 10,32" fill="#FFFFFF" />
+										<polygon points="10,32 50,54 50,92 10,70" fill="#E4E4E4" />
+										<polygon points="90,32 50,54 50,92 90,70" fill="#A3A3A3" />
+									{/if}
+								</svg>
+							{/if}
 						</div>
 
-						<div class="mt-5 pt-2">
-							<a
-								href="{resolve('/(public)/agenda')}/{item.slug}"
-								class="inline-flex items-center gap-1 text-sm font-medium text-red-600 transition-colors hover:text-red-700"
-							>
-								Lihat detail <span aria-hidden="true">&rarr;</span>
-							</a>
+						<!-- Card Content -->
+						<div class="flex flex-1 flex-col justify-between p-6">
+							<div>
+								<span class="text-label-caps text-red-600">
+									{item.category}
+								</span>
+								<h3 class="text-heading-4 mt-2 line-clamp-2 text-black-950">
+									{item.title}
+								</h3>
+								<p class="mt-2 text-xs text-gray-600">
+									{formatFullDate(item.date)} &bull; {item.location}
+								</p>
+							</div>
+
+							<div class="mt-5 pt-2">
+								<a
+									href="{resolve('/(public)/agenda')}/{item.slug}"
+									class="inline-flex items-center gap-1 text-sm font-medium text-red-600 transition-colors hover:text-red-700"
+								>
+									Lihat detail <span aria-hidden="true">&rarr;</span>
+								</a>
+							</div>
 						</div>
-					</div>
-				</article>
-			{/each}
-		</div>
+					</article>
+				{/each}
+			</div>
+		{:else}
+			<div
+				class="mt-10 rounded-2xl border border-gray-200 bg-white p-10 text-center text-sm text-gray-600"
+			>
+				Belum ada jadwal agenda kegiatan yang dipublikasikan.
+			</div>
+		{/if}
 
 		<!-- Mobile "Semua Agenda" Button -->
 		<div class="mt-8 sm:hidden">
@@ -368,58 +331,72 @@
 		</div>
 
 		<!-- Project Cards Grid -->
-		<div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-			{#each featuredProjects as project (project.slug)}
-				<a
-					href="{resolve('/(public)/proyek')}/{project.slug}"
-					class="group flex flex-col overflow-hidden rounded-2xl border border-black-800 bg-black-900 transition-all hover:-translate-y-1 hover:border-black-600"
-				>
-					<!-- Project Visual Thumbnail -->
-					<div
-						class="flex h-48 items-center justify-center bg-linear-to-br from-black-800 via-black-900 to-red-900 p-6"
+		{#if featuredProjects.length > 0}
+			<div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+				{#each featuredProjects as project (project.slug)}
+					<a
+						href="{resolve('/(public)/proyek')}/{project.slug}"
+						class="group flex flex-col overflow-hidden rounded-2xl border border-black-800 bg-black-900 transition-all hover:-translate-y-1 hover:border-black-600"
 					>
-						{#if project.visual === 'sphere'}
-							<div
-								class="h-20 w-20 rounded-full bg-linear-to-br from-red-500 via-red-600 to-red-900 shadow-2xl transition-transform duration-300 group-hover:scale-110"
-							></div>
-						{:else if project.visual === 'ring'}
-							<div
-								class="h-20 w-20 rounded-full border-14 border-gray-200 shadow-2xl transition-transform duration-300 group-hover:scale-110"
-							></div>
-						{:else}
-							<svg
-								class="h-20 w-20 drop-shadow-2xl transition-transform duration-300 group-hover:scale-110"
-								viewBox="0 0 100 100"
-							>
-								<polygon points="50,10 90,32 50,54 10,32" fill="#FF3B47" />
-								<polygon points="10,32 50,54 50,92 10,70" fill="#E11D2E" />
-								<polygon points="90,32 50,54 50,92 90,70" fill="#9F121E" />
-							</svg>
-						{/if}
-					</div>
-
-					<!-- Project Info -->
-					<div class="flex flex-1 flex-col justify-between p-6">
-						<div>
-							<h3 class="text-heading-4 text-white transition-colors group-hover:text-red-500">
-								{project.title}
-							</h3>
-							<p class="mt-1.5 text-xs text-gray-100">{project.author}</p>
-						</div>
-
-						<div class="mt-5 flex flex-wrap gap-2">
-							{#each project.tags as tag (tag)}
-								<span
-									class="rounded-full border border-black-700 bg-black-800 px-3 py-1 text-xs text-gray-100"
+						<!-- Project Visual Thumbnail -->
+						<div
+							class="relative flex h-48 items-center justify-center overflow-hidden bg-linear-to-br from-black-800 via-black-900 to-red-900 p-6"
+						>
+							{#if project.coverUrl}
+								<img
+									src={project.coverUrl}
+									alt={project.title}
+									class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+								/>
+							{:else if project.visual === 'sphere' || project.visual === 'sphere-white'}
+								<div
+									class="h-20 w-20 rounded-full bg-linear-to-br from-red-500 via-red-600 to-red-900 shadow-2xl transition-transform duration-300 group-hover:scale-110"
+								></div>
+							{:else if project.visual === 'ring'}
+								<div
+									class="h-20 w-20 rounded-full border-14 border-gray-200 shadow-2xl transition-transform duration-300 group-hover:scale-110"
+								></div>
+							{:else}
+								<svg
+									class="h-20 w-20 drop-shadow-2xl transition-transform duration-300 group-hover:scale-110"
+									viewBox="0 0 100 100"
 								>
-									{tag}
-								</span>
-							{/each}
+									<polygon points="50,10 90,32 50,54 10,32" fill="#FF3B47" />
+									<polygon points="10,32 50,54 50,92 10,70" fill="#E11D2E" />
+									<polygon points="90,32 50,54 50,92 90,70" fill="#9F121E" />
+								</svg>
+							{/if}
 						</div>
-					</div>
-				</a>
-			{/each}
-		</div>
+
+						<!-- Project Info -->
+						<div class="flex flex-1 flex-col justify-between p-6">
+							<div>
+								<h3 class="text-heading-4 text-white transition-colors group-hover:text-red-500">
+									{project.title}
+								</h3>
+								<p class="mt-1.5 text-xs text-gray-100">Oleh {project.author}</p>
+							</div>
+
+							<div class="mt-5 flex flex-wrap gap-2">
+								{#each project.tags as tag (tag)}
+									<span
+										class="rounded-full border border-black-700 bg-black-800 px-3 py-1 text-xs text-gray-100"
+									>
+										{tag}
+									</span>
+								{/each}
+							</div>
+						</div>
+					</a>
+				{/each}
+			</div>
+		{:else}
+			<div
+				class="mt-10 rounded-2xl border border-black-800 bg-black-900 p-10 text-center text-sm text-gray-400"
+			>
+				Belum ada proyek yang dipublikasikan.
+			</div>
+		{/if}
 
 		<!-- Mobile "Jelajahi Project" Button -->
 		<div class="mt-8 sm:hidden">
