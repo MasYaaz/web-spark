@@ -1,5 +1,4 @@
 import type { Component } from 'svelte';
-import { getAsset } from '#lib/utils/assets.ts';
 
 export type BeritaCategory = 'Prestasi' | 'Pengumuman' | 'Liputan' | 'Artikel Teknis';
 
@@ -28,6 +27,14 @@ const markdownFiles = import.meta.glob<MarkdownModule>('/src/content/berita/*.sv
 	eager: true
 });
 
+function resolveStaticAsset(folder: string, file?: string): string {
+	if (!file) return '';
+	if (file.startsWith('/') || file.startsWith('http://') || file.startsWith('https://')) {
+		return file;
+	}
+	return `/images/${folder}/${file}`;
+}
+
 export const beritaCategories: BeritaCategory[] = [
 	'Prestasi',
 	'Pengumuman',
@@ -45,7 +52,7 @@ export const beritaList: BeritaItem[] = Object.entries(markdownFiles)
 		return {
 			...mod.metadata,
 			slug,
-			coverUrl: getAsset('berita', mod.metadata.cover),
+			coverUrl: resolveStaticAsset('berita', mod.metadata.cover),
 			component: mod.default
 		};
 	})

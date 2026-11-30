@@ -59,7 +59,7 @@
 
 {#if agenda}
 	<!-- ==========================================================================
-	1. HERO SECTION (DARK)
+1. HERO SECTION (DARK)
 	     ========================================================================== -->
 	<section class="relative overflow-hidden bg-black-950 pt-10 pb-16 text-white lg:pt-14 lg:pb-20">
 		<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -103,7 +103,7 @@
 	</section>
 
 	<!-- ==========================================================================
-	2. KONTEN UTAMA & PANEL REGISTRASI DISCORD
+2. KONTEN UTAMA & PANEL REGISTRASI / KONTAK
 	     ========================================================================== -->
 	<section class="bg-gray-50 py-12 lg:py-16">
 		<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -123,6 +123,13 @@
 							{#each agenda.description as paragraph, i (i)}
 								<p>{paragraph}</p>
 							{/each}
+
+							{#if agenda.component}
+								{@const Content = agenda.component}
+								<div class="prose max-w-none text-gray-700">
+									<Content />
+								</div>
+							{/if}
 						</div>
 
 						<div class="mt-8 border-t border-gray-100 pt-6">
@@ -137,7 +144,7 @@
 					</div>
 				</div>
 
-				<!-- Kolom Kanan: Kartu Info Jadwal & CTA Discord -->
+				<!-- Kolom Kanan: Kartu Info Jadwal & CTA Pendaftaran / Kontak -->
 				<aside class="space-y-5 lg:sticky lg:top-24 lg:col-span-5">
 					<div class="rounded-3xl border border-gray-200 bg-white p-7 shadow-xs">
 						<span class="text-label-caps text-red-600">Informasi Pelaksanaan</span>
@@ -203,16 +210,18 @@
 						</dl>
 
 						<div class="mt-7 space-y-2.5 border-t border-gray-100 pt-6">
-							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-							<a
-								href={agenda.discordUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-								class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-red-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-red-700"
-							>
-								Daftar via Discord SPARK
-								<ExternalLink class="h-4 w-4" />
-							</a>
+							{#if agenda.registrationUrl}
+								<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+								<a
+									href={agenda.registrationUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-red-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-red-700"
+								>
+									{agenda.registrationLabel ?? 'Daftar Sekarang'}
+									<ExternalLink class="h-4 w-4" />
+								</a>
+							{/if}
 
 							<button
 								type="button"

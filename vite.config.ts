@@ -7,6 +7,8 @@ import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-auto';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
+import fs from 'node:fs';
+import path from 'node:path';
 
 export default defineConfig({
 	plugins: [
@@ -15,6 +17,21 @@ export default defineConfig({
 			plugins: [code_blocks(), figures(), external_links(), page_data()]
 		}),
 		tailwindcss(),
+		{
+			name: 'serve-sveltia-admin',
+			configureServer(server) {
+				server.middlewares.use((req, res, next) => {
+					const pathname = req.url?.split('?')[0];
+					if (pathname === '/admin' || pathname === '/admin/') {
+						const htmlPath = path.resolve('static/admin/index.html');
+						res.setHeader('Content-Type', 'text/html; charset=utf-8');
+						res.end(fs.readFileSync(htmlPath, 'utf-8'));
+						return;
+					}
+					next();
+				});
+			}
+		},
 		sveltekit({
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.

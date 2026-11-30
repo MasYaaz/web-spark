@@ -1,0 +1,135 @@
+logo_url: /favicon.svg
+
+backend:
+  name: github
+  repo: rflychanw/web-spark
+  branch: main
+
+# Default folder penyimpanan aset gambar & jalur URL publiknya
+media_folder: static/images
+public_folder: /images
+
+# Kompresi & konversi gambar otomatis ke WebP sebelum di-commit ke Git
+media_libraries:
+  default:
+    config:
+      max_file_size: 2097152 # Batas ukuran file awal 2 MB
+      transformations:
+        raster_image:
+          format: webp
+          quality: 80
+          width: 1400
+          height: 1400
+
+collections:
+  - name: berita
+    label: Berita & Artikel
+    folder: src/content/berita
+    create: true
+    extension: svx
+    format: frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    media_folder: static/images/berita
+    public_folder: /images/berita
+    fields:
+      - label: Kategori
+        name: category
+        widget: select
+        options:
+          - Prestasi
+          - Pengumuman
+          - Liputan
+          - Artikel Teknis
+      - { label: Judul, name: title, widget: string }
+      - { label: Tanggal Publikasi, name: publishedAt, widget: datetime }
+      - { label: Penulis, name: author, widget: string }
+      - { label: Estimasi Waktu Baca, name: readTime, widget: string, default: "5 menit" }
+      - { label: Gambar Sampul, name: cover, widget: image, required: false }
+      - { label: Ringkasan (Excerpt), name: excerpt, widget: text }
+      - { label: Isi Konten, name: body, widget: markdown }
+
+  - name: proyek
+    label: Proyek & Riset
+    folder: src/content/proyek
+    create: true
+    extension: svx
+    format: frontmatter
+    slug: "{{slug}}"
+    media_folder: static/images/proyek
+    public_folder: /images/proyek
+    fields:
+      - { label: Judul Proyek, name: title, widget: string }
+      - { label: Ketua / Penulis, name: author, widget: string }
+      - label: Kategori
+        name: category
+        widget: select
+        options:
+          - Internet of Things
+          - Machine Learning
+          - Web & Mobile
+          - UI/UX
+      - { label: Tahun, name: year, widget: string, default: "2026" }
+      - label: Status
+        name: status
+        widget: select
+        options:
+          - Selesai
+          - Purwarupa
+          - Riset Berjalan
+      - { label: Tags, name: tags, widget: list }
+      - { label: Ringkasan, name: summary, widget: text }
+      - { label: Gambar Sampul, name: cover, widget: image, required: false }
+      - { label: Galeri Foto, name: gallery, widget: list, field: { label: Gambar, name: image, widget: image }, required: false }
+      - label: Visual 3D Fallback
+        name: visual
+        widget: select
+        required: false
+        options:
+          - sphere
+          - ring
+          - cube
+          - cube-dark
+          - sphere-white
+          - cube-white
+      - { label: Anggota Tim, name: members, widget: list, required: false }
+      - { label: Link Repository (GitHub), name: repoUrl, widget: string, required: false }
+      - { label: Link Demo, name: demoUrl, widget: string, required: false }
+      - { label: Isi Konten, name: body, widget: markdown }
+
+  - name: agenda
+    label: Agenda & Kegiatan
+    folder: src/content/agenda
+    create: true
+    extension: svx
+    format: frontmatter
+    slug: "{{slug}}"
+    media_folder: static/images/agenda
+    public_folder: /images/agenda
+    fields:
+      - label: Kategori
+        name: category
+        widget: select
+        options:
+          - Workshop
+          - Seminar
+          - Lomba
+          - Pengumuman
+      - label: Status
+        name: status
+        widget: select
+        default: Mendatang
+        options:
+          - Mendatang
+          - Berlangsung
+          - Selesai
+      - { label: Judul Agenda, name: title, widget: string }
+      - { label: Tanggal & Waktu Mulai, name: date, widget: datetime }
+      - { label: Jam Pelaksanaan, name: time, widget: string, hint: "Contoh: 09.00 – 12.00 WIB" }
+      - { label: Lokasi, name: location, widget: string }
+      - { label: Gambar Poster / Sampul, name: cover, widget: image, required: false }
+      - { label: Ringkasan Singkat, name: summary, widget: text }
+      - { label: Pembicara / Penyelenggara, name: speaker, widget: string, required: false }
+      - { label: Teks Tombol Pendaftaran / Kontak, name: registrationLabel, widget: string, default: "Daftar Sekarang", required: false, hint: "Contoh: Daftar via Google Form, Hubungi Narahubung (WA), atau Gabung Discord" }
+      - { label: Link Pendaftaran / Kontak, name: registrationUrl, widget: string, required: false, hint: "Masukkan URL (https://forms.gle/..., https://wa.me/628..., atau https://discord.gg/...). Kosongkan jika tidak perlu tombol." }
+      - { label: Detail Deskripsi (Poin), name: description, widget: list, field: { label: Paragraf, name: paragraph, widget: text }, required: false }
+      - { label: Isi Konten Tambahan, name: body, widget: markdown, required: false }
