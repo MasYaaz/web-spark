@@ -12,7 +12,8 @@
 		{ name: 'Profil', href: '/(public)/profil' as const },
 		{ name: 'Agenda', href: '/(public)/agenda' as const },
 		{ name: 'Berita', href: '/(public)/berita' as const },
-		{ name: 'Proyek', href: '/(public)/proyek' as const }
+		{ name: 'Proyek', href: '/(public)/proyek' as const },
+		{ name: 'Belajar', href: '/(public)/belajar' as const }
 	];
 
 	function isActive(routeId: (typeof navLinks)[number]['href']) {
