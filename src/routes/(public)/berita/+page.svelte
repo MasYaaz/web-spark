@@ -91,18 +91,43 @@
 				</p>
 			</div>
 
-			<!-- Right Decorative 3D Isometric Cube (Desktop) -->
+			<!-- Right Decorative Article / News Visual (Desktop) -->
 			<div class="hidden items-center justify-end lg:col-span-5 lg:flex" aria-hidden="true">
-				<div class="relative flex h-64 w-64 items-center justify-center">
+				<div class="relative flex h-68 w-68 items-center justify-center">
+					<!-- Ambient Red Glow -->
 					<div class="absolute h-56 w-56 rounded-full bg-red-600/25 blur-3xl"></div>
-					<svg
-						class="relative h-40 w-40 drop-shadow-[0_25px_45px_rgba(225,29,46,0.4)]"
-						viewBox="0 0 200 200"
+
+					<!-- Kartu Artikel Lapisan Belakang -->
+					<div
+						class="absolute h-50 w-46 translate-x-5 -translate-y-3 rotate-6 rounded-3xl border border-white/10 bg-black-900/90 shadow-xl"
+					></div>
+
+					<!-- Kartu Artikel Utama -->
+					<div
+						class="relative flex h-52 w-48 -rotate-3 flex-col justify-between rounded-3xl border border-white/15 bg-linear-to-b from-black-800 to-black-950 p-5 shadow-[0_25px_50px_rgba(225,29,46,0.3)]"
 					>
-						<polygon points="100,20 175,62 100,104 25,62" fill="#FF3B47" />
-						<polygon points="25,62 100,104 100,185 25,143" fill="#E11D2E" />
-						<polygon points="175,62 100,104 100,185 175,143" fill="#9F121E" />
-					</svg>
+						<!-- Thumbnail Artikel Merah -->
+						<div
+							class="relative flex h-20 w-full items-end overflow-hidden rounded-2xl bg-linear-to-br from-red-500 via-red-600 to-red-900 p-3 shadow-md shadow-red-600/30"
+						>
+							<span
+								class="rounded-full bg-black-950/70 px-2 py-0.5 text-[9px] font-bold tracking-wider text-white uppercase"
+							>
+								RILIS
+							</span>
+						</div>
+
+						<!-- Baris Judul & Paragraf Artikel -->
+						<div class="space-y-2.5">
+							<div class="h-2.5 w-32 rounded-full bg-white/85"></div>
+							<div class="h-2 w-24 rounded-full bg-white/50"></div>
+							<div class="space-y-1.5 pt-1">
+								<div class="h-1.5 w-full rounded-full bg-white/15"></div>
+								<div class="h-1.5 w-5/6 rounded-full bg-white/15"></div>
+								<div class="h-1.5 w-2/3 rounded-full bg-red-500/60"></div>
+							</div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>

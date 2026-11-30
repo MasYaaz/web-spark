@@ -93,18 +93,59 @@
 				<h1 class="text-heading-1 sm:text-display-xl mt-3 text-white">Jadwal kegiatan SPARK.</h1>
 
 				<p class="text-body-l mt-5 hidden max-w-xl text-gray-200 sm:block">
-					Temukan jadwal workshop, seminar, lomba, dan sesi eksplorasi teknis terdekat. Registrasi
-					peserta dilakukan langsung melalui server Discord SPARK.
+					Temukan jadwal workshop, seminar, lomba, dan sesi eksplorasi teknis terdekat. Cek detail
+					pelaksanaan serta tautan pendaftaran masing-masing kegiatan.
 				</p>
 			</div>
 
-			<!-- Right Decorative 3D Red Sphere (Desktop) -->
+			<!-- Right Decorative Calendar Visual (Desktop) -->
 			<div class="hidden items-center justify-end lg:col-span-5 lg:flex" aria-hidden="true">
-				<div class="relative flex h-64 w-64 items-center justify-center">
+				<div class="relative flex h-68 w-68 items-center justify-center">
+					<!-- Ambient Red Glow -->
 					<div class="absolute h-56 w-56 rounded-full bg-red-600/25 blur-3xl"></div>
+
+					<!-- Kartu Lapisan Belakang -->
 					<div
-						class="relative h-44 w-44 rounded-full bg-linear-to-br from-red-500 via-red-600 to-red-900 shadow-[0_25px_50px_rgba(225,29,46,0.4)]"
+						class="absolute h-48 w-46 translate-x-5 -translate-y-3 rotate-6 rounded-3xl border border-white/10 bg-black-900/90 shadow-xl"
 					></div>
+
+					<!-- Kartu Kalender Utama -->
+					<div
+						class="relative flex h-50 w-48 -rotate-3 flex-col overflow-hidden rounded-3xl border border-white/15 bg-linear-to-b from-black-800 to-black-950 shadow-[0_25px_50px_rgba(225,29,46,0.3)]"
+					>
+						<!-- Header Kalender Merah -->
+						<div
+							class="flex items-center justify-between bg-linear-to-r from-red-600 to-red-700 px-5 py-3.5"
+						>
+							<span class="h-2.5 w-2.5 rounded-full bg-black-950/60"></span>
+							<span class="text-[10px] font-bold tracking-widest text-white uppercase">
+								Agenda
+							</span>
+							<span class="h-2.5 w-2.5 rounded-full bg-black-950/60"></span>
+						</div>
+
+						<!-- Grid Tanggal Kalender -->
+						<div class="flex flex-1 flex-col justify-center gap-2.5 p-5">
+							<div class="grid grid-cols-4 gap-2">
+								<div class="h-5 rounded-md bg-white/10"></div>
+								<div class="h-5 rounded-md bg-white/10"></div>
+								<div class="h-5 rounded-md bg-red-500 shadow-sm shadow-red-500/50"></div>
+								<div class="h-5 rounded-md bg-white/10"></div>
+							</div>
+							<div class="grid grid-cols-4 gap-2">
+								<div class="h-5 rounded-md bg-white/10"></div>
+								<div class="h-5 rounded-md bg-white/25"></div>
+								<div class="h-5 rounded-md bg-white/10"></div>
+								<div class="h-5 rounded-md bg-white/10"></div>
+							</div>
+							<div class="grid grid-cols-4 gap-2">
+								<div class="h-5 rounded-md bg-red-600/40"></div>
+								<div class="h-5 rounded-md bg-white/10"></div>
+								<div class="h-5 rounded-md bg-white/10"></div>
+								<div class="h-5 rounded-md bg-white/10"></div>
+							</div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>

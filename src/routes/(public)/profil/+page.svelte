@@ -82,13 +82,45 @@
 				</p>
 			</div>
 
-			<!-- Right Decorative 3D Ring (Desktop) -->
+			<!-- Right Decorative Profile Visual (Desktop) -->
 			<div class="hidden items-center justify-end lg:col-span-5 lg:flex" aria-hidden="true">
-				<div class="relative flex h-64 w-64 items-center justify-center">
+				<div class="relative flex h-68 w-68 items-center justify-center">
+					<!-- Ambient Red Glow -->
 					<div class="absolute h-56 w-56 rounded-full bg-red-600/25 blur-3xl"></div>
+
+					<!-- Kartu Lapisan Belakang -->
 					<div
-						class="relative h-44 w-44 rounded-full border-26 border-red-600 bg-linear-to-tr from-red-900/40 to-transparent shadow-[0_25px_50px_rgba(225,29,46,0.35)]"
+						class="absolute h-48 w-44 translate-x-5 -translate-y-3 rotate-6 rounded-3xl border border-white/10 bg-black-900/90 shadow-xl"
 					></div>
+
+					<!-- Kartu Profil Utama -->
+					<div
+						class="relative flex h-52 w-46 -rotate-3 flex-col items-center justify-between rounded-3xl border border-white/15 bg-linear-to-b from-black-800 to-black-950 p-5 shadow-[0_25px_50px_rgba(225,29,46,0.3)]"
+					>
+						<!-- Lanyard / Notch -->
+						<div class="h-1.5 w-10 rounded-full bg-white/15"></div>
+
+						<!-- Avatar Komunitas 3D -->
+						<div
+							class="flex h-20 w-20 items-center justify-center rounded-2xl bg-linear-to-br from-red-500 via-red-600 to-red-900 shadow-lg shadow-red-600/30"
+						>
+							<svg class="h-11 w-11 text-white" viewBox="0 0 24 24" fill="none">
+								<circle cx="12" cy="8" r="3.5" fill="currentColor" />
+								<path
+									d="M5.5 19.5C5.5 16.2 8.4 14 12 14C15.6 14 18.5 16.2 18.5 19.5"
+									stroke="currentColor"
+									stroke-width="2.4"
+									stroke-linecap="round"
+								/>
+							</svg>
+						</div>
+
+						<!-- Placeholder Bar Identitas -->
+						<div class="w-full space-y-2 text-center">
+							<div class="mx-auto h-2.5 w-24 rounded-full bg-white/85"></div>
+							<div class="mx-auto h-2 w-16 rounded-full bg-red-500/80"></div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
