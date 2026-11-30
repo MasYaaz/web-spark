@@ -133,3 +133,25 @@ collections:
       - { label: Link Pendaftaran / Kontak, name: registrationUrl, widget: string, required: false, hint: "Masukkan URL (https://forms.gle/..., https://wa.me/628..., atau https://discord.gg/...). Kosongkan jika tidak perlu tombol." }
       - { label: Detail Deskripsi (Poin), name: description, widget: list, field: { label: Paragraf, name: paragraph, widget: text }, required: false }
       - { label: Isi Konten Tambahan, name: body, widget: markdown, required: false }
+
+  - name: belajar
+    label: Pusat Belajar (Modul)
+    label_singular: Modul
+    folder: src/content/belajar
+    create: true
+    extension: svx
+    format: frontmatter
+    slug: '{{slug}}'
+    fields:
+      - { label: Judul Modul, name: title, widget: string }
+      - { label: Slug URL, name: slug, widget: string }
+      - { label: Label / Tag, name: tag, widget: string, default: Modul Utama }
+      - { label: Urutan Tampil, name: order, widget: number, default: 1, value_type: int }
+      - { label: Deskripsi Singkat, name: description, widget: text }
+      - { label: Penyusun / Kontributor, name: author, widget: string }
+      - { label: Foto Avatar Penyusun, name: authorAvatar, widget: image, required: false }
+      - { label: Keterangan Kontribusi, name: authorRole, widget: string, required: false }
+      - { label: Gambar Preview Modul, name: coverUrl, widget: image, required: false }
+      - { label: URL Repository GitHub, name: repoUrl, widget: string, required: false }
+      - { label: URL Web Interaktif (Live Preview), name: livePreviewUrl, widget: string, required: false }
+      - { label: Ringkasan Materi (Markdown), name: body, widget: markdown }

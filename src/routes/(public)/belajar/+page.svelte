@@ -1,149 +1,202 @@
 <script lang="ts">
+	import { getAllBelajar } from '#lib/data/belajar.ts';
 	import { resolve } from '$app/paths';
+	import { BookOpen, ArrowRight, User } from '@lucide/svelte';
 
-	const listBelajar = [
-		{
-			title: 'Mengenal ESP',
-			description: 'Modul ini digunakan untuk mengenalkan secara detail mengenai ESP32 yang digunakan dalam proyek IoT, diambil dari open source public dan dimodifikasi serta disesuaikan agar selaras dengan kebutuhan komunitas SPARK.',
-			href: '/(public)/belajar/mengenal-esp' as const,
-			tag: 'Modul Utama',
-			author: 'svanggryp',
-			preview: '/esp-labs-preview.jpg'
-		}
-	];
+	const listBelajar = getAllBelajar();
+	let failedImages = $state<Record<string, boolean>>({});
+	let failedAvatars = $state<Record<string, boolean>>({});
 </script>
 
 <svelte:head>
-	<title>Belajar - SPARK</title>
+	<title>Modul Pembelajaran | SPARK SI UINSA</title>
+	<meta
+		name="description"
+		content="Pusat modul dan dokumentasi pembelajaran sistem embedded, mikrokontroler, dan Internet of Things (IoT) komunitas SPARK."
+	/>
 </svelte:head>
 
-<!-- Dark background wrapper with decorative elements -->
-<div class="relative min-h-screen bg-black-950 overflow-hidden">
-	<!-- Gradient glow - top -->
-	<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] pointer-events-none opacity-30">
-		<div class="absolute inset-0 bg-gradient-to-b from-red-600/40 via-red-900/10 to-transparent blur-3xl rounded-full"></div>
-	</div>
-
-	<!-- Decorative diagonal stripes - top left -->
-	<div class="absolute top-0 left-0 w-72 h-72 pointer-events-none opacity-50">
-		<div class="absolute top-4 -left-8 w-64 h-1 bg-red-600 rotate-[-40deg] rounded-full"></div>
-		<div class="absolute top-11 -left-4 w-52 h-1 bg-red-600 rotate-[-40deg] rounded-full"></div>
-		<div class="absolute top-18 left-0 w-40 h-1 bg-red-600 rotate-[-40deg] rounded-full"></div>
-	</div>
-
-	<!-- Decorative diagonal stripes - top right -->
-	<div class="absolute top-0 right-0 w-72 h-72 pointer-events-none opacity-50">
-		<div class="absolute top-4 -right-8 w-64 h-1 bg-red-600 rotate-[40deg] rounded-full"></div>
-		<div class="absolute top-11 -right-4 w-52 h-1 bg-red-600 rotate-[40deg] rounded-full"></div>
-		<div class="absolute top-18 right-0 w-40 h-1 bg-red-600 rotate-[40deg] rounded-full"></div>
-	</div>
-
-	<!-- Dot pattern - left -->
-	<div class="absolute top-28 left-6 pointer-events-none opacity-20">
-		<div class="grid grid-cols-5 gap-2.5">
-			{#each Array(25) as _}
-				<div class="w-1.5 h-1.5 rounded-full bg-red-500"></div>
-			{/each}
-		</div>
-	</div>
-
-	<!-- Dot pattern - right -->
-	<div class="absolute top-64 right-6 pointer-events-none opacity-20">
-		<div class="grid grid-cols-5 gap-2.5">
-			{#each Array(25) as _}
-				<div class="w-1.5 h-1.5 rounded-full bg-red-500"></div>
-			{/each}
-		</div>
-	</div>
-
-	<!-- Large S watermark -->
-	<div class="absolute top-10 right-10 pointer-events-none select-none">
-		<span class="text-[250px] font-display font-extrabold leading-none text-white/[0.03]">S</span>
-	</div>
-
-	<!-- Subtle grid pattern overlay -->
-	<div class="absolute inset-0 pointer-events-none opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=%2240%22 height=%2240%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath d=%22M0 0h40v40H0z%22 fill=%22none%22 stroke=%22white%22 stroke-width=%220.5%22/%3E%3C/svg%3E');"></div>
-
-	<!-- Main content -->
-	<div class="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-		<div class="mb-10">
-			<h1 class="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-				Pusat <span class="text-red-500">Belajar</span>
-			</h1>
-			<p class="mt-3 text-base text-gray-400 max-w-2xl">
-				Pilih modul dan materi pembelajaran seputar sistem embedded, mikrokontroler, dan Internet of Things (IoT).
-			</p>
-		</div>
-
-		<div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-			{#each listBelajar as item}
-				<a
-					href={resolve(item.href)}
-					class="group relative flex flex-col overflow-hidden rounded-2xl border border-black-700 bg-black-900/80 backdrop-blur-sm shadow-xl transition-all duration-300 hover:border-red-600 hover:shadow-2xl hover:shadow-red-600/10 hover:-translate-y-1"
+<!-- ==========================================================================
+1. HERO SECTION (DARK)
+     ========================================================================== -->
+<section class="relative overflow-hidden bg-black-950 pt-10 pb-16 text-white lg:pt-16 lg:pb-24">
+	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+		<div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+			<!-- Left Copy -->
+			<div class="lg:col-span-7">
+				<nav
+					class="mb-6 hidden items-center gap-2 text-xs text-gray-400 sm:flex"
+					aria-label="Breadcrumb"
 				>
-					<!-- Preview Image -->
-					<div class="relative h-48 w-full overflow-hidden">
-						<img
-							src={item.preview}
-							alt="{item.title} preview"
-							class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-						/>
-						<!-- Gradient overlay -->
-						<div class="absolute inset-0 bg-gradient-to-t from-black-950/80 via-black-950/20 to-transparent"></div>
-						<!-- Tag badge on image -->
-						<div class="absolute top-3 left-3">
-							<span class="rounded-full bg-red-600 px-3 py-1 text-xs font-bold text-white shadow-lg backdrop-blur-sm">
-								{item.tag}
-							</span>
-						</div>
-						<!-- Icon on image -->
-						<div class="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-lg bg-black-900/70 backdrop-blur-sm text-red-500 shadow-md group-hover:bg-red-600 group-hover:text-white transition-colors duration-300 border border-black-700/50">
-							<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-							</svg>
-						</div>
-					</div>
+					<a href={resolve('/(public)/beranda')} class="transition-colors hover:text-white">
+						Beranda
+					</a>
+					<span>/</span>
+					<span class="text-gray-200">Belajar</span>
+				</nav>
 
-					<!-- Content -->
-					<div class="flex flex-1 flex-col justify-between p-5">
-						<div>
-							<h2 class="text-xl font-bold text-white group-hover:text-red-500 transition-colors duration-300">
-								{item.title}
-							</h2>
-							<p class="mt-2 text-sm text-gray-400 leading-relaxed line-clamp-3">
-								{item.description}
-							</p>
-						</div>
+				<span class="text-label-caps text-red-500">Kurikulum &amp; Dokumentasi</span>
 
-						<div class="mt-5 flex items-center justify-between border-t border-black-700 pt-4">
-							<div class="flex items-center gap-2">
-								<div class="h-6 w-6 rounded-full bg-red-900/50 flex items-center justify-center border border-red-800/30">
-									<svg class="h-3 w-3 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-									</svg>
-								</div>
-								<span class="text-xs font-medium text-gray-500">Oleh <span class="text-white font-semibold">{item.author}</span></span>
+				<h1 class="text-heading-1 sm:text-display-xl mt-3 text-white">Pusat belajar SPARK.</h1>
+
+				<p class="text-body-l mt-5 hidden max-w-xl text-gray-200 sm:block">
+					Kumpulan modul terstruktur dan dokumentasi interaktif seputar sistem embedded,
+					mikrokontroler, serta Internet of Things (IoT) untuk pembelajaran mandiri anggota.
+				</p>
+			</div>
+
+			<!-- Right Decorative Module Stack Visual (Desktop) -->
+			<div class="hidden items-center justify-end lg:col-span-5 lg:flex" aria-hidden="true">
+				<div class="relative flex h-68 w-68 items-center justify-center">
+					<!-- Ambient Red Glow -->
+					<div class="absolute h-56 w-56 rounded-full bg-red-600/25 blur-3xl"></div>
+
+					<!-- Kartu Modul Lapisan Belakang -->
+					<div
+						class="absolute h-50 w-46 translate-x-5 -translate-y-3 rotate-6 rounded-3xl border border-white/10 bg-black-900/90 shadow-xl"
+					></div>
+
+					<!-- Kartu Modul Utama -->
+					<div
+						class="relative flex h-52 w-48 -rotate-3 flex-col justify-between rounded-3xl border border-white/15 bg-linear-to-b from-black-800 to-black-950 p-5 shadow-[0_25px_50px_rgba(225,29,46,0.3)]"
+					>
+						<div class="flex items-center justify-between">
+							<div
+								class="flex h-11 w-11 items-center justify-center rounded-2xl bg-linear-to-br from-red-500 to-red-700 text-white shadow-md shadow-red-600/30"
+							>
+								<BookOpen class="h-5 w-5" />
 							</div>
-							<span class="flex items-center gap-1.5 text-sm font-semibold text-red-500 group-hover:text-red-400">
-								<span>Buka Modul</span>
-								<svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-								</svg>
+							<span
+								class="rounded-full bg-white/10 px-2.5 py-1 text-[9px] font-bold tracking-wider text-gray-200 uppercase"
+							>
+								MODUL
 							</span>
 						</div>
+
+						<!-- Baris Bab / Silabus -->
+						<div class="space-y-2.5">
+							<div class="flex items-center gap-2">
+								<span class="h-2 w-2 rounded-full bg-red-500"></span>
+								<div class="h-2 w-24 rounded-full bg-white/85"></div>
+							</div>
+							<div class="flex items-center gap-2">
+								<span class="h-2 w-2 rounded-full bg-red-500/60"></span>
+								<div class="h-2 w-28 rounded-full bg-white/40"></div>
+							</div>
+							<div class="flex items-center gap-2">
+								<span class="h-2 w-2 rounded-full bg-white/25"></span>
+								<div class="h-2 w-20 rounded-full bg-white/25"></div>
+							</div>
+						</div>
 					</div>
-				</a>
-			{/each}
+				</div>
+			</div>
 		</div>
 	</div>
+</section>
 
-	<!-- Bottom decorative stripes -->
-	<div class="absolute bottom-0 left-0 w-80 h-48 pointer-events-none opacity-40">
-		<div class="absolute bottom-6 -left-12 w-72 h-1 bg-red-600 rotate-[35deg] rounded-full"></div>
-		<div class="absolute bottom-14 -left-6 w-56 h-1 bg-red-600 rotate-[35deg] rounded-full"></div>
+<!-- ==========================================================================
+2. DAFTAR MODUL (LIGHT)
+     ========================================================================== -->
+<section class="bg-white py-14 lg:py-20">
+	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+		{#if listBelajar.length === 0}
+			<div class="rounded-2xl border border-gray-200 bg-gray-50 p-12 text-center">
+				<p class="text-sm font-medium text-gray-600">
+					Belum ada modul pembelajaran yang dipublikasikan.
+				</p>
+			</div>
+		{:else}
+			<div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+				{#each listBelajar as item (item.slug)}
+					<a
+						href={resolve('/(public)/belajar/[slug]', { slug: item.slug })}
+						class="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-red-500/50 hover:shadow-xl"
+					>
+						<!-- Preview Image / Dynamic Fallback -->
+						<div class="relative aspect-16/10 w-full overflow-hidden bg-black-950">
+							{#if item.resolvedCoverUrl && !failedImages[item.slug]}
+								<img
+									src={item.resolvedCoverUrl}
+									alt={item.title}
+									onerror={() => {
+										failedImages[item.slug] = true;
+									}}
+									class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+								/>
+							{:else}
+								<div
+									class="flex h-full w-full flex-col items-center justify-center bg-linear-to-br from-black-800 via-black-900 to-black-950 p-6 text-center"
+								>
+									<div
+										class="flex h-12 w-12 items-center justify-center rounded-2xl bg-red-600/20 text-red-500 ring-1 ring-red-500/30"
+									>
+										<BookOpen class="h-6 w-6" />
+									</div>
+									<span class="mt-3 line-clamp-1 text-xs font-semibold text-gray-300">
+										{item.title}
+									</span>
+								</div>
+							{/if}
+
+							<div class="absolute top-3 left-3">
+								<span
+									class="rounded-full bg-red-600 px-3 py-1 text-xs font-semibold text-white shadow-sm"
+								>
+									{item.tag}
+								</span>
+							</div>
+						</div>
+
+						<!-- Content -->
+						<div class="flex flex-1 flex-col justify-between p-6">
+							<div>
+								<h2
+									class="font-display text-xl font-bold text-black-950 transition-colors group-hover:text-red-600"
+								>
+									{item.title}
+								</h2>
+								<p class="mt-2.5 line-clamp-3 text-sm leading-relaxed text-gray-600">
+									{item.description}
+								</p>
+							</div>
+
+							<div class="mt-6 flex items-center justify-between border-t border-gray-100 pt-4">
+								<div class="flex items-center gap-2 text-xs text-gray-500">
+									{#if item.authorAvatar && !failedAvatars[item.slug]}
+										<img
+											src={item.authorAvatar}
+											alt={item.author}
+											onerror={() => {
+												failedAvatars[item.slug] = true;
+											}}
+											class="h-6 w-6 shrink-0 rounded-full border border-red-200 object-cover object-center"
+										/>
+									{:else}
+										<div
+											class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-600"
+										>
+											<User class="h-3.5 w-3.5" />
+										</div>
+									{/if}
+									<span>
+										Oleh <strong class="font-semibold text-black-900">{item.author}</strong>
+									</span>
+								</div>
+
+								<span
+									class="inline-flex items-center gap-1.5 text-sm font-semibold text-red-600 transition-colors group-hover:text-red-700"
+								>
+									<span>Buka Modul</span>
+									<ArrowRight
+										class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+									/>
+								</span>
+							</div>
+						</div>
+					</a>
+				{/each}
+			</div>
+		{/if}
 	</div>
-	<div class="absolute bottom-0 right-0 w-80 h-48 pointer-events-none opacity-40">
-		<div class="absolute bottom-6 -right-12 w-72 h-1 bg-red-600 rotate-[-35deg] rounded-full"></div>
-		<div class="absolute bottom-14 -right-6 w-56 h-1 bg-red-600 rotate-[-35deg] rounded-full"></div>
-	</div>
-</div>
+</section>
