@@ -1,31 +1,31 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { getAllBelajar } from '#lib/data/belajar.ts';
-	import { BookOpen, ArrowRight, User } from '@lucide/svelte';
+	import { proyekCategories, proyekList, type ProyekVisual } from '#lib/data/proyek.ts';
 
-	const listBelajar = getAllBelajar();
-
-	const categories = $derived([
-		'Semua',
-		...Array.from(new Set(listBelajar.map((item) => item.tag).filter(Boolean)))
-	]);
+	const categories = ['Semua', ...proyekCategories];
+	const fallbackVisuals: ProyekVisual[] = [
+		'sphere',
+		'ring',
+		'cube',
+		'cube-dark',
+		'sphere-white',
+		'cube-white'
+	];
 
 	let selectedCategory = $state('Semua');
 	let searchQuery = $state('');
-	let failedImages = $state<Record<string, boolean>>({});
-	let failedAvatars = $state<Record<string, boolean>>({});
 
-	const filteredBelajar = $derived.by(() => {
-		return listBelajar.filter((item) => {
-			const matchesCategory = selectedCategory === 'Semua' || item.tag === selectedCategory;
+	const filteredProjects = $derived.by(() => {
+		return proyekList.filter((project) => {
+			const matchesCategory = selectedCategory === 'Semua' || project.category === selectedCategory;
 
 			const q = searchQuery.trim().toLowerCase();
 			const matchesSearch =
 				q === '' ||
-				item.title.toLowerCase().includes(q) ||
-				item.author.toLowerCase().includes(q) ||
-				item.description.toLowerCase().includes(q) ||
-				item.tag.toLowerCase().includes(q);
+				project.title.toLowerCase().includes(q) ||
+				project.author.toLowerCase().includes(q) ||
+				project.summary.toLowerCase().includes(q) ||
+				project.tags.some((tag) => tag.toLowerCase().includes(q));
 
 			return matchesCategory && matchesSearch;
 		});
@@ -33,10 +33,10 @@
 </script>
 
 <svelte:head>
-	<title>Modul Pembelajaran | SPARK SI UINSA</title>
+	<title>Etalase Proyek | SPARK SI UINSA</title>
 	<meta
 		name="description"
-		content="Pusat modul dan dokumentasi pembelajaran sistem embedded, mikrokontroler, dan Internet of Things (IoT) komunitas SPARK."
+		content="Karya nyata anggota SPARK di bidang Internet of Things, Machine Learning, Web & Mobile, serta UI/UX."
 	/>
 </svelte:head>
 
@@ -49,16 +49,16 @@
 		>
 			<a href={resolve('/(public)/beranda')} class="transition-colors hover:text-white">Beranda</a>
 			<span>/</span>
-			<span class="text-gray-200">Pusat Belajar</span>
+			<span class="text-gray-200">Etalase Proyek</span>
 		</nav>
 
 		<!-- Header -->
 		<div class="max-w-2xl">
-			<span class="text-label-caps text-red-500">Kurikulum &amp; Dokumentasi</span>
-			<h1 class="text-heading-1 sm:text-display-xl mt-3 text-white">Pusat belajar SPARK.</h1>
+			<span class="text-label-caps text-red-500">Etalase Proyek</span>
+			<h1 class="text-heading-1 sm:text-display-xl mt-3 text-white">Karya nyata anggota SPARK.</h1>
 			<p class="text-body-l mt-4 hidden text-gray-200 sm:block">
-				Kumpulan modul terstruktur dan dokumentasi interaktif seputar sistem embedded,
-				mikrokontroler, serta Internet of Things (IoT) untuk pembelajaran mandiri anggota.
+				Eksplorasi purwarupa perangkat IoT, model Machine Learning, dan produk digital hasil
+				kolaborasi anggota.
 			</p>
 		</div>
 
@@ -82,7 +82,7 @@
 				<input
 					type="search"
 					bind:value={searchQuery}
-					placeholder="Cari judul modul atau topik..."
+					placeholder="Cari nama proyek atau teknologi..."
 					class="w-full rounded-full border border-black-800 bg-black-900 py-3 pr-4 pl-11 text-sm text-white placeholder-gray-400 transition-colors focus:border-red-600 focus:outline-none"
 				/>
 			</div>
@@ -106,40 +106,71 @@
 			</div>
 		</div>
 
-		<!-- Module Cards Grid -->
-		{#if filteredBelajar.length > 0}
+		<!-- Project Cards Grid -->
+		{#if filteredProjects.length > 0}
 			<div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-10 lg:grid-cols-3">
-				{#each filteredBelajar as item (item.slug)}
+				{#each filteredProjects as project, idx (project.slug)}
+					{@const visual = project.visual ?? fallbackVisuals[idx % fallbackVisuals.length]}
 					<a
-						href={resolve('/(public)/belajar/[slug]', { slug: item.slug })}
+						href="{resolve('/(public)/proyek')}/{project.slug}"
 						class="group flex flex-col overflow-hidden rounded-3xl border border-black-800 bg-black-900 transition-all hover:-translate-y-1 hover:border-red-600/60"
 					>
 						<!-- Card Visual Header -->
 						<div
 							class="relative flex h-52 items-center justify-center overflow-hidden bg-linear-to-b from-black-800 via-red-900/50 to-red-700/80 p-6"
 						>
-							<!-- Tag Badge -->
+							<!-- Status Badge -->
 							<span
 								class="absolute top-4 right-4 z-10 rounded-full border border-white/15 bg-black-950/75 px-3 py-1 text-[11px] font-medium text-gray-200 backdrop-blur-xs"
 							>
-								{item.tag}
+								{project.status}
 							</span>
 
-							{#if item.resolvedCoverUrl && !failedImages[item.slug]}
+							{#if project.coverUrl}
 								<img
-									src={item.resolvedCoverUrl}
-									alt={item.title}
-									onerror={() => {
-										failedImages[item.slug] = true;
-									}}
-									class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+									src={project.coverUrl}
+									alt={project.title}
+									class="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
 								/>
-							{:else}
+							{:else if visual === 'sphere'}
 								<div
-									class="flex h-24 w-24 items-center justify-center rounded-3xl border border-white/15 bg-black-950/80 text-red-500 shadow-[0_20px_35px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110"
+									class="h-24 w-24 rounded-full bg-linear-to-br from-red-500 via-red-600 to-red-900 shadow-[0_20px_35px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110"
+								></div>
+							{:else if visual === 'ring'}
+								<div
+									class="h-24 w-24 rounded-full border-16 border-gray-200 shadow-[0_20px_35px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110"
+								></div>
+							{:else if visual === 'cube'}
+								<svg
+									class="h-24 w-24 drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110"
+									viewBox="0 0 100 100"
 								>
-									<BookOpen class="h-10 w-10" />
-								</div>
+									<polygon points="50,10 90,32 50,54 10,32" fill="#FF3B47" />
+									<polygon points="10,32 50,54 50,92 10,70" fill="#E11D2E" />
+									<polygon points="90,32 50,54 50,92 90,70" fill="#9F121E" />
+								</svg>
+							{:else if visual === 'cube-dark'}
+								<svg
+									class="h-24 w-24 drop-shadow-[0_20px_35px_rgba(0,0,0,0.7)] transition-transform duration-300 group-hover:scale-110"
+									viewBox="0 0 100 100"
+								>
+									<polygon points="50,10 90,32 50,54 10,32" fill="#3A3A3A" />
+									<polygon points="10,32 50,54 50,92 10,70" fill="#1B1B1B" />
+									<polygon points="90,32 50,54 50,92 90,70" fill="#0A0A0A" />
+								</svg>
+							{:else if visual === 'sphere-white'}
+								<div
+									class="h-24 w-24 rounded-full bg-linear-to-br from-white via-gray-200 to-gray-400 shadow-[0_20px_35px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110"
+								></div>
+							{:else}
+								<svg
+									class="h-24 w-24 drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110"
+									viewBox="0 0 100 100"
+								>
+									<polygon points="50,10 90,32 50,54 10,32" fill="#FFFFFF" />
+									<polygon points="10,32 50,54 50,92 10,70" fill="#E4E4E4" />
+									<polygon points="90,32 50,54 50,92 90,70" fill="#A3A3A3" />
+								</svg>
 							{/if}
 						</div>
 
@@ -147,48 +178,27 @@
 						<div class="flex flex-1 flex-col justify-between p-6">
 							<div>
 								<span class="text-label-caps text-[10px] text-red-500">
-									{item.tag}
+									{project.category} &bull; {project.year}
 								</span>
 								<h2
 									class="text-heading-4 mt-2 text-white transition-colors group-hover:text-red-500"
 								>
-									{item.title}
+									{project.title}
 								</h2>
+								<p class="mt-1.5 text-xs text-gray-300">{project.author}</p>
 								<p class="mt-3 line-clamp-2 text-sm text-gray-400">
-									{item.description}
+									{project.summary}
 								</p>
 							</div>
 
-							<!-- Author & Action -->
-							<div class="mt-5 flex items-center justify-between border-t border-black-800 pt-4">
-								<div class="flex items-center gap-2.5 text-xs text-gray-300">
-									{#if item.authorAvatar && !failedAvatars[item.slug]}
-										<img
-											src={item.authorAvatar}
-											alt={item.author}
-											onerror={() => {
-												failedAvatars[item.slug] = true;
-											}}
-											class="h-6 w-6 shrink-0 rounded-full border border-white/15 object-cover object-center"
-										/>
-									{:else}
-										<div
-											class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-black-700 bg-black-800 text-red-500"
-										>
-											<User class="h-3.5 w-3.5" />
-										</div>
-									{/if}
-									<span>{item.author}</span>
-								</div>
-
-								<span
-									class="inline-flex items-center gap-1.5 text-xs font-semibold text-red-500 transition-colors group-hover:text-red-400"
-								>
-									<span>Buka Modul</span>
-									<ArrowRight
-										class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-									/>
-								</span>
+							<div class="mt-5 flex flex-wrap gap-2">
+								{#each project.tags as tag (tag)}
+									<span
+										class="rounded-full border border-black-700 bg-black-800 px-3 py-1 text-xs font-medium text-gray-200"
+									>
+										{tag}
+									</span>
+								{/each}
 							</div>
 						</div>
 					</a>
@@ -197,7 +207,7 @@
 		{:else}
 			<!-- Empty State -->
 			<div class="mt-12 rounded-3xl border border-black-800 bg-black-900 py-16 text-center">
-				<p class="text-heading-4 text-white">Modul tidak ditemukan</p>
+				<p class="text-heading-4 text-white">Proyek tidak ditemukan</p>
 				<p class="mt-2 text-sm text-gray-200">
 					Coba gunakan kata kunci pencarian lain atau pilih kategori "Semua".
 				</p>
