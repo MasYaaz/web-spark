@@ -7,6 +7,7 @@ description: Modul ini digunakan untuk mengenalkan secara detail mengenai ESP32 
 author: svanggryp
 authorAvatar: /images/anggota/seva.webp
 authorRole: Modifikasi dan penyesuaian materi agar selaras dengan standar dan kebutuhan pembelajaran di komunitas SPARK.
+# image_url: /images/belajar/esp-labs-preview.webp # Opsional: isi jika ingin gambar custom (jika kosong otomatis screenshot dari livePreviewUrl)
 repoUrl: https://github.com/MrPewX/esp32-labs
 livePreviewUrl: https://esp32-labs-eta.vercel.app/#/?lang=id
 ---

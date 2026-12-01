@@ -9,6 +9,7 @@ export interface BelajarFrontmatter {
 	author: string;
 	authorAvatar?: string;
 	authorRole?: string;
+	image_url?: string;
 	coverUrl?: string;
 	repoUrl?: string;
 	livePreviewUrl?: string;
@@ -39,8 +40,10 @@ export function getAllBelajar(): BelajarItem[] {
 					.split('/')
 					.pop()
 					?.replace(/\.svx$/, '') ?? '';
-			const resolvedCoverUrl =
-				mod.metadata.coverUrl?.trim() || getAutoPreviewUrl(mod.metadata.livePreviewUrl);
+
+			const manualImage = mod.metadata.image_url?.trim() || mod.metadata.coverUrl?.trim();
+
+			const resolvedCoverUrl = manualImage || getAutoPreviewUrl(mod.metadata.livePreviewUrl);
 
 			return {
 				...mod.metadata,

@@ -141,17 +141,19 @@ collections:
     create: true
     extension: svx
     format: frontmatter
-    slug: '{{slug}}'
+    slug: "{{slug}}"
+    media_folder: static/images/belajar
+    public_folder: /images/belajar
     fields:
       - { label: Judul Modul, name: title, widget: string }
-      - { label: Slug URL, name: slug, widget: string }
+      - { label: Slug URL, name: slug, widget: string, hint: "Huruf kecil dan tanda hubung, harus sama dengan nama file (contoh: mengenal-esp)" }
       - { label: Label / Tag, name: tag, widget: string, default: Modul Utama }
+      - { label: Gambar Preview Modul, name: image_url, widget: image, required: false, hint: "Opsional: jika kosong, pratinjau otomatis diambil dari URL Live Preview" }
       - { label: Urutan Tampil, name: order, widget: number, default: 1, value_type: int }
       - { label: Deskripsi Singkat, name: description, widget: text }
       - { label: Penyusun / Kontributor, name: author, widget: string }
       - { label: Foto Avatar Penyusun, name: authorAvatar, widget: image, required: false }
       - { label: Keterangan Kontribusi, name: authorRole, widget: string, required: false }
-      - { label: Gambar Preview Modul, name: coverUrl, widget: image, required: false }
       - { label: URL Repository GitHub, name: repoUrl, widget: string, required: false }
       - { label: URL Web Interaktif (Live Preview), name: livePreviewUrl, widget: string, required: false }
       - { label: Ringkasan Materi (Markdown), name: body, widget: markdown }

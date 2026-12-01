@@ -107,31 +107,32 @@ Pengurus dapat mengelola konten melalui dua cara:
 ## 4. Pedoman Penulisan Pusat Belajar (Modul Pembelajaran)
 
 - **Lokasi file konten:** `src/content/belajar/<slug-modul>.svx`
-- **Lokasi aset gambar:** `static/images/belajar/` (opsional; jika dikosongkan dan `livePreviewUrl` diisi, sistem otomatis mengambil pratinjau _screenshot_ langsung dari URL web modul)
+- **Lokasi aset gambar:** `static/images/belajar/` (opsional; jika `image_url` / `coverUrl` dikosongkan dan `livePreviewUrl` diisi, sistem otomatis mengambil pratinjau _screenshot_ langsung dari URL web modul)
 - **Template siap salin:** [`templates/contoh-belajar.md`](./templates/contoh-belajar.md)
 
 ### Skema Metadata (Frontmatter)
 
-| Properti         |  Wajib?  | Tipe / Pilihan Nilai   | Keterangan & Contoh                                                                                                          |
-| :--------------- | :------: | :--------------------- | :--------------------------------------------------------------------------------------------------------------------------- |
-| `title`          |    Ya    | Teks (`string`)        | Judul modul pembelajaran, contoh: `Mengenal ESP`.                                                                            |
-| `slug`           |    Ya    | Teks (`string`)        | Slug URL halaman modul, harus sama dengan nama file tanpa `.svx`, contoh: `mengenal-esp`.                                    |
-| `tag`            |    Ya    | Teks (`string`)        | Label badge modul pada kartu, contoh: `Modul Utama`, `Dasar IoT`, atau `Machine Learning`.                                   |
-| `order`          | Opsional | Angka (`number`)       | Nomor urut tampilan modul pada halaman daftar (angka kecil tampil lebih dulu, default: `99`).                                |
-| `description`    |    Ya    | Teks (`string`)        | Ringkasan deskripsi modul yang tampil di kartu daftar dan bagian atas halaman detail.                                        |
-| `author`         |    Ya    | Teks (`string`)        | Nama penyusun, kontributor, atau divisi pengembang modul, contoh: `svanggryp`.                                               |
-| `authorAvatar`   | Opsional | Path gambar (`string`) | Foto profil penyusun, contoh: `/images/anggota/seva.webp` (jika kosong otomatis memakai ikon profil bawaan).                 |
-| `authorRole`     | Opsional | Teks (`string`)        | Keterangan peran/kontribusi penyusun pada kartu profil di halaman detail modul.                                              |
-| `coverUrl`       | Opsional | Path / URL (`string`)  | Gambar pratinjau manual. Jika dikosongkan, sistem otomatis mengambil _screenshot_ dari `livePreviewUrl` (atau kartu visual). |
-| `repoUrl`        | Opsional | URL `https://...`      | Tautan repositori GitHub sumber/modifikasi modul (wajib diawali `https://`).                                                 |
-| `livePreviewUrl` | Opsional | URL `https://...`      | Tautan web portal interaktif modul untuk tombol akses & pratinjau langsung (wajib diawali `https://`).                       |
+| Properti         |  Wajib?  | Tipe / Pilihan Nilai   | Keterangan & Contoh                                                                                                                               |
+| :--------------- | :------: | :--------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `title`          |    Ya    | Teks (`string`)        | Judul modul pembelajaran, contoh: `Mengenal ESP`.                                                                                                 |
+| `slug`           |    Ya    | Teks (`string`)        | Slug URL halaman modul, harus sama dengan nama file tanpa `.svx`, contoh: `mengenal-esp`.                                                         |
+| `tag`            |    Ya    | Teks (`string`)        | Label badge modul pada kartu, contoh: `Modul Utama`, `Dasar IoT`, atau `Machine Learning`.                                                        |
+| `order`          | Opsional | Angka (`number`)       | Nomor urut tampilan modul pada halaman daftar (angka kecil tampil lebih dulu, default: `99`).                                                     |
+| `description`    |    Ya    | Teks (`string`)        | Ringkasan deskripsi modul yang tampil di kartu daftar dan bagian atas halaman detail.                                                             |
+| `author`         |    Ya    | Teks (`string`)        | Nama penyusun, kontributor, atau divisi pengembang modul, contoh: `svanggryp`.                                                                    |
+| `authorAvatar`   | Opsional | Path gambar (`string`) | Foto profil penyusun, contoh: `/images/anggota/seva.webp` (jika kosong otomatis memakai ikon profil bawaan).                                      |
+| `authorRole`     | Opsional | Teks (`string`)        | Keterangan peran/kontribusi penyusun pada kartu profil di halaman detail modul.                                                                   |
+| `image_url`      | Opsional | Path / URL (`string`)  | Gambar pratinjau manual utama (contoh: `/images/belajar/esp-preview.webp` atau URL eksternal). Prioritas utama sebelum `coverUrl` & auto-preview. |
+| `coverUrl`       | Opsional | Path / URL (`string`)  | Alternatif path gambar pratinjau manual jika `image_url` tidak diisi.                                                                             |
+| `repoUrl`        | Opsional | URL `https://...`      | Tautan repositori GitHub sumber/modifikasi modul (wajib diawali `https://`).                                                                      |
+| `livePreviewUrl` | Opsional | URL `https://...`      | Tautan web portal interaktif modul untuk tombol akses & pratinjau langsung otomatis (wajib diawali `https://`).                                   |
 
 ---
 
 ## 5. Checklist Sebelum Commit / Publish
 
 1. **Nama file `.svx` sudah huruf kecil semua** dan tidak memakai spasi (gunakan `-`).
-2. **Gambar `cover`, `gallery`, dan `coverUrl` sudah berada di subfolder yang sesuai** (`static/images/berita`, `static/images/proyek`, `static/images/agenda`, atau `static/images/belajar`) dengan format `.webp` dan ukuran ringan (disarankan di bawah `300 KB`).
+2. **Gambar `cover`, `gallery`, dan `image_url` / `coverUrl` sudah berada di subfolder yang sesuai** (`static/images/berita`, `static/images/proyek`, `static/images/agenda`, atau `static/images/belajar`) dengan format `.webp` dan ukuran ringan (disarankan di bawah `300 KB`).
 3. **Nilai `category` dan `status` persis sama** dengan daftar opsi yang diizinkan (termasuk huruf kapitalnya).
 4. **Properti `year` pada Proyek dibungkus tanda kutip** (`"2026"`), `order` pada Belajar berupa angka tanpa tanda kutip (`1`), dan seluruh tautan URL eksternal (`repoUrl`, `demoUrl`, `registrationUrl`, `livePreviewUrl`) diawali protokol yang valid (`https://`).
 5. Jika mengedit manual di lokal, jalankan `bun run check` atau `bun run build` untuk memastikan tidak ada error parsing sebelum melakukan _push_ ke GitHub.
