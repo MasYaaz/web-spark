@@ -1,0 +1,41 @@
+---
+title: Website Resmi & Portal Pembelajaran SPARK
+author: Tim Pengembang Web SPARK
+category: Web & Mobile
+year: '2026'
+status: Selesai
+tags:
+  - SvelteKit
+  - Tailwind CSS
+  - mdsvex
+  - Sveltia CMS
+  - TypeScript
+summary: Portal digital resmi komunitas SPARK Program Studi Sistem Informasi UINSA yang mengintegrasikan etalase riset, informasi kegiatan, publikasi berita, dan pusat modul pembelajaran interaktif berbasis Git.
+cover: /images/sparkweb.webp
+gallery:
+  - /images/sparkweb.webp
+visual: cube
+members:
+  - Tim Web & Infrastruktur Digital SPARK
+repoUrl: https://github.com/masyaaz/web-spark
+demoUrl: https://spark-uinsa.netlify.app
+---
+
+## Latar Belakang & Tujuan
+
+Komunitas **SPARK** membutuhkan pusat informasi terpadu yang tidak hanya menampilkan profil dan dokumentasi kegiatan organisasi, tetapi juga mampu menjadi etalase karya riset anggota serta portal pembelajaran mandiri di bidang _Internet of Things_ (IoT), _Machine Learning_, dan rekayasa perangkat lunak.
+
+Website ini dirancang agar ringan, cepat diakses, serta mudah dikelola oleh pengurus lintas periode tanpa ketergantungan pada server basis data eksternal yang kompleks.
+
+## Arsitektur & Teknologi Utama
+
+1. **Frontend Modern (SvelteKit & Tailwind CSS):** Dibangun menggunakan Svelte 5 dan SvelteKit dengan pendekatan _static/prerendered routing_ untuk performa muat halaman yang optimal dan ramah SEO.
+2. **Manajemen Konten Berbasis Markdown (`mdsvex`):** Seluruh data **Berita**, **Proyek**, **Agenda**, dan **Pusat Belajar** disimpan dalam format `.svx` di dalam repositori sehingga memiliki riwayat versi (_version control_) yang jelas.
+3. **Panel Admin Tanpa Database (SPARK CMS):** Pengurus dapat menambah, menyunting, dan mengunggah aset gambar (otomatis terkompresi ke format `.webp`) langsung melalui antarmuka `/admin` yang terhubung dengan GitHub OAuth.
+4. **Pratinjau Modul Otomatis:** Pada halaman **Pusat Belajar**, sistem secara otomatis menghasilkan pratinjau visual dari tautan portal interaktif apabila gambar sampul kustom tidak disertakan.
+
+## Fitur Utama Website
+
+- **Etalase Proyek:** Katalog karya nyata anggota lengkap dengan pencarian _real-time_, filter kategori bidang riset, galeri dokumentasi, serta tautan repositori dan demo langsung.
+- **Pusat Belajar:** Kurikulum dan modul praktikum terstruktur yang mendukung tampilan pratinjau portal belajar interaktif maupun catatan teknis Markdown.
+- **Berita & Agenda Kegiatan:** Publikasi liputan prestasi, artikel teknis, serta informasi jadwal _workshop_ dan seminar komunitas.
