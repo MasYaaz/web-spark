@@ -2,7 +2,7 @@ logo_url: /favicon.svg
 
 backend:
   name: github
-  repo: rflychanw/web-spark
+  repo: masyaaz/web-spark
   branch: main
 
 # Default folder penyimpanan aset gambar & jalur URL publiknya
