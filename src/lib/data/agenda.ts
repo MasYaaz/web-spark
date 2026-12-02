@@ -1,4 +1,5 @@
 import type { Component } from 'svelte';
+import { extractSlug, resolveStaticAsset } from './utils';
 
 export type AgendaCategory = 'Workshop' | 'Seminar' | 'Lomba' | 'Pengumuman';
 export type AgendaStatus = 'Mendatang' | 'Berlangsung' | 'Selesai';
@@ -12,7 +13,7 @@ export interface AgendaFrontmatter {
 	location: string;
 	cover?: string;
 	summary: string;
-	description?: string[];
+	description?: string[]; // fallback kompatibilitas lama
 	registrationUrl?: string;
 	registrationLabel?: string;
 	discordUrl?: string; // fallback kompatibilitas lama
@@ -35,24 +36,11 @@ const markdownFiles = import.meta.glob<MarkdownModule>('/src/content/agenda/*.sv
 	eager: true
 });
 
-function resolveStaticAsset(folder: string, file?: string): string {
-	if (!file) return '';
-	if (file.startsWith('/') || file.startsWith('http://') || file.startsWith('https://')) {
-		return file;
-	}
-	return `/images/${folder}/${file}`;
-}
-
 export const agendaCategories: AgendaCategory[] = ['Workshop', 'Seminar', 'Lomba', 'Pengumuman'];
 
 export const agendaList: AgendaItem[] = Object.entries(markdownFiles)
 	.map(([path, mod]) => {
-		const slug =
-			path
-				.split('/')
-				.pop()
-				?.replace(/\.svx$/, '') ?? '';
-
+		const slug = extractSlug(path);
 		const registrationUrl = mod.metadata.registrationUrl || mod.metadata.discordUrl;
 
 		return {

@@ -10,9 +10,11 @@ summary: Pelatihan praktis merancang antarmuka dan purwarupa aplikasi menggunaka
 speaker: Divisi Media & Informasi SPARK
 registrationLabel: Daftar via Google Form
 registrationUrl: https://forms.gle/contoh-tautan-pendaftaran
-description:
-  - Peserta akan mempelajari dasar design system, komponen interaktif, hingga pembuatan wireframe antarmuka dashboard monitoring.
-  - Terbuka untuk seluruh mahasiswa aktif Program Studi Sistem Informasi UINSA.
 ---
 
-Catatan tambahan atau syarat perlengkapan peserta (misalnya membawa laptop dan menginstal Figma Desktop) dapat dituliskan di bagian isi Markdown ini.
+Peserta akan mempelajari dasar _design system_, komponen interaktif, hingga pembuatan _wireframe_ antarmuka _dashboard monitoring_. Kegiatan ini terbuka untuk seluruh mahasiswa aktif Program Studi Sistem Informasi UINSA.
+
+## Perlengkapan Peserta
+
+- Membawa laptop pribadi yang sudah terinstal aplikasi **Figma Desktop** atau browser modern.
+- Menyiapkan akun Figma aktif sebelum sesi dimulai.

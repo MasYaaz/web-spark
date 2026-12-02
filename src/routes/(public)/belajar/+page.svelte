@@ -17,7 +17,7 @@
 </svelte:head>
 
 <!-- ==========================================================================
-1. HERO SECTION (DARK)
+     1. HERO SECTION (DARK)
      ========================================================================== -->
 <section class="relative overflow-hidden bg-black-950 pt-10 pb-16 text-white lg:pt-16 lg:pb-24">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -96,7 +96,7 @@
 </section>
 
 <!-- ==========================================================================
-2. DAFTAR MODUL (LIGHT)
+     2. DAFTAR MODUL (LIGHT)
      ========================================================================== -->
 <section class="bg-white py-14 lg:py-20">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -115,9 +115,9 @@
 					>
 						<!-- Preview Image / Dynamic Fallback -->
 						<div class="relative aspect-16/10 w-full overflow-hidden bg-black-950">
-							{#if item.resolvedCoverUrl && !failedImages[item.slug]}
+							{#if item.coverUrl && !failedImages[item.slug]}
 								<img
-									src={item.resolvedCoverUrl}
+									src={item.coverUrl}
 									alt={item.title}
 									onerror={() => {
 										failedImages[item.slug] = true;
@@ -157,7 +157,7 @@
 									{item.title}
 								</h2>
 								<p class="mt-2.5 line-clamp-3 text-sm leading-relaxed text-gray-600">
-									{item.description}
+									{item.summary}
 								</p>
 							</div>
 

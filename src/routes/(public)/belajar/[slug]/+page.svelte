@@ -12,14 +12,14 @@
 
 <svelte:head>
 	<title>{modul.title} | Modul Pembelajaran</title>
-	<meta name="description" content={modul.description} />
+	<meta name="description" content={modul.summary} />
 </svelte:head>
 
 <!-- ==========================================================================
-1. HERO SECTION (DARK)
+     1. HERO SECTION (DARK)
      ========================================================================== -->
 <section class="bg-black-950 pt-10 pb-14 text-white lg:pt-14 lg:pb-18">
-	<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<div class="mb-6">
 			<a
 				href={resolve('/(public)/belajar')}
@@ -39,16 +39,16 @@
 		</h1>
 
 		<p class="text-body-l mt-4 max-w-3xl text-gray-200">
-			{modul.description}
+			{modul.summary}
 		</p>
 	</div>
 </section>
 
 <!-- ==========================================================================
-2. KONTEN & LIVE PREVIEW MODUL (LIGHT)
+     2. KONTEN & LIVE PREVIEW MODUL (LIGHT)
      ========================================================================== -->
 <section class="bg-white py-12 lg:py-16">
-	<div class="mx-auto max-w-5xl space-y-8 px-4 sm:px-6 lg:px-8">
+	<div class="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
 		<!-- Author & Repository Card -->
 		<div class="rounded-2xl border border-gray-200 bg-gray-50 p-6 sm:p-7">
 			<div class="flex flex-col items-center gap-6 sm:flex-row">
@@ -99,9 +99,9 @@
 							</a>
 						{/if}
 
-						{#if modul.livePreviewUrl}
+						{#if modul.demoUrl}
 							<a
-								href={modul.livePreviewUrl}
+								href={modul.demoUrl}
 								target="_blank"
 								rel="noopener noreferrer"
 								class="inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-xs font-semibold text-white shadow-2xs transition-colors hover:bg-red-700"
@@ -115,8 +115,8 @@
 			</div>
 		</div>
 
-		<!-- Live Preview Card (Muncul otomatis jika livePreviewUrl diisi) -->
-		{#if modul.livePreviewUrl}
+		<!-- Live Preview Card (Muncul otomatis jika demoUrl diisi) -->
+		{#if modul.demoUrl}
 			<div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-xs">
 				<div class="mb-4 flex items-center justify-between gap-4">
 					<h2 class="flex items-center gap-2.5 font-display text-lg font-bold text-black-950">
@@ -124,7 +124,7 @@
 						<span>Pratinjau Interaktif Modul</span>
 					</h2>
 					<a
-						href={modul.livePreviewUrl}
+						href={modul.demoUrl}
 						target="_blank"
 						rel="noopener noreferrer"
 						class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2 text-xs font-semibold text-black-900 transition-colors hover:border-red-500 hover:text-red-600"
@@ -135,14 +135,14 @@
 				</div>
 
 				<a
-					href={modul.livePreviewUrl}
+					href={modul.demoUrl}
 					target="_blank"
 					rel="noopener noreferrer"
 					class="group/preview relative block w-full overflow-hidden rounded-xl border border-gray-200 bg-black-950"
 				>
-					{#if modul.resolvedCoverUrl && !previewFailed}
+					{#if modul.coverUrl && !previewFailed}
 						<img
-							src={modul.resolvedCoverUrl}
+							src={modul.coverUrl}
 							alt="Pratinjau {modul.title}"
 							onerror={() => {
 								previewFailed = true;

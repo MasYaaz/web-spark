@@ -19,7 +19,7 @@
 			const matchesSearch =
 				q === '' ||
 				item.title.toLowerCase().includes(q) ||
-				item.excerpt.toLowerCase().includes(q) ||
+				item.summary.toLowerCase().includes(q) ||
 				item.category.toLowerCase().includes(q);
 
 			return matchesCategory && matchesSearch;
@@ -61,7 +61,7 @@
 </svelte:head>
 
 <!-- ==========================================================================
-1. HERO SECTION (DARK)
+     1. HERO SECTION (DARK)
      ========================================================================== -->
 <section class="relative overflow-hidden bg-black-950 pt-10 pb-16 text-white lg:pt-16 lg:pb-24">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -135,7 +135,7 @@
 </section>
 
 <!-- ==========================================================================
-2. FILTER, SEARCH & BERITA GRID (LIGHT GRAY)
+     2. FILTER, SEARCH & BERITA GRID (LIGHT GRAY)
      ========================================================================== -->
 <section class="bg-gray-50 py-10 lg:py-16">
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -210,7 +210,7 @@
 								</h2>
 
 								<p class="mt-2.5 line-clamp-3 text-sm leading-relaxed text-gray-600">
-									{news.excerpt}
+									{news.summary}
 								</p>
 
 								<p class="mt-4 text-xs text-gray-500">

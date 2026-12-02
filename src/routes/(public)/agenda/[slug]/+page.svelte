@@ -59,10 +59,10 @@
 
 {#if agenda}
 	<!-- ==========================================================================
-1. HERO SECTION (DARK)
+1. HERO SECTION (DARK) + COVER / POSTER IMAGE
 	     ========================================================================== -->
 	<section class="relative overflow-hidden bg-black-950 pt-10 pb-16 text-white lg:pt-14 lg:pb-20">
-		<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 			<!-- Breadcrumb -->
 			<nav
 				class="mb-6 flex flex-wrap items-center gap-2 text-xs text-gray-400"
@@ -79,26 +79,50 @@
 				<span class="line-clamp-1 text-gray-200">{agenda.title}</span>
 			</nav>
 
-			<div class="flex flex-wrap items-center gap-2.5">
-				<span
-					class="text-label-caps inline-flex rounded-full bg-red-600 px-3 py-1 text-[10px] font-bold text-white"
-				>
-					{agenda.category}
-				</span>
-				<span
-					class="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-gray-200"
-				>
-					{agenda.status}
-				</span>
+			<div
+				class="grid grid-cols-1 gap-8 {agenda.coverUrl
+					? 'lg:grid-cols-12 lg:items-center lg:gap-12'
+					: ''}"
+			>
+				<!-- Kolom Kiri: Metadata, Judul, & Ringkasan -->
+				<div class={agenda.coverUrl ? 'lg:col-span-7' : 'max-w-4xl'}>
+					<div class="flex flex-wrap items-center gap-2.5">
+						<span
+							class="text-label-caps inline-flex rounded-full bg-red-600 px-3 py-1 text-[10px] font-bold text-white"
+						>
+							{agenda.category}
+						</span>
+						<span
+							class="inline-flex rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-gray-200"
+						>
+							{agenda.status}
+						</span>
+					</div>
+
+					<h1 class="text-heading-1 sm:text-display-l mt-4 text-white">
+						{agenda.title}
+					</h1>
+
+					<p class="text-body-l mt-4 text-gray-300">
+						{agenda.summary}
+					</p>
+				</div>
+
+				<!-- Kolom Kanan: Poster / Cover Image di Hero -->
+				{#if agenda.coverUrl}
+					<div class="lg:col-span-5">
+						<div
+							class="overflow-hidden rounded-3xl border border-white/15 bg-black-900 shadow-[0_25px_50px_rgba(0,0,0,0.65)]"
+						>
+							<img
+								src={agenda.coverUrl}
+								alt={agenda.title}
+								class="aspect-16/10 w-full object-cover object-top"
+							/>
+						</div>
+					</div>
+				{/if}
 			</div>
-
-			<h1 class="text-heading-1 sm:text-display-l mt-4 text-white">
-				{agenda.title}
-			</h1>
-
-			<p class="text-body-l mt-4 max-w-3xl text-gray-300">
-				{agenda.summary}
-			</p>
 		</div>
 	</section>
 
@@ -106,17 +130,11 @@
 2. KONTEN UTAMA & PANEL REGISTRASI / KONTAK
 	     ========================================================================== -->
 	<section class="bg-gray-50 py-12 lg:py-16">
-		<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 			<div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-				<!-- Kolom Kiri: Poster & Deskripsi -->
-				<div class="space-y-8 lg:col-span-7">
-					{#if agenda.coverUrl}
-						<div class="overflow-hidden rounded-3xl border border-gray-200 bg-black-950 shadow-xs">
-							<img src={agenda.coverUrl} alt={agenda.title} class="max-h-105 w-full object-cover" />
-						</div>
-					{/if}
-
-					<div class="rounded-3xl border border-gray-200 bg-white p-7 sm:p-9">
+				<!-- Kolom Kiri: Deskripsi Kegiatan -->
+				<div class="space-y-8 lg:col-span-8">
+					<div class="rounded-3xl border border-gray-200 bg-white p-7 sm:p-10">
 						<h2 class="text-heading-3 text-black-950">Deskripsi Kegiatan</h2>
 
 						<div class="mt-5 space-y-4 text-base leading-relaxed text-gray-700">
@@ -145,7 +163,7 @@
 				</div>
 
 				<!-- Kolom Kanan: Kartu Info Jadwal & CTA Pendaftaran / Kontak -->
-				<aside class="space-y-5 lg:sticky lg:top-24 lg:col-span-5">
+				<aside class="space-y-5 lg:sticky lg:top-24 lg:col-span-4">
 					<div class="rounded-3xl border border-gray-200 bg-white p-7 shadow-xs">
 						<span class="text-label-caps text-red-600">Informasi Pelaksanaan</span>
 

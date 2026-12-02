@@ -41,11 +41,11 @@ collections:
           - Liputan
           - Artikel Teknis
       - { label: Judul, name: title, widget: string }
-      - { label: Tanggal Publikasi, name: publishedAt, widget: datetime }
+      - { label: Tanggal Publikasi, name: publishedAt, widget: datetime, format: "YYYY-MM-DD", time_format: false }
       - { label: Penulis, name: author, widget: string }
-      - { label: Estimasi Waktu Baca, name: readTime, widget: string, default: "5 menit" }
+      - { label: Estimasi Waktu Baca, name: readTime, widget: string, default: "5 menit baca" }
       - { label: Gambar Sampul, name: cover, widget: image, required: false }
-      - { label: Ringkasan (Excerpt), name: excerpt, widget: text }
+      - { label: Ringkasan, name: summary, widget: text }
       - { label: Isi Konten, name: body, widget: markdown }
 
   - name: proyek
@@ -131,8 +131,7 @@ collections:
       - { label: Pembicara / Penyelenggara, name: speaker, widget: string, required: false }
       - { label: Teks Tombol Pendaftaran / Kontak, name: registrationLabel, widget: string, default: "Daftar Sekarang", required: false, hint: "Contoh: Daftar via Google Form, Hubungi Narahubung (WA), atau Gabung Discord" }
       - { label: Link Pendaftaran / Kontak, name: registrationUrl, widget: string, required: false, hint: "Masukkan URL (https://forms.gle/..., https://wa.me/628..., atau https://discord.gg/...). Kosongkan jika tidak perlu tombol." }
-      - { label: Detail Deskripsi (Poin), name: description, widget: list, field: { label: Paragraf, name: paragraph, widget: text }, required: false }
-      - { label: Isi Konten Tambahan, name: body, widget: markdown, required: false }
+      - { label: Deskripsi Kegiatan, name: body, widget: markdown }
 
   - name: belajar
     label: Pusat Belajar (Modul)
@@ -146,14 +145,13 @@ collections:
     public_folder: /images/belajar
     fields:
       - { label: Judul Modul, name: title, widget: string }
-      - { label: Slug URL, name: slug, widget: string, hint: "Huruf kecil dan tanda hubung, harus sama dengan nama file (contoh: mengenal-esp)" }
       - { label: Label / Tag, name: tag, widget: string, default: Modul Utama }
-      - { label: Gambar Preview Modul, name: image_url, widget: image, required: false, hint: "Opsional: jika kosong, pratinjau otomatis diambil dari URL Live Preview" }
+      - { label: Gambar Sampul / Preview, name: cover, widget: image, required: false, hint: "Opsional: jika kosong, pratinjau otomatis diambil dari Link Demo / Portal Interaktif" }
       - { label: Urutan Tampil, name: order, widget: number, default: 1, value_type: int }
-      - { label: Deskripsi Singkat, name: description, widget: text }
+      - { label: Ringkasan Modul, name: summary, widget: text }
       - { label: Penyusun / Kontributor, name: author, widget: string }
-      - { label: Foto Avatar Penyusun, name: authorAvatar, widget: image, required: false }
+      - { label: Foto Avatar Penyusun, name: authorAvatar, widget: image, media_folder: static/images/anggota, public_folder: /images/anggota, required: false }
       - { label: Keterangan Kontribusi, name: authorRole, widget: string, required: false }
-      - { label: URL Repository GitHub, name: repoUrl, widget: string, required: false }
-      - { label: URL Web Interaktif (Live Preview), name: livePreviewUrl, widget: string, required: false }
+      - { label: Link Repository (GitHub), name: repoUrl, widget: string, required: false }
+      - { label: Link Demo / Portal Interaktif, name: demoUrl, widget: string, required: false }
       - { label: Ringkasan Materi (Markdown), name: body, widget: markdown }

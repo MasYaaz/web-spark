@@ -10,7 +10,7 @@ Pengurus dapat mengelola konten melalui dua cara:
 
 1. **Melalui Panel Admin (Sveltia CMS — Direkomendasikan):**
    - Buka **`https://<domain-web>/admin`** (atau `http://localhost:5173/admin` saat pengembangan lokal).
-   - Login menggunakan akun GitHub yang memiliki akses ke repositori `rflychanw/web-spark`.
+   - Login menggunakan akun GitHub yang memiliki akses ke repositori `masyaaz/web-spark`.
    - Pilih koleksi **Berita & Artikel**, **Proyek & Riset**, **Agenda & Kegiatan**, atau **Pusat Belajar (Modul)**, lalu buat/edit konten dan unggah gambar langsung melalui antarmuka CMS.
    - Gambar yang diunggah melalui CMS akan otomatis dikompresi ke format **`.webp`** (maksimal lebar/tinggi `1400px`) dan disimpan ke folder `static/images/`.
    - Setiap perubahan yang disimpan akan masuk ke branch `main` (pratinjau). Untuk menayangkan ke situs produksi publik, lakukan _Pull Request_ / _Merge_ dari branch `main` ke `prod`.
@@ -36,7 +36,7 @@ Pengurus dapat mengelola konten melalui dua cara:
 ## 1. Pedoman Penulisan Berita
 
 - **Lokasi file konten:** `src/content/berita/<slug-berita>.svx`
-- **Lokasi aset gambar:** `static/images/berita/` (diakses di kode dengan path `/images/berita/<nama-file>` atau cukup tuliskan `<nama-file>`)
+- **Lokasi aset gambar:** `static/images/berita/` (cukup tuliskan `<nama-file>` atau path lengkap `/images/berita/<nama-file>`)
 - **Template siap salin:** [`templates/contoh-berita.md`](./templates/contoh-berita.md)
 
 ### Skema Metadata (Frontmatter)
@@ -49,14 +49,14 @@ Pengurus dapat mengelola konten melalui dua cara:
 | `author`      |    Ya    | Teks (`string`)                                                     | Nama penulis atau divisi, contoh: `Divisi Media & Publikasi` atau `Budi Santoso`.                 |
 | `readTime`    |    Ya    | Teks (`string`)                                                     | Estimasi waktu baca, contoh: `5 menit baca`.                                                      |
 | `cover`       | Opsional | Nama file / Path (`string`)                                         | Contoh: `esp32-mqtt-cover.webp` atau `/images/berita/esp32-mqtt-cover.webp`.                      |
-| `excerpt`     |    Ya    | Teks (`string`)                                                     | Ringkasan singkat 1–2 kalimat yang tampil di kartu daftar berita.                                 |
+| `summary`     |    Ya    | Teks (`string`)                                                     | Ringkasan singkat 1–2 kalimat yang tampil di kartu daftar dan paragraf pembuka berita.            |
 
 ---
 
 ## 2. Pedoman Penulisan Proyek
 
 - **Lokasi file konten:** `src/content/proyek/<slug-proyek>.svx`
-- **Lokasi aset gambar:** `static/images/proyek/` (diakses dengan path `/images/proyek/<nama-file>` atau cukup `<nama-file>`)
+- **Lokasi aset gambar:** `static/images/proyek/` (cukup tuliskan `<nama-file>` atau path lengkap `/images/proyek/<nama-file>`)
 - **Template siap salin:** [`templates/contoh-proyek.md`](./templates/contoh-proyek.md)
 
 ### Skema Metadata (Frontmatter)
@@ -71,7 +71,7 @@ Pengurus dapat mengelola konten melalui dua cara:
 | `tags`     |    Ya    | Daftar teks (`string[]`)                                                                  | Teknologi/tools yang dipakai, contoh: `["ESP32", "SvelteKit", "MQTT"]`.                   |
 | `summary`  |    Ya    | Teks (`string`)                                                                           | Deskripsi singkat 1–2 kalimat untuk kartu etalase proyek.                                 |
 | `cover`    | Opsional | Nama file / Path (`string`)                                                               | Gambar utama/thumbnail proyek, contoh: `smart-greenhouse-cover.webp`.                     |
-| `gallery`  | Opsional | Daftar gambar (`string[]` atau `{ image: string }[]`)                                     | Foto dokumentasi atau _screenshot_ tambahan untuk galeri di halaman detail.               |
+| `gallery`  | Opsional | Daftar gambar (`string[]`)                                                                | Foto dokumentasi atau _screenshot_ tambahan untuk galeri di halaman detail.               |
 | `visual`   | Opsional | `'sphere'` \| `'ring'` \| `'cube'` \| `'cube-dark'` \| `'sphere-white'` \| `'cube-white'` | Variasi bentuk visual dekoratif 3D/geometris kartu (jika proyek belum memiliki `cover`).  |
 | `members`  | Opsional | Daftar teks (`string[]`)                                                                  | Daftar seluruh anggota tim yang terlibat.                                                 |
 | `repoUrl`  | Opsional | URL `https://...`                                                                         | Tautan repositori GitHub/GitLab proyek (wajib diawali `https://`).                        |
@@ -82,7 +82,7 @@ Pengurus dapat mengelola konten melalui dua cara:
 ## 3. Pedoman Penulisan Agenda & Kegiatan
 
 - **Lokasi file konten:** `src/content/agenda/<slug-agenda>.svx`
-- **Lokasi aset gambar:** `static/images/agenda/` (diakses dengan path `/images/agenda/<nama-file>` atau cukup `<nama-file>`)
+- **Lokasi aset gambar:** `static/images/agenda/` (cukup tuliskan `<nama-file>` atau path lengkap `/images/agenda/<nama-file>`)
 - **Template siap salin:** [`templates/contoh-agenda.md`](./templates/contoh-agenda.md)
 
 ### Skema Metadata (Frontmatter)
@@ -100,39 +100,36 @@ Pengurus dapat mengelola konten melalui dua cara:
 | `speaker`           | Opsional | Teks (`string`)                                            | Nama pemateri, narasumber, atau divisi penyelenggara.                                                                         |
 | `registrationLabel` | Opsional | Teks (`string`)                                            | Teks tombol pendaftaran/kontak, contoh: `Daftar via Google Form`, `Hubungi Narahubung (WA)`, atau `Daftar via Discord SPARK`. |
 | `registrationUrl`   | Opsional | URL (`https://...`, `mailto:...`, `tel:...`)               | Tautan pendaftaran atau kontak. Kosongkan jika kegiatan bersifat terbuka tanpa tombol registrasi.                             |
-| `description`       | Opsional | Daftar paragraf (`string[]`)                               | Poin-poin paragraf deskripsi kegiatan yang ditampilkan di bagian atas deskripsi.                                              |
 
 ---
 
 ## 4. Pedoman Penulisan Pusat Belajar (Modul Pembelajaran)
 
 - **Lokasi file konten:** `src/content/belajar/<slug-modul>.svx`
-- **Lokasi aset gambar:** `static/images/belajar/` (opsional; jika `image_url` / `coverUrl` dikosongkan dan `livePreviewUrl` diisi, sistem otomatis mengambil pratinjau _screenshot_ langsung dari URL web modul)
+- **Lokasi aset gambar:** `static/images/belajar/` (opsional; jika `cover` dikosongkan dan `demoUrl` diisi, sistem otomatis mengambil pratinjau _screenshot_ langsung dari URL web modul)
 - **Template siap salin:** [`templates/contoh-belajar.md`](./templates/contoh-belajar.md)
 
 ### Skema Metadata (Frontmatter)
 
-| Properti         |  Wajib?  | Tipe / Pilihan Nilai   | Keterangan & Contoh                                                                                                                               |
-| :--------------- | :------: | :--------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `title`          |    Ya    | Teks (`string`)        | Judul modul pembelajaran, contoh: `Mengenal ESP`.                                                                                                 |
-| `slug`           |    Ya    | Teks (`string`)        | Slug URL halaman modul, harus sama dengan nama file tanpa `.svx`, contoh: `mengenal-esp`.                                                         |
-| `tag`            |    Ya    | Teks (`string`)        | Label badge modul pada kartu, contoh: `Modul Utama`, `Dasar IoT`, atau `Machine Learning`.                                                        |
-| `order`          | Opsional | Angka (`number`)       | Nomor urut tampilan modul pada halaman daftar (angka kecil tampil lebih dulu, default: `99`).                                                     |
-| `description`    |    Ya    | Teks (`string`)        | Ringkasan deskripsi modul yang tampil di kartu daftar dan bagian atas halaman detail.                                                             |
-| `author`         |    Ya    | Teks (`string`)        | Nama penyusun, kontributor, atau divisi pengembang modul, contoh: `svanggryp`.                                                                    |
-| `authorAvatar`   | Opsional | Path gambar (`string`) | Foto profil penyusun, contoh: `/images/anggota/seva.webp` (jika kosong otomatis memakai ikon profil bawaan).                                      |
-| `authorRole`     | Opsional | Teks (`string`)        | Keterangan peran/kontribusi penyusun pada kartu profil di halaman detail modul.                                                                   |
-| `image_url`      | Opsional | Path / URL (`string`)  | Gambar pratinjau manual utama (contoh: `/images/belajar/esp-preview.webp` atau URL eksternal). Prioritas utama sebelum `coverUrl` & auto-preview. |
-| `coverUrl`       | Opsional | Path / URL (`string`)  | Alternatif path gambar pratinjau manual jika `image_url` tidak diisi.                                                                             |
-| `repoUrl`        | Opsional | URL `https://...`      | Tautan repositori GitHub sumber/modifikasi modul (wajib diawali `https://`).                                                                      |
-| `livePreviewUrl` | Opsional | URL `https://...`      | Tautan web portal interaktif modul untuk tombol akses & pratinjau langsung otomatis (wajib diawali `https://`).                                   |
+| Properti       |  Wajib?  | Tipe / Pilihan Nilai        | Keterangan & Contoh                                                                                                          |
+| :------------- | :------: | :-------------------------- | :--------------------------------------------------------------------------------------------------------------------------- |
+| `title`        |    Ya    | Teks (`string`)             | Judul modul pembelajaran, contoh: `Mengenal ESP`.                                                                            |
+| `tag`          |    Ya    | Teks (`string`)             | Label badge modul pada kartu, contoh: `Modul Utama`, `Dasar IoT`, atau `Machine Learning`.                                   |
+| `order`        | Opsional | Angka (`number`)            | Nomor urut tampilan modul pada halaman daftar (angka kecil tampil lebih dulu, default: `99`).                                |
+| `summary`      |    Ya    | Teks (`string`)             | Ringkasan deskripsi modul yang tampil di kartu daftar dan bagian atas halaman detail.                                        |
+| `author`       |    Ya    | Teks (`string`)             | Nama penyusun, kontributor, atau divisi pengembang modul, contoh: `svanggryp`.                                               |
+| `authorAvatar` | Opsional | Nama file / Path (`string`) | Foto profil penyusun di `static/images/anggota/`, contoh: `seva.webp` (jika kosong otomatis memakai ikon profil bawaan).     |
+| `authorRole`   | Opsional | Teks (`string`)             | Keterangan peran/kontribusi penyusun pada kartu profil di halaman detail modul.                                              |
+| `cover`        | Opsional | Nama file / Path (`string`) | Gambar sampul/pratinjau manual di `static/images/belajar/`, contoh: `esp-preview.webp`. Jika kosong, diambil dari `demoUrl`. |
+| `repoUrl`      | Opsional | URL `https://...`           | Tautan repositori GitHub sumber/modifikasi modul (wajib diawali `https://`).                                                 |
+| `demoUrl`      | Opsional | URL `https://...`           | Tautan web portal interaktif modul untuk tombol akses & pratinjau langsung otomatis (wajib diawali `https://`).              |
 
 ---
 
 ## 5. Checklist Sebelum Commit / Publish
 
 1. **Nama file `.svx` sudah huruf kecil semua** dan tidak memakai spasi (gunakan `-`).
-2. **Gambar `cover`, `gallery`, dan `image_url` / `coverUrl` sudah berada di subfolder yang sesuai** (`static/images/berita`, `static/images/proyek`, `static/images/agenda`, atau `static/images/belajar`) dengan format `.webp` dan ukuran ringan (disarankan di bawah `300 KB`).
+2. **Gambar `cover`, `gallery`, dan `authorAvatar` sudah berada di subfolder yang sesuai** (`static/images/berita`, `static/images/proyek`, `static/images/agenda`, `static/images/belajar`, atau `static/images/anggota`) dengan format `.webp` dan ukuran ringan (disarankan di bawah `300 KB`).
 3. **Nilai `category` dan `status` persis sama** dengan daftar opsi yang diizinkan (termasuk huruf kapitalnya).
-4. **Properti `year` pada Proyek dibungkus tanda kutip** (`"2026"`), `order` pada Belajar berupa angka tanpa tanda kutip (`1`), dan seluruh tautan URL eksternal (`repoUrl`, `demoUrl`, `registrationUrl`, `livePreviewUrl`) diawali protokol yang valid (`https://`).
+4. **Properti `year` pada Proyek dibungkus tanda kutip** (`"2026"`), `order` pada Belajar berupa angka tanpa tanda kutip (`1`), dan seluruh tautan URL eksternal (`repoUrl`, `demoUrl`, `registrationUrl`) diawali protokol yang valid (`https://`).
 5. Jika mengedit manual di lokal, jalankan `bun run check` atau `bun run build` untuk memastikan tidak ada error parsing sebelum melakukan _push_ ke GitHub.

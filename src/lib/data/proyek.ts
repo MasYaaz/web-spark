@@ -1,4 +1,5 @@
 import type { Component } from 'svelte';
+import { extractSlug, resolveStaticAsset } from './utils';
 
 export type ProyekCategory = 'Internet of Things' | 'Machine Learning' | 'Web & Mobile' | 'UI/UX';
 export type ProyekStatus = 'Selesai' | 'Purwarupa' | 'Riset Berjalan';
@@ -36,14 +37,6 @@ const markdownFiles = import.meta.glob<MarkdownModule>('/src/content/proyek/*.sv
 	eager: true
 });
 
-function resolveStaticAsset(folder: string, file?: string): string {
-	if (!file) return '';
-	if (file.startsWith('/') || file.startsWith('http://') || file.startsWith('https://')) {
-		return file;
-	}
-	return `/images/${folder}/${file}`;
-}
-
 export const proyekCategories: ProyekCategory[] = [
 	'Internet of Things',
 	'Machine Learning',
@@ -53,11 +46,7 @@ export const proyekCategories: ProyekCategory[] = [
 
 export const proyekList: ProyekItem[] = Object.entries(markdownFiles)
 	.map(([path, mod]) => {
-		const slug =
-			path
-				.split('/')
-				.pop()
-				?.replace(/\.svx$/, '') ?? '';
+		const slug = extractSlug(path);
 		const galleryFiles = mod.metadata.gallery ?? [];
 
 		return {

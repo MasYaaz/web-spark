@@ -1,15 +1,14 @@
 ---
 title: Mengenal ESP
-slug: mengenal-esp
 tag: Modul Utama
 order: 1
-description: Modul ini digunakan untuk mengenalkan secara detail mengenai ESP32 yang digunakan dalam proyek IoT, diambil dari open source publik dan dimodifikasi serta disesuaikan agar selaras dengan kebutuhan komunitas SPARK.
+summary: Modul ini digunakan untuk mengenalkan secara detail mengenai ESP32 yang digunakan dalam proyek IoT, diambil dari open source publik dan dimodifikasi serta disesuaikan agar selaras dengan kebutuhan komunitas SPARK.
 author: svanggryp
-authorAvatar: /images/anggota/seva.webp
+authorAvatar: seva.webp
 authorRole: Modifikasi dan penyesuaian materi agar selaras dengan standar dan kebutuhan pembelajaran di komunitas SPARK.
-# image_url: /images/belajar/esp-labs-preview.webp # Opsional: isi jika ingin gambar custom (jika kosong otomatis screenshot dari livePreviewUrl)
+# cover: esp-labs-preview.webp # Opsional: isi jika ingin gambar custom di static/images/belajar/ (jika kosong otomatis screenshot dari demoUrl)
 repoUrl: https://github.com/MrPewX/esp32-labs
-livePreviewUrl: https://esp32-labs-eta.vercel.app/#/?lang=id
+demoUrl: https://esp32-labs-eta.vercel.app/#/?lang=id
 ---
 
 ## Cakupan Materi Modul

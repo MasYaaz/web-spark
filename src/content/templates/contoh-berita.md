@@ -5,7 +5,7 @@ publishedAt: 2026-11-29
 author: Divisi Internet of Things
 readTime: 5 menit baca
 cover: esp32-mqtt-cover.webp
-excerpt: Panduan praktis menghubungkan sensor DHT22 pada mikrokontroler ESP32 ke broker MQTT untuk pemantauan data secara real-time.
+summary: Panduan praktis menghubungkan sensor DHT22 pada mikrokontroler ESP32 ke broker MQTT untuk pemantauan data secara real-time.
 ---
 
 Tulis paragraf pembuka artikel di sini secara ringkas dan langsung pada inti bahasan.
@@ -27,5 +27,3 @@ void setup() {
   Serial.begin(115200);
 }
 ```
-
-Tautan eksternal seperti [Dokumentasi Resmi ESP-IDF](https://docs.espressif.com) akan otomatis terbuka di tab baru.

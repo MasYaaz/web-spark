@@ -35,17 +35,17 @@
 	<title>{article ? `${article.title} | Berita SPARK` : 'Berita Tidak Ditemukan | SPARK'}</title>
 	<meta
 		name="description"
-		content={article?.excerpt ??
+		content={article?.summary ??
 			'Berita dan liputan kegiatan komunitas SPARK Sistem Informasi UINSA.'}
 	/>
 </svelte:head>
 
 {#if article}
 	<!-- ==========================================================================
-	1. HEADER ARTIKEL (DARK)
-	     ========================================================================== -->
+     1. HEADER ARTIKEL (DARK) + COVER IMAGE
+     ========================================================================== -->
 	<section class="relative overflow-hidden bg-black-950 pt-10 pb-16 text-white lg:pt-14 lg:pb-20">
-		<div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 			<!-- Breadcrumb -->
 			<nav
 				class="mb-6 flex flex-wrap items-center gap-2 text-xs text-gray-400"
@@ -62,84 +62,72 @@
 				<span class="line-clamp-1 text-gray-200">{article.title}</span>
 			</nav>
 
-			<span
-				class="text-label-caps inline-flex rounded-full bg-red-600 px-3 py-1 text-[10px] font-bold text-white"
+			<div
+				class="grid grid-cols-1 gap-8 {article.coverUrl
+					? 'lg:grid-cols-12 lg:items-center lg:gap-12'
+					: ''}"
 			>
-				{article.category}
-			</span>
+				<!-- Kolom Kiri: Kategori, Judul, & Metadata -->
+				<div class={article.coverUrl ? 'lg:col-span-7' : 'max-w-4xl'}>
+					<span
+						class="text-label-caps inline-flex rounded-full bg-red-600 px-3 py-1 text-[10px] font-bold text-white"
+					>
+						{article.category}
+					</span>
 
-			<h1 class="text-heading-1 sm:text-display-l mt-4 text-white">
-				{article.title}
-			</h1>
+					<h1 class="text-heading-1 sm:text-display-l mt-4 text-white">
+						{article.title}
+					</h1>
 
-			<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-300">
-				<span class="inline-flex items-center gap-1.5">
-					<User class="h-3.5 w-3.5 text-red-500" />
-					{article.author}
-				</span>
-				<span class="inline-flex items-center gap-1.5">
-					<Calendar class="h-3.5 w-3.5 text-red-500" />
-					{formatFullDate(article.publishedAt)}
-				</span>
-				<span class="inline-flex items-center gap-1.5">
-					<Clock class="h-3.5 w-3.5 text-red-500" />
-					{article.readTime}
-				</span>
+					<div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-gray-300">
+						<span class="inline-flex items-center gap-1.5">
+							<User class="h-3.5 w-3.5 text-red-500" />
+							{article.author}
+						</span>
+						<span class="inline-flex items-center gap-1.5">
+							<Calendar class="h-3.5 w-3.5 text-red-500" />
+							{formatFullDate(article.publishedAt)}
+						</span>
+						<span class="inline-flex items-center gap-1.5">
+							<Clock class="h-3.5 w-3.5 text-red-500" />
+							{article.readTime}
+						</span>
+					</div>
+				</div>
+
+				<!-- Kolom Kanan: Cover Image di Hero -->
+				{#if article.coverUrl}
+					<div class="lg:col-span-5">
+						<div
+							class="overflow-hidden rounded-3xl border border-white/15 bg-black-900 shadow-[0_25px_50px_rgba(0,0,0,0.65)]"
+						>
+							<img
+								src={article.coverUrl}
+								alt={article.title}
+								class="aspect-16/10 w-full object-cover object-top"
+							/>
+						</div>
+					</div>
+				{/if}
 			</div>
 		</div>
 	</section>
 
 	<!-- ==========================================================================
-	2. ISI ARTIKEL (WHITE)
-	     ========================================================================== -->
+     2. ISI ARTIKEL (WHITE)
+     ========================================================================== -->
 	<article class="bg-white py-12 lg:py-16">
-		<div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-			{#if article.coverUrl}
-				<figure class="mb-10 overflow-hidden rounded-3xl border border-gray-200 bg-black-950">
-					<img src={article.coverUrl} alt={article.title} class="max-h-115 w-full object-cover" />
-				</figure>
-			{/if}
-
+		<div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
 			<!-- Lead / Ringkasan -->
 			<p class="border-l-4 border-red-600 pl-5 text-lg leading-relaxed font-medium text-black-900">
-				{article.excerpt}
+				{article.summary}
 			</p>
 
-			<!-- Blok Konten Terstruktur -->
-			<div class="mt-8 space-y-6 text-base leading-relaxed text-gray-700">
-				{#each article.blocks as block, idx (idx)}
-					{#if block.type === 'paragraph'}
-						<p>{block.text}</p>
-					{:else if block.type === 'heading'}
-						<h2 class="text-heading-3 pt-4 text-black-950">
-							{block.text}
-						</h2>
-					{:else if block.type === 'quote'}
-						<blockquote
-							class="my-6 rounded-2xl border border-gray-200 bg-gray-50 p-6 text-black-900 italic"
-						>
-							<p>“{block.text}”</p>
-							{#if block.author}
-								<footer class="mt-2 text-xs font-semibold text-gray-600 not-italic">
-									— {block.author}
-								</footer>
-							{/if}
-						</blockquote>
-					{:else if block.type === 'image' && block.url}
-						<figure class="my-8 overflow-hidden rounded-2xl border border-gray-200">
-							<img
-								src={block.url}
-								alt={block.caption ?? article.title}
-								class="w-full object-cover"
-							/>
-							{#if block.caption}
-								<figcaption class="bg-gray-50 px-4 py-2.5 text-center text-xs text-gray-500">
-									{block.caption}
-								</figcaption>
-							{/if}
-						</figure>
-					{/if}
-				{/each}
+			<!-- Isi Artikel Markdown (.svx) -->
+			<div
+				class="prose mt-8 max-w-none prose-neutral prose-headings:font-display prose-headings:text-black-950 prose-a:text-red-600 prose-li:marker:text-red-600"
+			>
+				<article.component />
 			</div>
 
 			<!-- Footer Artikel: Kembali & Salin Tautan -->
@@ -167,11 +155,11 @@
 	</article>
 
 	<!-- ==========================================================================
-	3. BERITA TERKAIT (LIGHT GRAY)
-	     ========================================================================== -->
+     3. BERITA TERKAIT (LIGHT GRAY)
+     ========================================================================== -->
 	{#if relatedBerita.length > 0}
 		<section class="border-t border-gray-200/80 bg-gray-50 py-14">
-			<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 				<div class="flex items-center justify-between">
 					<div>
 						<span class="text-label-caps text-red-600">Bacaan Lainnya</span>

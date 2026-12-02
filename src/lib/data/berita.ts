@@ -1,4 +1,5 @@
 import type { Component } from 'svelte';
+import { extractSlug, resolveStaticAsset } from './utils';
 
 export type BeritaCategory = 'Prestasi' | 'Pengumuman' | 'Liputan' | 'Artikel Teknis';
 
@@ -9,10 +10,11 @@ export interface BeritaFrontmatter {
 	author: string;
 	readTime: string;
 	cover?: string;
-	excerpt: string;
+	summary: string;
+	excerpt?: string; // fallback kompatibilitas lama
 }
 
-export interface BeritaItem extends BeritaFrontmatter {
+export interface BeritaItem extends Omit<BeritaFrontmatter, 'excerpt'> {
 	slug: string;
 	coverUrl: string;
 	component: Component;
@@ -27,14 +29,6 @@ const markdownFiles = import.meta.glob<MarkdownModule>('/src/content/berita/*.sv
 	eager: true
 });
 
-function resolveStaticAsset(folder: string, file?: string): string {
-	if (!file) return '';
-	if (file.startsWith('/') || file.startsWith('http://') || file.startsWith('https://')) {
-		return file;
-	}
-	return `/images/${folder}/${file}`;
-}
-
 export const beritaCategories: BeritaCategory[] = [
 	'Prestasi',
 	'Pengumuman',
@@ -44,14 +38,11 @@ export const beritaCategories: BeritaCategory[] = [
 
 export const beritaList: BeritaItem[] = Object.entries(markdownFiles)
 	.map(([path, mod]) => {
-		const slug =
-			path
-				.split('/')
-				.pop()
-				?.replace(/\.svx$/, '') ?? '';
+		const slug = extractSlug(path);
 		return {
 			...mod.metadata,
 			slug,
+			summary: mod.metadata.summary ?? mod.metadata.excerpt ?? '',
 			coverUrl: resolveStaticAsset('berita', mod.metadata.cover),
 			component: mod.default
 		};

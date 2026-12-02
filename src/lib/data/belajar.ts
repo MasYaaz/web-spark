@@ -1,22 +1,31 @@
 import type { Component } from 'svelte';
+import { extractSlug, getAutoPreviewUrl, resolveStaticAsset } from './utils';
 
 export interface BelajarFrontmatter {
 	title: string;
-	slug: string;
+	slug?: string; // opsional, otomatis dari nama file .svx
 	tag: string;
 	order?: number;
-	description: string;
+	summary: string;
+	description?: string; // fallback kompatibilitas lama
 	author: string;
 	authorAvatar?: string;
 	authorRole?: string;
-	image_url?: string;
-	coverUrl?: string;
+	cover?: string;
+	image_url?: string; // fallback kompatibilitas lama
+	coverUrl?: string; // fallback kompatibilitas lama
 	repoUrl?: string;
-	livePreviewUrl?: string;
+	demoUrl?: string;
+	livePreviewUrl?: string; // fallback kompatibilitas lama
 }
 
-export interface BelajarItem extends BelajarFrontmatter {
-	resolvedCoverUrl: string;
+export interface BelajarItem extends Omit<
+	BelajarFrontmatter,
+	'description' | 'image_url' | 'livePreviewUrl'
+> {
+	slug: string;
+	coverUrl: string;
+	demoUrl?: string;
 	component: Component;
 }
 
@@ -27,34 +36,31 @@ interface SvxModule {
 
 const modules = import.meta.glob<SvxModule>('/src/content/belajar/*.svx', { eager: true });
 
-export function getAutoPreviewUrl(url?: string): string {
-	if (!url) return '';
-	return `https://s0.wp.com/mshots/v1/${encodeURIComponent(url)}?w=1280&h=800`;
-}
+export const belajarList: BelajarItem[] = Object.entries(modules)
+	.map(([filepath, mod]) => {
+		const fileSlug = extractSlug(filepath);
+		const demoUrl = mod.metadata.demoUrl || mod.metadata.livePreviewUrl;
+		const manualCover = resolveStaticAsset(
+			'belajar',
+			mod.metadata.cover || mod.metadata.image_url || mod.metadata.coverUrl
+		);
+
+		return {
+			...mod.metadata,
+			slug: mod.metadata.slug?.trim() || fileSlug,
+			summary: mod.metadata.summary ?? mod.metadata.description ?? '',
+			coverUrl: manualCover || getAutoPreviewUrl(demoUrl),
+			authorAvatar: resolveStaticAsset('anggota', mod.metadata.authorAvatar),
+			demoUrl,
+			component: mod.default
+		};
+	})
+	.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
 export function getAllBelajar(): BelajarItem[] {
-	return Object.entries(modules)
-		.map(([filepath, mod]) => {
-			const fallbackSlug =
-				filepath
-					.split('/')
-					.pop()
-					?.replace(/\.svx$/, '') ?? '';
-
-			const manualImage = mod.metadata.image_url?.trim() || mod.metadata.coverUrl?.trim();
-
-			const resolvedCoverUrl = manualImage || getAutoPreviewUrl(mod.metadata.livePreviewUrl);
-
-			return {
-				...mod.metadata,
-				slug: mod.metadata.slug || fallbackSlug,
-				resolvedCoverUrl,
-				component: mod.default
-			};
-		})
-		.sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+	return belajarList;
 }
 
 export function getBelajarBySlug(slug: string): BelajarItem | undefined {
-	return getAllBelajar().find((item) => item.slug === slug);
+	return belajarList.find((item) => item.slug === slug);
 }
