@@ -1,0 +1,34 @@
+---
+category: Pengumuman
+status: Berlangsung
+title: Information Systems Innovation Expo
+date: 2026-12-03T08:00:00
+time: 08.00 WIB - 15.00 WIB
+location: Lobby Lt. 1 Gedung FST - UINSA Gunung Anyar
+cover: /images/agenda/Infonova.webp
+summary: Pameran tahunan karya & inovasi mahasiswa Program Studi S1 Sistem Informasi UIN Sunan Ampel Surabaya, yang menampilkan solusi digital, kreatif, berbasis teknologi, dan berdampak bagi masyarakat.
+speaker: Program Studi Sistem Informasi UIN Sunan Ampel Surabaya
+registrationLabel: ''
+registrationUrl: ''
+---
+
+**INFONOVA UINSA 2026** (*Information Systems Innovation Expo*) merupakan pameran tahunan karya dan inovasi mahasiswa Program Studi S1 Sistem Informasi UIN Sunan Ampel Surabaya yang mengusung tema *"Empowering Digital Transformation Through Innovation"*.
+
+Kegiatan ini terbuka untuk umum dan menjadi ruang apresiasi sekaligus showcase solusi digital kreatif yang berdampak bagi masyarakat.
+
+## Ragam Karya yang Ditampilkan
+
+- **Capstone Project**
+- **Internet of Things (IoT)**
+- **Aplikasi Berbasis AI**
+- **Aplikasi Sistem Informasi**
+- **Dashboard dan Data Analytics**
+- **Media Digital dan Edukasi Interaktif**
+- **Website dan Layanan Digital**
+- **Poster Inovasi dan Riset**
+
+## Informasi & Kontak Penyelenggara
+
+- **Waktu:** Kamis, 3 Desember 2026 (08.00 – 15.00 WIB)
+- **Tempat:** Lobby Lt. 1 Gedung FST – UINSA Gunung Anyar
+- **Instagram Resmi:** [@sisteminformasi_uinsa](https://instagram.com/sisteminformasi_uinsa)
