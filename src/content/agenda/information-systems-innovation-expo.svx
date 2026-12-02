@@ -5,7 +5,7 @@ title: Information Systems Innovation Expo
 date: 2026-12-03T08:00:00
 time: 08.00 WIB - 15.00 WIB
 location: Lobby Lt. 1 Gedung FST - UINSA Gunung Anyar
-cover: /images/agenda/Infonova.webp
+cover: /images/Infonova.webp
 summary: Pameran tahunan karya & inovasi mahasiswa Program Studi S1 Sistem Informasi UIN Sunan Ampel Surabaya, yang menampilkan solusi digital, kreatif, berbasis teknologi, dan berdampak bagi masyarakat.
 speaker: Program Studi Sistem Informasi UIN Sunan Ampel Surabaya
 registrationLabel: ''
