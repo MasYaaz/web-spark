@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { beritaCategories, beritaList } from '#lib/data/berita.ts';
+	import CategoryFilter from '#lib/components/CategoryFilter.svelte';
 
 	let selectedCategory = $state('Semua');
 	let searchQuery = $state('');
@@ -32,11 +33,6 @@
 		const start = (currentPage - 1) * itemsPerPage;
 		return filteredBerita.slice(start, start + itemsPerPage);
 	});
-
-	function selectCategory(cat: string) {
-		selectedCategory = cat;
-		currentPage = 1;
-	}
 
 	function handleSearchInput() {
 		currentPage = 1;
@@ -141,22 +137,11 @@
 	<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 		<!-- Filter & Search Controls -->
 		<div class="flex flex-col-reverse gap-4 lg:flex-row lg:items-center lg:justify-between">
-			<div
-				class="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0"
-			>
-				{#each categoryTabs as category (category)}
-					<button
-						type="button"
-						onclick={() => selectCategory(category)}
-						class="shrink-0 rounded-full px-5 py-2 text-sm font-medium transition-all {selectedCategory ===
-						category
-							? 'bg-red-600 text-white shadow-xs'
-							: 'border border-gray-200 bg-white text-black-800 hover:border-black-950'}"
-					>
-						{category}
-					</button>
-				{/each}
-			</div>
+			<CategoryFilter
+				categories={categoryTabs}
+				bind:selected={selectedCategory}
+				onSelect={() => (currentPage = 1)}
+			/>
 
 			<div class="relative w-full lg:w-80">
 				<svg

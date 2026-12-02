@@ -6,6 +6,9 @@
 	import Icon from '#lib/assets/favicon.svg';
 
 	let isMobileMenuOpen = $state(false);
+	let scrollY = $state(0);
+
+	const isScrolled = $derived(scrollY > 10);
 
 	const navLinks = [
 		{ name: 'Beranda', href: '/(public)/beranda' as const },
@@ -29,7 +32,13 @@
 	}
 </script>
 
-<header class="sticky top-0 z-50 w-full border-b border-black-800 bg-black-950/90 backdrop-blur-md">
+<svelte:window bind:scrollY />
+
+<header
+	class="sticky top-0 z-50 w-full border-b transition-colors duration-300 {isScrolled
+		? 'bg-black-950/85 backdrop-blur-md'
+		: 'bg-black-950'}"
+>
 	<div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 		<!-- Logo SPARK -->
 		<a

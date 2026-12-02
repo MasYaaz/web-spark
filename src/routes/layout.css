@@ -54,6 +54,14 @@
 	}
 }
 
+@utility no-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
 @layer utilities {
 	/* Display/XL • Space Grotesk Bold 80 */
 	.text-display-xl {

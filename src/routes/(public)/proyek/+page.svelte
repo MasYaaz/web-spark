@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { proyekCategories, proyekList, type ProyekVisual } from '#lib/data/proyek.ts';
+	import CategoryFilter from '#lib/components/CategoryFilter.svelte';
 
 	const categories = ['Semua', ...proyekCategories];
 	const fallbackVisuals: ProyekVisual[] = [
@@ -87,23 +88,8 @@
 				/>
 			</div>
 
-			<!-- Filter Pills -->
-			<div
-				class="-mx-4 flex items-center gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0 lg:order-first"
-			>
-				{#each categories as category (category)}
-					<button
-						type="button"
-						onclick={() => (selectedCategory = category)}
-						class="shrink-0 rounded-full px-5 py-2 text-sm font-medium transition-colors {selectedCategory ===
-						category
-							? 'bg-red-600 text-white'
-							: 'border border-black-800 bg-black-900 text-gray-200 hover:border-black-600 hover:text-white'}"
-					>
-						{category}
-					</button>
-				{/each}
-			</div>
+			<!-- Filter Pills (Horizontal Swipe Tanpa Scrollbar) -->
+			<CategoryFilter {categories} bind:selected={selectedCategory} variant="dark" />
 		</div>
 
 		<!-- Project Cards Grid -->

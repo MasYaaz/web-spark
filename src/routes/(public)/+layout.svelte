@@ -63,7 +63,7 @@
 	});
 </script>
 
-<div class="flex min-h-screen flex-col bg-white text-black-950">
+<div class="flex min-h-screen flex-col bg-black text-black-950">
 	<Navbar />
 	<main class="flex-1 overflow-x-hidden" style="view-transition-name: main-content;">
 		{@render children()}
