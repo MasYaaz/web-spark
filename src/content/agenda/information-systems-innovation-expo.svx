@@ -1,6 +1,6 @@
 ---
 category: Pengumuman
-status: Berlangsung
+status: Selesai
 title: Information Systems Innovation Expo
 date: 2026-12-03T08:00:00
 time: 08.00 WIB - 15.00 WIB
