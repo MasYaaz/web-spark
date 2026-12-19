@@ -1,56 +1,127 @@
-# sv
+# SPARK
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+<p>
+  <img src="static/favicon.svg" alt="Logo SPARK" width="96" />
+</p>
 
-## Creating a project
+**Portal komunitas SPARK (Specialized Knowledge &amp; Research) untuk mahasiswa Program Studi Sistem Informasi, UIN Sunan Ampel Surabaya.**
 
-If you're seeing this, you've probably already done this step. Congrats!
+SPARK berfokus pada Internet of Things, Machine Learning, riset terapan, agenda komunitas, dan dokumentasi proyek kolaboratif.
 
-```sh
-# create a new project
-npx sv create my-app
+## Fitur
+
+- Profil komunitas, visi, misi, sejarah, pengurus, dan anggota.
+- Etalase proyek dengan kategori, status, teknologi, galeri, dan tautan repositori atau demo.
+- Daftar agenda beserta status, jadwal, lokasi, pembicara, dan tautan pendaftaran.
+- Berita dan artikel berdasarkan kategori serta tanggal publikasi.
+- Pusat belajar dengan modul, ringkasan, penyusun, pratinjau, repositori, dan portal demo.
+- Pengelolaan konten melalui Sveltia CMS atau file `.svx` langsung.
+- Tampilan responsif dengan navigasi, transisi halaman, dan filter konten.
+
+## Teknologi
+
+| Area      | Teknologi                                                                      |
+| --------- | ------------------------------------------------------------------------------ |
+| Framework | [SvelteKit 3](https://svelte.dev/docs/kit)                                     |
+| Bahasa    | [TypeScript](https://www.typescriptlang.org/)                                  |
+| UI        | [Svelte 5](https://svelte.dev/) dan [Tailwind CSS 4](https://tailwindcss.com/) |
+| Konten    | [mdsvex](https://mdsvex.com/) dan file `.svx`                                  |
+| CMS       | [Sveltia CMS](https://github.com/sveltia/sveltia-cms)                          |
+| Build     | [Vite 8](https://vite.dev/)                                                    |
+| Eksekusi  | Node.js atau Bun                                                               |
+
+## Memulai
+
+### Prasyarat
+
+- [Bun](https://bun.sh/) terpasang.
+
+### Instalasi
+
+```bash
+git clone https://github.com/MasYaaz/web-spark.git
+cd web-spark
+bun install
 ```
 
-To recreate this project with the same configuration:
+### Jalankan secara lokal
 
-```sh
-# recreate this project
-bun x sv@1.7.1 create --template minimal --types ts --add prettier eslint tailwindcss="plugins:none" --install bun web-spark
+```bash
+bun run dev
 ```
 
-## Adding features
+Buka `http://localhost:5173` pada browser.
 
-Add features to your project with `sv add`:
+Untuk membuka server pengembangan pada browser secara otomatis:
 
-```sh
-npx sv add
+```bash
+bun run dev -- --open
 ```
 
-For example, to add Tailwind CSS:
+## CMS dan Konten
 
-```sh
-npx sv add tailwindcss
+Konfigurasi CMS tersedia di `static/admin/config.yml`. Panel dapat diakses melalui `/admin` pada lingkungan pengembangan atau produksi.
+
+Konten situs tersimpan sebagai file `.svx`:
+
+```text
+src/content/
+├── agenda/       # Agenda dan kegiatan
+├── berita/       # Berita dan artikel
+├── belajar/      # Modul pembelajaran
+├── proyek/       # Proyek dan riset
+└── templates/    # Template frontmatter
 ```
 
-## Developing
+Aset publik berada di `static/images/` dan dapat dikelola melalui CMS atau ditempatkan manual sesuai kategori:
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+```text
+static/images/
+├── agenda/
+├── berita/
+├── belajar/
+├── anggota/
+└── proyek/
 ```
 
-## Building
+Panduan lengkap pengelolaan konten, schema metadata, dan checklist publikasi tersedia di [`src/content/PANDUAN_CONTENT.md`](src/content/PANDUAN_CONTENT.md).
 
-To create a production version of your app:
+## Struktur Proyek
 
-```sh
-npm run build
+```text
+src/
+├── content/         # Konten .svx dan template
+├── lib/
+│   ├── components/  # Komponen Svelte bersama
+│   ├── data/        # Loader dan tipe konten
+│   ├── server/      # Kode integrasi sisi server
+│   └── utils/       # Utilitas aset dan helper
+└── routes/
+    └── (public)/    # Halaman situs publik
+static/
+├── admin/           # Konfigurasi dan entry point Sveltia CMS
+└── images/          # Gambar dan aset publik
+scripts/
+└── migrate.ts       # Skrip database lama yang saat ini dinonaktifkan
 ```
 
-You can preview the production build with `npm run preview`.
+## Skrip Pengembangan
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+| Perintah          | Fungsi                                                  |
+| ----------------- | ------------------------------------------------------- |
+| `bun run dev`     | Menjalankan server pengembangan Vite                    |
+| `bun run check`   | Menjalankan sinkronisasi SvelteKit dan pemeriksaan tipe |
+| `bun run lint`    | Memeriksa format dengan Prettier dan aturan ESLint      |
+| `bun run format`  | Memformat berkas proyek dengan Prettier                 |
+| `bun run build`   | Membuat build produksi                                  |
+| `bun run preview` | Menjalankan hasil build produksi secara lokal           |
+
+## Build Produksi
+
+```bash
+bun run check
+bun run build
+bun run preview
+```
+
+Proyek menggunakan `@sveltejs/adapter-auto`, sehingga target deployment dapat dipilih sesuai platform yang mendukung SvelteKit. Pastikan lingkungan produksi sesuai dengan adapter yang dikonfigurasi pada platform deployment.
