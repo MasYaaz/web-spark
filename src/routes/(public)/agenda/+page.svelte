@@ -195,7 +195,7 @@
 					>
 						<!-- Card Banner Header -->
 						<div
-							class="relative flex h-44 items-center justify-center overflow-hidden bg-linear-to-br from-black-950 via-black-900 to-red-900 p-6"
+							class="relative flex h-44 items-center justify-center overflow-hidden bg-linear-to-br from-black-950 via-black-900 to-red-900"
 						>
 							<!-- Date Badge -->
 							<div
